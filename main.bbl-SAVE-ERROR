@@ -1,0 +1,1540 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{HumberstoneMorales2023}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=050affe227d225a32034e04654648494}{%
+           family={Morales},
+           familyi={M\bibinitperiod},
+           given={James\bibnamedelimb Edward\bibnamedelima Humberstone},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=49ad72951d83d442af1fac2eb5676668}{%
+           family={Bermúdez},
+           familyi={B\bibinitperiod},
+           given={Franklin\bibnamedelimb Iván\bibnamedelima Argueta},
+           giveni={F\bibinitperiod\bibinitdelim I\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Consejo Nacional de Universidades}%
+      }
+      \strng{namehash}{3446138a4a5e32514c796e6e2349e8f9}
+      \strng{fullhash}{3446138a4a5e32514c796e6e2349e8f9}
+      \strng{fullhashraw}{3446138a4a5e32514c796e6e2349e8f9}
+      \strng{bibnamehash}{3446138a4a5e32514c796e6e2349e8f9}
+      \strng{authorbibnamehash}{3446138a4a5e32514c796e6e2349e8f9}
+      \strng{authornamehash}{3446138a4a5e32514c796e6e2349e8f9}
+      \strng{authorfullhash}{3446138a4a5e32514c796e6e2349e8f9}
+      \strng{authorfullhashraw}{3446138a4a5e32514c796e6e2349e8f9}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{La urbanización no planificada y el aumento de la población han incrementado los problemas de movilidad en la ciudad de San Salvador (El Salvador). Después del COVID-19, el parque vehicular en el área metropolitana se incrementó hasta un 150 \% y con ello los problemas relacionados con la congestión vial. En la búsqueda de soluciones innovadoras para abordar los desafíos que conllevan estos problemas, los algoritmos genéticos surgen como una herramienta revolucionaria que permite explorar nuevas soluciones. En esta investigación se realizó una aplicación de algoritmos genéticos, junto a una simulación de un patrón de tráfico para un segmento de la red vial, a fin de encontrar la secuencia de estados óptima en cada semáforo en la red de estudio. Esto con el objetivo de optimizar el flujo vehicular y disminuir el tiempo de espera para transitar por las vías.Unplanned urbanization and population growth have increased mobility problems in the city of San Salvador, El Salvador. After COVID-19, the number of vehicles in the metropolitan area increased up to 150 \% and with it the problems related to road congestion. In the search for innovative solutions to address the challenges posed by these problems, genetic algorithms emerge as a revolutionary tool to explore new solutions. In this research we carried out an application of genetic algorithms together with a simulation of a traffic pattern for a segment of the road network to find the optimal sequence of states in each traffic light in the study network with the objective of optimizing the vehicular flow and decreasing the waiting time to transit through the roads.}
+      \field{issn}{1992-6510}
+      \field{issue}{58}
+      \field{journaltitle}{Realidad y Reflexión}
+      \field{month}{12}
+      \field{title}{Optimización del flujo vehicular mediante el uso de algoritmos genéticos en un tramo de San Salvador}
+      \field{year}{2023}
+      \field{pages}{131\bibrangedash 145}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.5377/ryr.v1i58.17401
+      \endverb
+    \endentry
+    \entry{MedinaNolazco2015}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=70290089e76a39fed78e9a6811d7c604}{%
+           family={Nolazco},
+           familyi={N\bibinitperiod},
+           given={Javier\bibnamedelimb Denis\bibnamedelima Medina},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Pontificia Universidad Católica del Perú}%
+      }
+      \list{location}{1}{%
+        {Lima, Perú}%
+      }
+      \strng{namehash}{70290089e76a39fed78e9a6811d7c604}
+      \strng{fullhash}{70290089e76a39fed78e9a6811d7c604}
+      \strng{fullhashraw}{70290089e76a39fed78e9a6811d7c604}
+      \strng{bibnamehash}{70290089e76a39fed78e9a6811d7c604}
+      \strng{authorbibnamehash}{70290089e76a39fed78e9a6811d7c604}
+      \strng{authornamehash}{70290089e76a39fed78e9a6811d7c604}
+      \strng{authorfullhash}{70290089e76a39fed78e9a6811d7c604}
+      \strng{authorfullhashraw}{70290089e76a39fed78e9a6811d7c604}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Publicado con autorización del autor}
+      \field{title}{Implementación de un algoritmo genético para la optimización de flujo vehicular aplicado a la fase de tiempos en las intersecciones de un corredor vial}
+      \field{type}{Tesis para optar el Título de Ingeniero Informático}
+      \field{year}{2015}
+    \endentry
+    \entry{AldsS2014}{report}{}{}
+      \name{author}{2}{}{%
+        {{hash=bc5f6e7d99bf7952658e0fe609f28c07}{%
+           family={S},
+           familyi={S\bibinitperiod},
+           given={Milton\bibnamedelimb R\bibnamedelima Aldás},
+           giveni={M\bibinitperiod\bibinitdelim R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=5c743cd6ac3c5eff1914a00a240f8eaf}{%
+           family={C},
+           familyi={C\bibinitperiod},
+           given={Marco\bibnamedelimb J\bibnamedelima Flores},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{2a53ee00c609de9cf6aee8c55479af26}
+      \strng{fullhash}{2a53ee00c609de9cf6aee8c55479af26}
+      \strng{fullhashraw}{2a53ee00c609de9cf6aee8c55479af26}
+      \strng{bibnamehash}{2a53ee00c609de9cf6aee8c55479af26}
+      \strng{authorbibnamehash}{2a53ee00c609de9cf6aee8c55479af26}
+      \strng{authornamehash}{2a53ee00c609de9cf6aee8c55479af26}
+      \strng{authorfullhash}{2a53ee00c609de9cf6aee8c55479af26}
+      \strng{authorfullhashraw}{2a53ee00c609de9cf6aee8c55479af26}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{RESUMEN En este trabajo se ha desarrollado un nuevo método basado en Inteligencia Artificial para resolver un problema del matriz origen-destino (O-D) aplicado al caso de una red de tráfico vehicular en la ciudad de Ambato. El método implementado, basado en algoritmos genéticos (AG), resuelve el problema de minimización asociado al problema de matriz O-D. Para validar la técnica, se ha utilizado una red vial correspondiente a la zona del Mercado Modelo en la ciudad de Ambato, que es una zona de alta congestión vehicular. Palabras clave: Redes de tráfico, algoritmos genéticos, optimización. ABSTRACT A new method, based on Artificial Intelligence for solving the Origin-Destination problem (O-D), was developed and applied to the vehicular traffic network of the city of Ambato. The method, based on genetic algorithms (GA), solves the minimization problem associated with the O-D problem. To validate the technique, it has been used the Mercado Modelo network from the Ambato city, which is an area of high vehicular traffic congestion.}
+      \field{title}{Modelo origen destino para estimar el flujo de tráfico usando algoritmos genéticos}
+      \field{type}{techreport}
+      \field{year}{2014}
+      \keyw{Traffic networks,genetic algorithms,optimization}
+    \endentry
+    \entry{ine-servicios-publicos-2025}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=562958e6bd37bbb48e1e1a29fb75cce8}{%
+           family={{Instituto Nacional de Estadística (INE)}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {INE}%
+      }
+      \list{location}{1}{%
+        {Tegucigalpa, Honduras}%
+      }
+      \strng{namehash}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \strng{fullhash}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \strng{fullhashraw}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \strng{bibnamehash}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \strng{authorbibnamehash}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \strng{authornamehash}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \strng{authorfullhash}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \strng{authorfullhashraw}{562958e6bd37bbb48e1e1a29fb75cce8}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{12}
+      \field{title}{Boletín Servicios Públicos en Honduras, 2020-2024}
+      \field{type}{Informe Institucional}
+      \field{year}{2025}
+      \field{pages}{10}
+      \range{pages}{1}
+      \verb{urlraw}
+      \verb https://ine.gob.hn/wp-content/uploads/2025/12/Servicios-publicos_2020-2024.pdf
+      \endverb
+      \verb{url}
+      \verb https://ine.gob.hn/wp-content/uploads/2025/12/Servicios-publicos_2020-2024.pdf
+      \endverb
+    \endentry
+    \entry{calymayor2018ingenieria}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=58ff50d9cd65e2e7ddf0b6dde4ef4354}{%
+           family={Cal\bibnamedelimb y\bibnamedelimb Mayor\bibnamedelimb Reyes\bibnamedelima Spíndola},
+           familyi={C\bibinitperiod\bibinitdelim y\bibinitperiod\bibinitdelim M\bibinitperiod\bibinitdelim R\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={Rafael},
+           giveni={R\bibinitperiod}}}%
+        {{hash=1997309cb4b48de0b0638192951a5185}{%
+           family={Cárdenas\bibnamedelima Grisales},
+           familyi={C\bibinitperiod\bibinitdelim G\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Ciudad de México, México}%
+      }
+      \list{publisher}{1}{%
+        {Alfaomega Grupo Editor}%
+      }
+      \strng{namehash}{54dbbb06e053218676da25206ee41f47}
+      \strng{fullhash}{54dbbb06e053218676da25206ee41f47}
+      \strng{fullhashraw}{54dbbb06e053218676da25206ee41f47}
+      \strng{bibnamehash}{54dbbb06e053218676da25206ee41f47}
+      \strng{authorbibnamehash}{54dbbb06e053218676da25206ee41f47}
+      \strng{authornamehash}{54dbbb06e053218676da25206ee41f47}
+      \strng{authorfullhash}{54dbbb06e053218676da25206ee41f47}
+      \strng{authorfullhashraw}{54dbbb06e053218676da25206ee41f47}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{9a}
+      \field{isbn}{9789587784152}
+      \field{title}{Ingeniería de tránsito: fundamentos y aplicaciones}
+      \field{year}{2018}
+    \endentry
+    \entry{ine2018comayagua}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=a47a81adfd6b4513ddd86da671d47025}{%
+           family={{Instituto Nacional de Estadísticas}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Instituto Nacional de Estadísticas}%
+      }
+      \list{location}{1}{%
+        {Tegucigalpa, Honduras}%
+      }
+      \strng{namehash}{a47a81adfd6b4513ddd86da671d47025}
+      \strng{fullhash}{a47a81adfd6b4513ddd86da671d47025}
+      \strng{fullhashraw}{a47a81adfd6b4513ddd86da671d47025}
+      \strng{bibnamehash}{a47a81adfd6b4513ddd86da671d47025}
+      \strng{authorbibnamehash}{a47a81adfd6b4513ddd86da671d47025}
+      \strng{authornamehash}{a47a81adfd6b4513ddd86da671d47025}
+      \strng{authorfullhash}{a47a81adfd6b4513ddd86da671d47025}
+      \strng{authorfullhashraw}{a47a81adfd6b4513ddd86da671d47025}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Comayagua: Perfil municipal de indicadores estadísticos}
+      \field{type}{techreport}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://temp.ine.gob.hn/wp-content/uploads/2025/02/Comayagua-Comayagua-2018.pdf
+      \endverb
+      \verb{url}
+      \verb https://temp.ine.gob.hn/wp-content/uploads/2025/02/Comayagua-Comayagua-2018.pdf
+      \endverb
+    \endentry
+    \entry{odh2026comayagua}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=31e241ca8252f889c592c9abdf5117cb}{%
+           family={{Observatorio de Derechos Humanos}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{31e241ca8252f889c592c9abdf5117cb}
+      \strng{fullhash}{31e241ca8252f889c592c9abdf5117cb}
+      \strng{fullhashraw}{31e241ca8252f889c592c9abdf5117cb}
+      \strng{bibnamehash}{31e241ca8252f889c592c9abdf5117cb}
+      \strng{authorbibnamehash}{31e241ca8252f889c592c9abdf5117cb}
+      \strng{authornamehash}{31e241ca8252f889c592c9abdf5117cb}
+      \strng{authorfullhash}{31e241ca8252f889c592c9abdf5117cb}
+      \strng{authorfullhashraw}{31e241ca8252f889c592c9abdf5117cb}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Portal de datos del Observatorio de Derechos Humanos (SEDH)}
+      \field{title}{Perfil sociodemográfico y movilidad en Comayagua}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://odh.sedh.gob.hn/category/view/70/comayagua
+      \endverb
+      \verb{url}
+      \verb https://odh.sedh.gob.hn/category/view/70/comayagua
+      \endverb
+    \endentry
+    \entry{Siri2021}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=b586baecfd7211eca0b581f611c967ce}{%
+           family={Siri},
+           familyi={S\bibinitperiod},
+           given={Silvia},
+           giveni={S\bibinitperiod}}}%
+        {{hash=bd8c724cc7cb74951d46481313007dd1}{%
+           family={Pasquale},
+           familyi={P\bibinitperiod},
+           given={Cecilia},
+           giveni={C\bibinitperiod}}}%
+        {{hash=3e5a111e2e475e133be61357d5cb7c10}{%
+           family={Sacone},
+           familyi={S\bibinitperiod},
+           given={Simona},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c8bb77c576ae34d49fb4871bffc14468}{%
+           family={Ferrara},
+           familyi={F\bibinitperiod},
+           given={Antonella},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier Ltd}%
+      }
+      \strng{namehash}{e98304fd744fa16f3fc2a00a4214fbc5}
+      \strng{fullhash}{91f450d24696826c5fda0736e22b1667}
+      \strng{fullhashraw}{91f450d24696826c5fda0736e22b1667}
+      \strng{bibnamehash}{91f450d24696826c5fda0736e22b1667}
+      \strng{authorbibnamehash}{91f450d24696826c5fda0736e22b1667}
+      \strng{authornamehash}{e98304fd744fa16f3fc2a00a4214fbc5}
+      \strng{authorfullhash}{91f450d24696826c5fda0736e22b1667}
+      \strng{authorfullhashraw}{91f450d24696826c5fda0736e22b1667}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Freeway traffic control is a broad research area, not only interesting for its applicative perspective, but also highly motivating for theoretical investigations. This research topic has been developed in the last decades by different research groups worldwide and still offers open problems and issues to tackle which may be a source of inspiration for the community of control engineers and scientists. Since the recent technological advances towards autonomous and connected vehicles suggest that a new era for road traffic is around the corner, a survey on well-established control methods for freeway traffic networks seems particularly useful now, to fix a milestone for all the researchers in the area, in order to be ready to face the challenges of the future traffic scenarios. In this survey paper, the control approaches developed in the last decades for freeway traffic control are reviewed and a bibliometric analysis on recent scientific works addressing this topic is reported.}
+      \field{issn}{00051098}
+      \field{journaltitle}{Automatica}
+      \field{month}{8}
+      \field{title}{Freeway traffic control: A survey}
+      \field{volume}{130}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.1016/j.automatica.2021.109655
+      \endverb
+      \keyw{Control methods and algorithms,Freeway traffic networks,Integrated traffic management,Large scale complex systems,Traffic models}
+    \endentry
+    \entry{Dijkstra1959}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=fa6182769b69c9f7b1559f8430d88929}{%
+           family={Dijkstra},
+           familyi={D\bibinitperiod},
+           given={E\bibnamedelima W},
+           giveni={E\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{fa6182769b69c9f7b1559f8430d88929}
+      \strng{fullhash}{fa6182769b69c9f7b1559f8430d88929}
+      \strng{fullhashraw}{fa6182769b69c9f7b1559f8430d88929}
+      \strng{bibnamehash}{fa6182769b69c9f7b1559f8430d88929}
+      \strng{authorbibnamehash}{fa6182769b69c9f7b1559f8430d88929}
+      \strng{authornamehash}{fa6182769b69c9f7b1559f8430d88929}
+      \strng{authorfullhash}{fa6182769b69c9f7b1559f8430d88929}
+      \strng{authorfullhashraw}{fa6182769b69c9f7b1559f8430d88929}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We consider n points (nodes), some or all pairs of which are connected by a branch; the length of each branch is given. We restrict ourselves to the case where at least one path exists between any two nodes. We now consider two problems. Problem 1. Constrnct the tree of minimum total length between the n nodes. (A tree is a graph with one and only one path between every two nodes.) In the course of the construction that we present here, the branches are subdivided into three sets: I. the branches definitely assignec~ to the tree under construction (they will form a subtree) ; II. the branches from which the next branch to be added to set I, will be selected ; III. the remaining branches (rejected or not yet considered). The nodes are subdivided into two sets: A. the nodes connected by the branches of set I, B. the remaining nodes (one and only one branch of set II will lead to each of these nodes), We start the construction by choosing an arbitrary node as the only member of set A, and by placing all branches that end in this node in set II. To start with, set I is empty. From then onwards we perform the following two steps repeatedly. Step 1. The shortest branch of set II is removed from this set and added to set I. As a result one node is transferred from set B to set A. Step 2. Consider the branches leading from the node, that has just been transferred to set A, to the nodes that are still in set B. If the branch under consideration is longer than the corresponding branch in set II, it is rejected; it it is shorter, it reptaces the corresponding branch in set Ii, and the latter is rejected. We then return to step I and repeat the process until sets II and ]3 are empty. The branches in set I form the tree required. The solution given here is to be preferred to the solution given by J.B. KRUSKAL [1] and those given by H. LOBERMAN and A. WEINBERGER [2]. In their solutions all the-possibly 89-branches are first of all sorted according to length. Even if the length of the branches is a computable function of the node coordinates, their methods demand that data for all branches are stored simultaneously. Our method only requires the simultaneous storing of Numbs. Nath. Bd. 4. i9}
+      \field{journaltitle}{Numerische Mathematik ~}
+      \field{title}{A Note on Two Problems in Connexion with Graphs}
+      \field{type}{techreport}
+      \field{year}{1959}
+      \field{pages}{269\bibrangedash 271}
+      \range{pages}{3}
+    \endentry
+    \entry{alvarenga2020}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=47163e0663e3e4cd96bda008c1a1f178}{%
+           family={Alvarenga},
+           familyi={A\bibinitperiod},
+           given={Jose\bibnamedelima Mauricio},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{47163e0663e3e4cd96bda008c1a1f178}
+      \strng{fullhash}{47163e0663e3e4cd96bda008c1a1f178}
+      \strng{fullhashraw}{47163e0663e3e4cd96bda008c1a1f178}
+      \strng{bibnamehash}{47163e0663e3e4cd96bda008c1a1f178}
+      \strng{authorbibnamehash}{47163e0663e3e4cd96bda008c1a1f178}
+      \strng{authornamehash}{47163e0663e3e4cd96bda008c1a1f178}
+      \strng{authorfullhash}{47163e0663e3e4cd96bda008c1a1f178}
+      \strng{authorfullhashraw}{47163e0663e3e4cd96bda008c1a1f178}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Un modelo de ﬂujo de tráﬁco vehicular en una red vial}
+      \field{type}{mathesis}
+      \field{year}{2020}
+    \endentry
+    \entry{SantistebanGonzlez2017}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=4a7cb8ef8ac5554034bc500bc3e45018}{%
+           family={González},
+           familyi={G\bibinitperiod},
+           given={Christoper\bibnamedelimb Emanuel\bibnamedelima Santisteban},
+           giveni={C\bibinitperiod\bibinitdelim E\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=1330846812127241148968348992e99d}{%
+           family={Elizabeth},
+           familyi={E\bibinitperiod},
+           given={María},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4494658d1a1b91e644351a1484daeb02}{%
+           family={Díaz},
+           familyi={D\bibinitperiod},
+           given={Aldana},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{c7b7decbd383b81d48a6e24045597212}
+      \strng{fullhash}{1dfe27f659525a08401abd81fb5ea628}
+      \strng{fullhashraw}{1dfe27f659525a08401abd81fb5ea628}
+      \strng{bibnamehash}{1dfe27f659525a08401abd81fb5ea628}
+      \strng{authorbibnamehash}{1dfe27f659525a08401abd81fb5ea628}
+      \strng{authornamehash}{c7b7decbd383b81d48a6e24045597212}
+      \strng{authorfullhash}{1dfe27f659525a08401abd81fb5ea628}
+      \strng{authorfullhashraw}{1dfe27f659525a08401abd81fb5ea628}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Palabras clave Algoritmos genéticos, tráfico vehicular, función fitness, reordenamiento vial. The road reordering is a trend that is being adopted in Guatemala City to redistribute vehicular traffic in an orderly and smoothly manner. This research seeks to support these efforts by applying technology to everyday problems as it is transportation from one place to another. There has been research seeking to provide technological solutions to vehicular traffic, like using genetic algorithms for route optimization in terms of space or time; however, it is clear the need to include additional parameters such as traffic flow, accidents and waiting times at traffic lights that allow simulations more attached to reality and get accurate results. This research sought to support the road reordering by creating a genetic algorithm whose fitness function calculates optimal routes in terms of distance , time and speed, taking into consideration random events like traffic accidents, the density of traffic and time waiting at traffic lights, this genetic algorithm was used in a prototype which allows to graphically display the calculated route. El reordenamiento vial es una tendencia que se está adoptando en la ciudad de Guatemala, para redis-tribuir el tráfico de una manera más ordenada y fluida. La presente investigación busca apoyar es-tos esfuerzos, mediante la aplicación de tecnología a problemas cotidianos como transportarse de un lugar a otro. Se han realizado diversas investiga-ciones que buscan ofrecer soluciones tecnológicas al tráfico vehicular, mediante el enfoque de algo-ritmos genéticos se ha buscado la optimización de rutas en términos de espacio o tiempo; sin embargo, es evidente la necesidad de incluir parámetros adi-cionales como el flujo vehicular, posibles accidentes y tiempos de espera en semáforos, que permitan realizar simulaciones más apegadas a la realidad y obtener resultados más exactos. La presente investigación busca apoyar el reordena-miento vial, mediante la creación de un algoritmo genético cuya función fitness calcule rutas óptimas en términos de la distancia, tiempo y velocidad, se toman en consideración eventos aleatorios como accidentes de tránsito, la densidad del tráfico vehicular y el tiempo de espera en los semáforos, dicho algoritmo genético, se utiliza en un prototipo el cual permite visualizar de manera gráfica la ruta calculada. Resumen Abstract TRANSFERENCIA TECNOLÓGICA 83}
+      \field{issn}{2518-4725}
+      \field{issue}{1}
+      \field{title}{ALGORITMOS GENÉTICOS APLICADOS AL TRÁFICO VEHICULAR DE LA CIUDAD CAPITAL DE GUATEMALA PARA BÚSQUEDA DE RUTAS ALTERNAS EFICIENTES QUE APOYEN EL REORDENAMIENTO VIAL}
+      \field{year}{2017}
+      \keyw{Genetic Algorithms,Vehicular traffic,fitness func-tion,roads reorderin}
+    \endentry
+    \entry{umng_vias_transporte}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=41f48e513cdf408b4f98a4ac3527277d}{%
+           family={{Universidad Militar Nueva Granada}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{41f48e513cdf408b4f98a4ac3527277d}
+      \strng{fullhash}{41f48e513cdf408b4f98a4ac3527277d}
+      \strng{fullhashraw}{41f48e513cdf408b4f98a4ac3527277d}
+      \strng{bibnamehash}{41f48e513cdf408b4f98a4ac3527277d}
+      \strng{authorbibnamehash}{41f48e513cdf408b4f98a4ac3527277d}
+      \strng{authornamehash}{41f48e513cdf408b4f98a4ac3527277d}
+      \strng{authorfullhash}{41f48e513cdf408b4f98a4ac3527277d}
+      \strng{authorfullhashraw}{41f48e513cdf408b4f98a4ac3527277d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Plataforma virtual de aprendizaje (Ecosistema ODIN)}
+      \field{note}{Facultad de Estudios a Distancia}
+      \field{title}{Vías y transporte urbano: Unidad 1}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb http://virtual.umng.edu.co/distancia/ecosistema/odin/odin_desktop.php?path=Li4vb3Zhcy9pbmdlbmllcmlhX2NpdmlsL3ZpYXNfeV90cmFuc3BvcnRlX3VyYmFuby91bmlkYWRfMS8
+      \endverb
+      \verb{url}
+      \verb http://virtual.umng.edu.co/distancia/ecosistema/odin/odin_desktop.php?path=Li4vb3Zhcy9pbmdlbmllcmlhX2NpdmlsL3ZpYXNfeV90cmFuc3BvcnRlX3VyYmFuby91bmlkYWRfMS8
+      \endverb
+    \endentry
+    \entry{plan-movilidad-tegucigalpa-2012}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=2e20c7429f1ab563361ce9df7c8511e6}{%
+           family={Ejecutivo},
+           familyi={E\bibinitperiod},
+           given={Resumen},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{2e20c7429f1ab563361ce9df7c8511e6}
+      \strng{fullhash}{2e20c7429f1ab563361ce9df7c8511e6}
+      \strng{fullhashraw}{2e20c7429f1ab563361ce9df7c8511e6}
+      \strng{bibnamehash}{2e20c7429f1ab563361ce9df7c8511e6}
+      \strng{authorbibnamehash}{2e20c7429f1ab563361ce9df7c8511e6}
+      \strng{authornamehash}{2e20c7429f1ab563361ce9df7c8511e6}
+      \strng{authorfullhash}{2e20c7429f1ab563361ce9df7c8511e6}
+      \strng{authorfullhashraw}{2e20c7429f1ab563361ce9df7c8511e6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Estudio de Apoyo al Plan de Movilidad Urbana Sostenible (PMUS) para el Distrito Central de Tegucigalpa y Comayagüela Informe Final}
+      \field{type}{techreport}
+    \endentry
+    \entry{Bautista2018}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=a55f067a1bcda1c104db6d9283943678}{%
+           family={Bautista},
+           familyi={B\bibinitperiod},
+           given={Andrés\bibnamedelima Felipe},
+           giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Universidad Pedagogica y Tecnologica de Colombia}%
+      }
+      \strng{namehash}{a55f067a1bcda1c104db6d9283943678}
+      \strng{fullhash}{a55f067a1bcda1c104db6d9283943678}
+      \strng{fullhashraw}{a55f067a1bcda1c104db6d9283943678}
+      \strng{bibnamehash}{a55f067a1bcda1c104db6d9283943678}
+      \strng{authorbibnamehash}{a55f067a1bcda1c104db6d9283943678}
+      \strng{authornamehash}{a55f067a1bcda1c104db6d9283943678}
+      \strng{authorfullhash}{a55f067a1bcda1c104db6d9283943678}
+      \strng{authorfullhashraw}{a55f067a1bcda1c104db6d9283943678}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Se analiza la red vial intermunicipal del microsistema regional de la provincia Centro en el departamento de Boyacá, a través de la combinación de diferentes indicadores del análisis de redes, la teoría de grafos y de herramientas de los Sistemas de Información Geográfica como un instrumento útil al conocimiento de la funcionalidad, centralidad y desequilibrios presentes de su configuración espacial. Del análisis se obtiene una imagen de la densidad de accesibilidad relativa que permite estimar los escenarios de accesibilidad real e ideal, identificando patrones espaciales que ponen de presente el grado de desintegración y desigualdades territoriales en términos de las características topológicas de la red vial de transportes.}
+      \field{issn}{0123-3769}
+      \field{issue}{1}
+      \field{journaltitle}{Perspectiva Geográfica}
+      \field{month}{6}
+      \field{title}{Análisis de accesibilidad y conectividad de la red vial intermunicipal en el micro-sistema regional de la provincia Centro en Boyacá, Colombia}
+      \field{volume}{23}
+      \field{year}{2018}
+      \verb{doi}
+      \verb 10.19053/01233769.8058
+      \endverb
+    \endentry
+    \entry{bondy2008graph}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=d63dfbf2d538d6068f623afa57568729}{%
+           family={Bondy},
+           familyi={B\bibinitperiod},
+           given={John\bibnamedelima Adrian},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=44cfb76b2ac4dfb64db88edfbc0a8abd}{%
+           family={Murty},
+           familyi={M\bibinitperiod},
+           given={U.S.R.},
+           giveni={U\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {London, UK}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{f3e38ac9b70e4953695d4def264b1e43}
+      \strng{fullhash}{f3e38ac9b70e4953695d4def264b1e43}
+      \strng{fullhashraw}{f3e38ac9b70e4953695d4def264b1e43}
+      \strng{bibnamehash}{f3e38ac9b70e4953695d4def264b1e43}
+      \strng{authorbibnamehash}{f3e38ac9b70e4953695d4def264b1e43}
+      \strng{authornamehash}{f3e38ac9b70e4953695d4def264b1e43}
+      \strng{authorfullhash}{f3e38ac9b70e4953695d4def264b1e43}
+      \strng{authorfullhashraw}{f3e38ac9b70e4953695d4def264b1e43}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Graph Theory}
+      \field{year}{2008}
+    \endentry
+    \entry{gomez2016teoria}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=538773ecff14dc10a6cbd695c5f196d6}{%
+           family={Gómez\bibnamedelima Sánchez},
+           familyi={G\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={Juan\bibnamedelima Jesús},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Universidad de Sevilla}%
+      }
+      \list{location}{1}{%
+        {Sevilla, España}%
+      }
+      \strng{namehash}{538773ecff14dc10a6cbd695c5f196d6}
+      \strng{fullhash}{538773ecff14dc10a6cbd695c5f196d6}
+      \strng{fullhashraw}{538773ecff14dc10a6cbd695c5f196d6}
+      \strng{bibnamehash}{538773ecff14dc10a6cbd695c5f196d6}
+      \strng{authorbibnamehash}{538773ecff14dc10a6cbd695c5f196d6}
+      \strng{authornamehash}{538773ecff14dc10a6cbd695c5f196d6}
+      \strng{authorfullhash}{538773ecff14dc10a6cbd695c5f196d6}
+      \strng{authorfullhashraw}{538773ecff14dc10a6cbd695c5f196d6}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Teoría de grafos y sus aplicaciones}
+      \field{type}{Trabajo de Fin de Grado}
+      \field{year}{2016}
+      \verb{urlraw}
+      \verb https://idus.us.es/handle/11441/47690
+      \endverb
+      \verb{url}
+      \verb https://idus.us.es/handle/11441/47690
+      \endverb
+    \endentry
+    \entry{Boeing2017}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=6a97e7860ba89ae913db592b29249440}{%
+           family={Boeing},
+           familyi={B\bibinitperiod},
+           given={Geoff},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier Ltd}%
+      }
+      \strng{namehash}{6a97e7860ba89ae913db592b29249440}
+      \strng{fullhash}{6a97e7860ba89ae913db592b29249440}
+      \strng{fullhashraw}{6a97e7860ba89ae913db592b29249440}
+      \strng{bibnamehash}{6a97e7860ba89ae913db592b29249440}
+      \strng{authorbibnamehash}{6a97e7860ba89ae913db592b29249440}
+      \strng{authornamehash}{6a97e7860ba89ae913db592b29249440}
+      \strng{authorfullhash}{6a97e7860ba89ae913db592b29249440}
+      \strng{authorfullhashraw}{6a97e7860ba89ae913db592b29249440}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Urban scholars have studied street networks in various ways, but there are data availability and consistency limitations to the current urban planning/street network analysis literature. To address these challenges, this article presents OSMnx, a new tool to make the collection of data and creation and analysis of street networks simple, consistent, automatable and sound from the perspectives of graph theory, transportation, and urban design. OSMnx contributes five significant capabilities for researchers and practitioners: first, the automated downloading of political boundaries and building footprints; second, the tailored and automated downloading and constructing of street network data from OpenStreetMap; third, the algorithmic correction of network topology; fourth, the ability to save street networks to disk as shapefiles, GraphML, or SVG files; and fifth, the ability to analyze street networks, including calculating routes, projecting and visualizing networks, and calculating metric and topological measures. These measures include those common in urban design and transportation studies, as well as advanced measures of the structure and topology of the network. Finally, this article presents a simple case study using OSMnx to construct and analyze street networks in Portland, Oregon.}
+      \field{issn}{01989715}
+      \field{journaltitle}{Computers, Environment and Urban Systems}
+      \field{month}{9}
+      \field{title}{OSMnx: New methods for acquiring, constructing, analyzing, and visualizing complex street networks}
+      \field{volume}{65}
+      \field{year}{2017}
+      \field{pages}{126\bibrangedash 139}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1016/j.compenvurbsys.2017.05.004
+      \endverb
+      \keyw{Complex networks,GIS,OpenStreetMap,Python,Resilience,Street network,Transportation,Urban design,Urban form,Visualization}
+    \endentry
+    \entry{brovelli2016}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=453886437caf394fcb73a8fe41ff0887}{%
+           family={Brovelli},
+           familyi={B\bibinitperiod},
+           given={Maria\bibnamedelima Antonia},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=af0cf1d9ab3521140436d89c8859ac71}{%
+           family={Minghini},
+           familyi={M\bibinitperiod},
+           given={Marco},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fa0455b441a121c651a5c9aa5922fe2d}{%
+           family={Molinari},
+           familyi={M\bibinitperiod},
+           given={Monia},
+           giveni={M\bibinitperiod}}}%
+        {{hash=118ce8006d9537341b85fd1eb39fd928}{%
+           family={Mooney},
+           familyi={M\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{27f7404cf0519090ec708f6efadc122a}
+      \strng{fullhash}{e475e03cb9c18ef4dc6ae31be3585a4e}
+      \strng{fullhashraw}{e475e03cb9c18ef4dc6ae31be3585a4e}
+      \strng{bibnamehash}{e475e03cb9c18ef4dc6ae31be3585a4e}
+      \strng{authorbibnamehash}{e475e03cb9c18ef4dc6ae31be3585a4e}
+      \strng{authornamehash}{27f7404cf0519090ec708f6efadc122a}
+      \strng{authorfullhash}{e475e03cb9c18ef4dc6ae31be3585a4e}
+      \strng{authorfullhashraw}{e475e03cb9c18ef4dc6ae31be3585a4e}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Transactions in GIS}
+      \field{number}{2}
+      \field{title}{Towards an automated comparison of OpenStreetMap with authoritative road datasets}
+      \field{volume}{21}
+      \field{year}{2017}
+      \field{pages}{191\bibrangedash 206}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1111/tgis.12182
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/10.1111/tgis.12182
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/10.1111/tgis.12182
+      \endverb
+    \endentry
+    \entry{sakakibara2004}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=2bb92359b93b2c9e8c0834c8486b7f9f}{%
+           family={Sakakibara},
+           familyi={S\bibinitperiod},
+           given={Hiroyuki},
+           giveni={H\bibinitperiod}}}%
+        {{hash=08a85daf0040b745094138de2ad57475}{%
+           family={Kajitani},
+           familyi={K\bibinitperiod},
+           given={Yoshio},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=15bfa770fb4ff8cafc719a52cf779c92}{%
+           family={Okada},
+           familyi={O\bibinitperiod},
+           given={Norio},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{34024b71edbc6b16846c9ac43dc88d29}
+      \strng{fullhash}{e19cc3ec7174d0c3355fa92758d61e2d}
+      \strng{fullhashraw}{e19cc3ec7174d0c3355fa92758d61e2d}
+      \strng{bibnamehash}{e19cc3ec7174d0c3355fa92758d61e2d}
+      \strng{authorbibnamehash}{e19cc3ec7174d0c3355fa92758d61e2d}
+      \strng{authornamehash}{34024b71edbc6b16846c9ac43dc88d29}
+      \strng{authorfullhash}{e19cc3ec7174d0c3355fa92758d61e2d}
+      \strng{authorfullhashraw}{e19cc3ec7174d0c3355fa92758d61e2d}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{In a disaster situation, road networks play a critical role in maintaining routes for evacuation and logistics. In the event of a catastrophic disaster such as an earthquake, part of the road network may be easily broken into isolated components. In this situation, it is critical that individuals in each district have access to vital facilities in their local neighborhood so that no district is isolated. In this paper, we propose using a topological index TI to quantify road network dispersiveness/concentration. Dispersiveness/concentration evaluated by the TI is a valuable approach to evaluate the isolation of districts in a city. We used the index to evaluate dispersiveness/ concentration of a road network in the Hanshin region in Japan, which experienced severe damage in the 1995 Hanshin-Awaji Earthquake. In order to construct the graph for calculating TI, we also present the methodology for specifying effective road links for avoiding functional isolation of districts.}
+      \field{title}{Road Network Robustness for Avoiding Functional Isolation in Disasters}
+      \verb{doi}
+      \verb 10.1061/ASCE0733-947X2004130:5560
+      \endverb
+      \keyw{CE Database subject headings: Risk management,Disasters,Earthquakes,Lifeline systems,Transportation networks,Urban planning,Urban transportation}
+    \endentry
+    \entry{Dong2020}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=cf4ba06bda5923fae6a5af5c507afe7b}{%
+           family={Dong},
+           familyi={D\bibinitperiod},
+           given={Shangjia},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3a03e2fed117f6e7145f763e8db53fa1}{%
+           family={Mostafizi},
+           familyi={M\bibinitperiod},
+           given={Alireza},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e4cfde36f6c77ee05bbbd48cbd7d1522}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Haizhong},
+           giveni={H\bibinitperiod}}}%
+        {{hash=101b2780c163541702124c6c1842d522}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Jianxi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=454b205decd85572e544b67661174894}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xiaopeng},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Society of Civil Engineers (ASCE)}%
+      }
+      \strng{namehash}{a27172b69e691f026c0a0edc31fbe62d}
+      \strng{fullhash}{9bf9fd58f9e57aaa01cf9a217b911103}
+      \strng{fullhashraw}{9bf9fd58f9e57aaa01cf9a217b911103}
+      \strng{bibnamehash}{9bf9fd58f9e57aaa01cf9a217b911103}
+      \strng{authorbibnamehash}{9bf9fd58f9e57aaa01cf9a217b911103}
+      \strng{authornamehash}{a27172b69e691f026c0a0edc31fbe62d}
+      \strng{authorfullhash}{9bf9fd58f9e57aaa01cf9a217b911103}
+      \strng{authorfullhashraw}{9bf9fd58f9e57aaa01cf9a217b911103}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper presents a framework that integrates network theory methods into infrastructure network assessment in order to investigate transportation network robustness from a topological perspective. The objectives of this paper are threefold: (1) develop a framework that can effectively measure network performance under different stress levels (hazard scales); (2) determine the constraints of infrastructure networks' spatially embedded nature in network robustness assessment; and (3) characterize the percolation transition in infrastructure networks and systematically evaluate cities' robustness, and in doing so provide an evidence-driven evaluation framework for urban resilience planning. In this research, 13 city and 3 state transportation networks were investigated through both the proposed simulation and an analytical framework. The results show that (1) certain theoretical methods, such as generating functions, do not apply to transportation network analysis due to their unique spatially embedded features; (2) different city and state transportation networks' degree distribution and percolation dynamics display similar patterns; (3) critical percolation threshold identifies the robustness feature in extreme cases and provides an early warning for urban traffic disruption, and the robustness index accurately measures the network robustness from a holistic point of view; and (4) reducing network spatial complexity by decreasing the node assortativity will make the empirical simulation comply with the theoretical results, which unveils the source of spatial essence inherent in infrastructure networks. Through the validation of different transportation networks, the proposed robustness assessment framework is verified to be able to extend the robustness analysis to a general network.}
+      \field{issn}{1076-0342}
+      \field{issue}{2}
+      \field{journaltitle}{Journal of Infrastructure Systems}
+      \field{month}{6}
+      \field{title}{Measuring the Topological Robustness of Transportation Networks to Disaster-Induced Failures: A Percolation Approach}
+      \field{volume}{26}
+      \field{year}{2020}
+      \verb{doi}
+      \verb 10.1061/(asce)is.1943-555x.0000533
+      \endverb
+    \endentry
+    \entry{crucitti2006centrality}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=304c1921644bb5119f2d0ccae5fc2fdf}{%
+           family={Crucitti},
+           familyi={C\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod}}}%
+        {{hash=078821b95c399c4ffd8297cb26a8beb5}{%
+           family={Latora},
+           familyi={L\bibinitperiod},
+           given={Vito},
+           giveni={V\bibinitperiod}}}%
+        {{hash=99d7c59b9e48e58c18842ad39bf0205c}{%
+           family={Porta},
+           familyi={P\bibinitperiod},
+           given={Sergio},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{0c3bb9d5b6d16365552114c5a0f3bb0c}
+      \strng{fullhash}{5d83c32e6017268f50481bb7b1890f13}
+      \strng{fullhashraw}{5d83c32e6017268f50481bb7b1890f13}
+      \strng{bibnamehash}{5d83c32e6017268f50481bb7b1890f13}
+      \strng{authorbibnamehash}{5d83c32e6017268f50481bb7b1890f13}
+      \strng{authornamehash}{0c3bb9d5b6d16365552114c5a0f3bb0c}
+      \strng{authorfullhash}{5d83c32e6017268f50481bb7b1890f13}
+      \strng{authorfullhashraw}{5d83c32e6017268f50481bb7b1890f13}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical Review E}
+      \field{number}{3}
+      \field{title}{Centrality measures in spatial networks of urban streets}
+      \field{volume}{73}
+      \field{year}{2006}
+      \verb{doi}
+      \verb 10.1103/PhysRevE.73.036111
+      \endverb
+    \endentry
+    \entry{Latora2001}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=078821b95c399c4ffd8297cb26a8beb5}{%
+           family={Latora},
+           familyi={L\bibinitperiod},
+           given={Vito},
+           giveni={V\bibinitperiod}}}%
+        {{hash=4803d059c0279302131fc57239b6f779}{%
+           family={Marchiori},
+           familyi={M\bibinitperiod},
+           given={Massimo},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \strng{fullhash}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \strng{fullhashraw}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \strng{bibnamehash}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \strng{authorbibnamehash}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \strng{authornamehash}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \strng{authorfullhash}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \strng{authorfullhashraw}{d160368d09064fe7d73f6d36c6f0e5e4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We introduce the concept of efficiency of a network as a measure of how efficiently it exchanges information. By using this simple measure, small-world networks are seen as systems that are both globally and locally efficient. This gives a clear physical meaning to the concept of “small world,” and also a precise quantitative analysis of both weighted and unweighted networks. We study neural networks and man-made communication and transportation systems and we show that the underlying general principle of their construction is in fact a small-world principle of high efficiency. © 2001 American Physical Society.}
+      \field{issn}{10797114}
+      \field{issue}{19}
+      \field{journaltitle}{Physical Review Letters}
+      \field{month}{11}
+      \field{title}{Efficient behavior of small-world networks}
+      \field{volume}{87}
+      \field{year}{2001}
+      \field{pages}{198701-1-198701\bibrangedash 4}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1103/PhysRevLett.87.198701
+      \endverb
+    \endentry
+    \entry{Mattsson2015}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=f8013563979d1a70610f071c65b8079b}{%
+           family={Mattsson},
+           familyi={M\bibinitperiod},
+           given={Lars\bibnamedelima Göran},
+           giveni={L\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=af6fc9ee35fbf101ab664e1a1d2f759d}{%
+           family={Jenelius},
+           familyi={J\bibinitperiod},
+           given={Erik},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier Ltd}%
+      }
+      \strng{namehash}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \strng{fullhash}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \strng{fullhashraw}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \strng{bibnamehash}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \strng{authorbibnamehash}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \strng{authornamehash}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \strng{authorfullhash}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \strng{authorfullhashraw}{131e0ea49ce8d216dd892d8eed7c73bf}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The transport system is critical to the welfare of modern societies. This article provides an overview of recent research on vulnerability and resilience of transport systems. Definitions of vulnerability and resilience are formulated and discussed together with related concepts. In the increasing and extensive literature of transport vulnerability studies, two distinct traditions are identified. One tradition with roots in graph theory studies the vulnerability of transport networks based on their topological properties. The other tradition also represents the demand and supply side of the transport systems to allow for a more complete assessment of the consequences of disruptions or disasters for the users and society. The merits and drawbacks of the approaches are discussed. The concept of resilience offers a broader socio-technical perspective on the transport system's capacity to maintain or quickly recover its function after a disruption or a disaster. The transport resilience literature is less abundant, especially concerning the post-disaster phases of response and recovery. The research on transport system vulnerability and resilience is now a mature field with a developed methodology and a large amount of research findings with large potential practical usefulness. The authors argue that more cross-disciplinary collaborations between authorities, operators and researchers would be desirable to transform this knowledge into practical strategies to strengthen the resilience of the transport system.}
+      \field{issn}{09658564}
+      \field{journaltitle}{Transportation Research Part A: Policy and Practice}
+      \field{month}{11}
+      \field{title}{Vulnerability and resilience of transport systems - A discussion of recent research}
+      \field{volume}{81}
+      \field{year}{2015}
+      \field{pages}{16\bibrangedash 34}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1016/j.tra.2015.06.002
+      \endverb
+      \keyw{Disruption,Graph theory,Reliability,Resilience,Transport networks,Vulnerability}
+    \endentry
+    \entry{Brown2006}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=020ebe172b5ac794550ba240f0ef9d22}{%
+           family={Brown},
+           familyi={B\bibinitperiod},
+           given={Gerald},
+           giveni={G\bibinitperiod}}}%
+        {{hash=25b85831bb34516845c1eedfa26e26c9}{%
+           family={Carlyle},
+           familyi={C\bibinitperiod},
+           given={Matthew},
+           giveni={M\bibinitperiod}}}%
+        {{hash=dc01a269627fe0dcc2e87972955b5de7}{%
+           family={Salmerón},
+           familyi={S\bibinitperiod},
+           given={Javier},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f3b98e1571fc09c6b507e9dea514ed34}{%
+           family={Wood},
+           familyi={W\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{cf0222c24c6ad2055812b61575123adb}
+      \strng{fullhash}{3540323418ddd7dcf31e1eafcc1be7cc}
+      \strng{fullhashraw}{3540323418ddd7dcf31e1eafcc1be7cc}
+      \strng{bibnamehash}{3540323418ddd7dcf31e1eafcc1be7cc}
+      \strng{authorbibnamehash}{3540323418ddd7dcf31e1eafcc1be7cc}
+      \strng{authornamehash}{cf0222c24c6ad2055812b61575123adb}
+      \strng{authorfullhash}{3540323418ddd7dcf31e1eafcc1be7cc}
+      \strng{authorfullhashraw}{3540323418ddd7dcf31e1eafcc1be7cc}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We apply new bilevel and trilevel optimization models to make critical infrastructure more resilient against terrorist attacks. Each model features an intelligent attacker (terrorists) and a defender (us), information transparency, and sequential actions by attacker and defender. We illustrate with examples of the US Strategic Petroleum Reserve, the US Border Patrol at Yuma, Arizona, and an electrical transmission system. We conclude by reporting insights gained from the modeling experience and many "red-team" exercises. Each exercise gathers open-source data on a real-world infrastructure system, develops an appropriate bilevel or trilevel model, and uses these to identify vulnerabilities in the system or to plan an optimal defense. © 2006 INFORMS.}
+      \field{issn}{00922102}
+      \field{issue}{6}
+      \field{journaltitle}{Interfaces}
+      \field{month}{11}
+      \field{title}{Defending critical infrastructure}
+      \field{volume}{36}
+      \field{year}{2006}
+      \field{pages}{530\bibrangedash 544}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1287/inte.1060.0252
+      \endverb
+      \keyw{Bilevel program,Critical infrastructure protection,Homeland defense,Homeland security,Mixed-integer program,Trilevel program}
+    \endentry
+    \entry{Grubesic2008}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=05d107cf6993c1942a2a213b52b595a4}{%
+           family={Grubesic},
+           familyi={G\bibinitperiod},
+           given={Tony\bibnamedelima H.},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=4705ec96ad67492fc3d4d2f8c4c61079}{%
+           family={Matisziw},
+           familyi={M\bibinitperiod},
+           given={Timothy\bibnamedelima C.},
+           giveni={T\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=c7beb514a37a2b870d1380906835e29b}{%
+           family={Murray},
+           familyi={M\bibinitperiod},
+           given={Alan\bibnamedelima T.},
+           giveni={A\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=b49f69241ee0e6d91d07ae15b1f7792c}{%
+           family={Snediker},
+           familyi={S\bibinitperiod},
+           given={Diane},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{05d54b6bf20486d62142ada48037a5e6}
+      \strng{fullhash}{c6071af036bb87cc7adad82aae6242e8}
+      \strng{fullhashraw}{c6071af036bb87cc7adad82aae6242e8}
+      \strng{bibnamehash}{c6071af036bb87cc7adad82aae6242e8}
+      \strng{authorbibnamehash}{c6071af036bb87cc7adad82aae6242e8}
+      \strng{authornamehash}{05d54b6bf20486d62142ada48037a5e6}
+      \strng{authorfullhash}{c6071af036bb87cc7adad82aae6242e8}
+      \strng{authorfullhashraw}{c6071af036bb87cc7adad82aae6242e8}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{A common theme in analysis and evaluation of network-based critical infrastructure is the assessment of system vulnerability. Graph theoretic, simulation, and optimization-based techniques have played a significant role in examining potential network vulnerabilities given the insights they can provide for mitigating facility loss and prioritizing fortification efforts. Central to these approaches is the concept of facility (arc-node) importance or criticality to system survivability. Assessments of network vulnerability can dramatically differ based on how facility importance is characterized. In this review, various approaches for assessing facility importance and network vulnerability are examined. The key differences in these approaches are the ways in which a facility's role in maintaining network operability is evaluated given arc-node disruption. Comparative results suggest significant differences exist among measures of facility importance and network performance. Furthermore, the subsequent incongruities in these measures and their implications need to be clearly understood to support interdiction risk and vulnerability assessment for critical infrastructures. © 2008 Sage Publication.}
+      \field{issn}{01600176}
+      \field{issue}{1}
+      \field{journaltitle}{International Regional Science Review}
+      \field{month}{1}
+      \field{title}{Comparative approaches for assessing network vulnerability}
+      \field{volume}{31}
+      \field{year}{2008}
+      \field{pages}{88\bibrangedash 112}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.1177/0160017607308679
+      \endverb
+      \keyw{Critical infrastructure,Graph theory,Interdiction,Networks,Scale-free networks}
+    \endentry
+    \entry{Starita2021}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=a1b07fa74f377f3cf03f8d46daf1288a}{%
+           family={Starita},
+           familyi={S\bibinitperiod},
+           given={Stefano},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3ddfd647770b07cd654865872ec88254}{%
+           family={Scaparra},
+           familyi={S\bibinitperiod},
+           given={Maria\bibnamedelima Paola},
+           giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Taylor}%
+        {Francis Ltd.}%
+      }
+      \strng{namehash}{10310edef0da29ebc897537faf0b831c}
+      \strng{fullhash}{10310edef0da29ebc897537faf0b831c}
+      \strng{fullhashraw}{10310edef0da29ebc897537faf0b831c}
+      \strng{bibnamehash}{10310edef0da29ebc897537faf0b831c}
+      \strng{authorbibnamehash}{10310edef0da29ebc897537faf0b831c}
+      \strng{authornamehash}{10310edef0da29ebc897537faf0b831c}
+      \strng{authorfullhash}{10310edef0da29ebc897537faf0b831c}
+      \strng{authorfullhashraw}{10310edef0da29ebc897537faf0b831c}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Road networks are vulnerable to natural and man-made disruptions. The loss of one or many critical links of the network often leads to increased traffic congestion. Therefore, quantitative models are necessary to identify these critical assets so that actions can be taken by decision makers to mitigate the impact of disruptions. This paper proposes an optimisation model to identify the set of arcs that, when lost, results in the worst congestion under user equilibrium traffic. The model is formulated as a bi-level non-linear problem. The challenging formulation is solved via a customised version of Greedy Randomised Adaptive Search Procedure (GRASP) meta-heuristic. Computational experiments are run on a dataset of artificial grids and managerial insights are provided based on popular Sioux and Berlin network case-studies.}
+      \field{issn}{14769360}
+      \field{issue}{7}
+      \field{journaltitle}{Journal of the Operational Research Society}
+      \field{title}{Assessing road network vulnerability: A user equilibrium interdiction model}
+      \field{volume}{72}
+      \field{year}{2021}
+      \field{pages}{1648\bibrangedash 1663}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1080/01605682.2020.1740621
+      \endverb
+      \keyw{Road vulnerability,critical Infrastructure,disruption management,interdiction model,user equilibrium}
+    \endentry
+    \entry{Mengyue2020}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=2df336209857b22f6e77083029ad6325}{%
+           family={Mengyue},
+           familyi={M\bibinitperiod},
+           given={Yang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=f29a8ba25186abb9bd44a8348a941852}{%
+           family={Keping},
+           familyi={K\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Institute of Electrical}%
+        {Electronics Engineers Inc.}%
+      }
+      \strng{namehash}{ce19cb141077e37ca69a568f9feef7d2}
+      \strng{fullhash}{ce19cb141077e37ca69a568f9feef7d2}
+      \strng{fullhashraw}{ce19cb141077e37ca69a568f9feef7d2}
+      \strng{bibnamehash}{ce19cb141077e37ca69a568f9feef7d2}
+      \strng{authorbibnamehash}{ce19cb141077e37ca69a568f9feef7d2}
+      \strng{authornamehash}{ce19cb141077e37ca69a568f9feef7d2}
+      \strng{authorfullhash}{ce19cb141077e37ca69a568f9feef7d2}
+      \strng{authorfullhashraw}{ce19cb141077e37ca69a568f9feef7d2}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Optimizing vehicle routing is a key step to reduce the carbon emissions in the transportation industry, which is an important goal for achieving national sustainable development. So multi-objective vehicle routing problem is studied under low carbon emission. In this paper, we propose a multi-objective mixed-integer programming model to minimize the number of vehicles, travel distance, and carbon emission costs by considering each vehicle's loading capacity and the number of customers served. The NSGA-II is designed for solving the model, and the effectiveness of the algorithm is verified by the actual example of the SH logistics company. It is shown that the carbon emission costs are reduced by 2.45\%, and the total travel distance is reduced by 14.21\% after comparing the optimized result and the former one. The research results of this paper provide a decision basis for logistics companies to plan routes under a low-carbon background.}
+      \field{booktitle}{Proceedings of 2020 IEEE 3rd International Conference on Information Systems and Computer Aided Education, ICISCAE 2020}
+      \field{isbn}{9781728183039}
+      \field{month}{9}
+      \field{title}{Multi-Objective Vehicle Routing Problem Based on NSGA-II}
+      \field{year}{2020}
+      \field{pages}{382\bibrangedash 386}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/ICISCAE51034.2020.9236882
+      \endverb
+      \keyw{NSGA-II,low carbon emissions,multi-objective,vehicle routing problem}
+    \endentry
+    \entry{Faroqi2024}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=6a485b3b80ec8955c17f859a5b0aab6a}{%
+           family={Faroqi},
+           familyi={F\bibinitperiod},
+           given={Hamed},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer Nature}%
+      }
+      \strng{namehash}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \strng{fullhash}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \strng{fullhashraw}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \strng{bibnamehash}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \strng{authorbibnamehash}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \strng{authornamehash}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \strng{authorfullhash}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \strng{authorfullhashraw}{6a485b3b80ec8955c17f859a5b0aab6a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Route finding is an everyday challenge for urban residents. While many route planner applications exist, they cannot find suitable routes based on user preferences. According to user preferences, routing in a multimode urban transportation network can be considered a multiobjective optimization problem. Different objectives and modes for transportation, along with many routes as decision elements, give rise to the complexity of the problem. This study uses an elitism multiobjective evolutionary algorithm and the Pareto front concept to solve the problem. The data of a simulated multimode network consisting of 150 vertexes and 2600 edges are used to test and evaluate the proposed method. Four transport modes are considered: the metro, bus, taxi, and walking. Also, three minimization objective functions are considered: expense, discomfort, and time. The results show the competence of the algorithm in solving such a complex problem in a short run time. The optimal setting for the algorithm parameters is found by considering the algorithm run time, diversity of solutions, and convergence trend by running sensitivity analyses. A repeatability test is applied using the optimal setting of the algorithm, which shows a high level of repeatability. While NSGA-II (Non-dominated Sorting Genetic Algorithm II) may be a well-established algorithm in the literature, its application in multiobjective route finding in multimode transport networks is unique and novel. The outcomes of the proposed method are compared with existing methods in the literature, proving the better performance of the NSGA-II algorithm.}
+      \field{issn}{25369512}
+      \field{issue}{1}
+      \field{journaltitle}{Journal of Engineering and Applied Science}
+      \field{month}{12}
+      \field{title}{Multiobjective route finding in a multimode transportation network by NSGA-II}
+      \field{volume}{71}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1186/s44147-024-00417-7
+      \endverb
+      \keyw{Decision support systems,Genetic algorithms,Heuristics,Multiple objective programming}
+    \endentry
+    \entry{thomson2001congestion}{report}{}{}
+      \name{author}{2}{}{%
+        {{hash=94d5053e2ca246a5e66109c8e924bcfe}{%
+           family={Thomson},
+           familyi={T\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+        {{hash=470bd08e7e14490bfd733ba3054c8af8}{%
+           family={Bull},
+           familyi={B\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Comisión Económica para América Latina y el Caribe (CEPAL)}%
+      }
+      \list{language}{1}{%
+        {spanish}%
+      }
+      \list{location}{1}{%
+        {Santiago de Chile}%
+      }
+      \strng{namehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{fullhash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{fullhashraw}{83b813efa9383c364319d5bd2de8f985}
+      \strng{bibnamehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authorbibnamehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authornamehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authorfullhash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authorfullhashraw}{83b813efa9383c364319d5bd2de8f985}
+      \field{extraname}{1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9213218656}
+      \field{month}{6}
+      \field{note}{LC/L.1560-P}
+      \field{number}{25}
+      \field{series}{Serie Recursos Naturales e Infraestructura}
+      \field{title}{La congestión del tránsito urbano: causas y consecuencias económicas y sociales}
+      \field{type}{techreport}
+      \field{urlday}{14}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{year}{2001}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://hdl.handle.net/11362/6381
+      \endverb
+      \verb{url}
+      \verb https://hdl.handle.net/11362/6381
+      \endverb
+    \endentry
+    \entry{Barrios2021}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=1361beff66e8e373137955d306b94d3f}{%
+           family={Barrios},
+           familyi={B\bibinitperiod},
+           given={Patricia},
+           giveni={P\bibinitperiod}}}%
+        {{hash=c84ab1f4dcf75691772a850243e5d855}{%
+           family={Arquitectura},
+           familyi={A\bibinitperiod},
+           given={Natus},
+           giveni={N\bibinitperiod}}}%
+        {{hash=a1e22b1e1e54db4f10d3dce35dedbeba}{%
+           family={Arquitectura},
+           familyi={A\bibinitperiod},
+           given={Nicaragua\bibnamedelima Revista},
+           giveni={N\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{853ba9725dae8548352cf3d0c5d18be8}
+      \strng{fullhash}{bfeb77bd91ddf094d11943861fac877a}
+      \strng{fullhashraw}{bfeb77bd91ddf094d11943861fac877a}
+      \strng{bibnamehash}{bfeb77bd91ddf094d11943861fac877a}
+      \strng{authorbibnamehash}{bfeb77bd91ddf094d11943861fac877a}
+      \strng{authornamehash}{853ba9725dae8548352cf3d0c5d18be8}
+      \strng{authorfullhash}{bfeb77bd91ddf094d11943861fac877a}
+      \strng{authorfullhashraw}{bfeb77bd91ddf094d11943861fac877a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Los efectos de la red vial en el comportamiento de viaje de las personas}
+      \field{journaltitle}{Periodicidad: Semestral}
+      \field{title}{Los efectos de la red vial en el comportamiento de viaje de las personas.}
+      \field{volume}{6}
+      \field{year}{2021}
+      \field{pages}{2021}
+      \range{pages}{1}
+      \keyw{Travel behaviour,connectivity,modal choice,physical characteristics,street network,urban form}
+    \endentry
+    \entry{thomson2002congestion}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=94d5053e2ca246a5e66109c8e924bcfe}{%
+           family={Thomson},
+           familyi={T\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+        {{hash=470bd08e7e14490bfd733ba3054c8af8}{%
+           family={Bull},
+           familyi={B\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {spanish}%
+      }
+      \list{publisher}{1}{%
+        {Comisión Económica para América Latina y el Caribe (CEPAL)}%
+      }
+      \strng{namehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{fullhash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{fullhashraw}{83b813efa9383c364319d5bd2de8f985}
+      \strng{bibnamehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authorbibnamehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authornamehash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authorfullhash}{83b813efa9383c364319d5bd2de8f985}
+      \strng{authorfullhashraw}{83b813efa9383c364319d5bd2de8f985}
+      \field{extraname}{2}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0251-2920}
+      \field{journaltitle}{Revista CEPAL}
+      \field{month}{4}
+      \field{number}{76}
+      \field{title}{La congestión del tránsito urbano: causas y consecuencias económicas y sociales}
+      \field{year}{2002}
+      \field{pages}{109\bibrangedash 121}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.18356/fd4a1f83-es
+      \endverb
+      \verb{urlraw}
+      \verb https://hdl.handle.net/11362/10804
+      \endverb
+      \verb{url}
+      \verb https://hdl.handle.net/11362/10804
+      \endverb
+    \endentry
+    \entry{machado2008contaminacion}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=2317810a9ef789c7e98954ac80c19176}{%
+           family={Machado},
+           familyi={M\bibinitperiod},
+           given={Analí},
+           giveni={A\bibinitperiod}}}%
+        {{hash=ddf9ed1d7d2380186c3bf8cd975dd1b7}{%
+           family={García},
+           familyi={G\bibinitperiod},
+           given={Neyma},
+           giveni={N\bibinitperiod}}}%
+        {{hash=2707a2f17a638819fc5874dd72867771}{%
+           family={García},
+           familyi={G\bibinitperiod},
+           given={Cézar},
+           giveni={C\bibinitperiod}}}%
+        {{hash=d033278e302ee6cfe600c2be069b079b}{%
+           family={Acosta},
+           familyi={A\bibinitperiod},
+           given={Lorena},
+           giveni={L\bibinitperiod}}}%
+        {{hash=dfcc4d0950d084c6b77062bd3443fac7}{%
+           family={Córdova},
+           familyi={C\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod}}}%
+        {{hash=fb60a6a2b1cc537325d6c03710435d42}{%
+           family={Linares},
+           familyi={L\bibinitperiod},
+           given={María},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a2986099f962c1335659381a365a5755}{%
+           family={Giraldo},
+           familyi={G\bibinitperiod},
+           given={Debora},
+           giveni={D\bibinitperiod}}}%
+        {{hash=473d20ec69ef852db8acb60b19d3658b}{%
+           family={Velásquez},
+           familyi={V\bibinitperiod},
+           given={Harvi},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{44492208ade568f37adf303953bc1e28}
+      \strng{fullhash}{58aeff01c939e54951a4968c261bb5cc}
+      \strng{fullhashraw}{58aeff01c939e54951a4968c261bb5cc}
+      \strng{bibnamehash}{44492208ade568f37adf303953bc1e28}
+      \strng{authorbibnamehash}{44492208ade568f37adf303953bc1e28}
+      \strng{authornamehash}{44492208ade568f37adf303953bc1e28}
+      \strng{authorfullhash}{58aeff01c939e54951a4968c261bb5cc}
+      \strng{authorfullhashraw}{58aeff01c939e54951a4968c261bb5cc}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Revista Internacional de Contaminación Ambiental}
+      \field{number}{4}
+      \field{title}{Contaminación por metales (Pb, Zn, Ni y Cr) en aire, sedimentos viales y suelo en una zona de alto tráfico vehicular}
+      \field{volume}{24}
+      \field{year}{2008}
+      \field{pages}{171\bibrangedash 182}
+      \range{pages}{12}
+    \endentry
+    \entry{Segura-Contreras2016}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=05e6dec0d2ba1a80532fedb17780b1be}{%
+           family={Segura-Contreras},
+           familyi={S\bibinithyphendelim C\bibinitperiod},
+           given={Julián\bibnamedelima Felipe},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=afbc4f66e35ffdea894f2181e2f2d920}{%
+           family={Franco},
+           familyi={F\bibinitperiod},
+           given={Juan\bibnamedelima F.},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Universidad Nacional de Colombia}%
+      }
+      \strng{namehash}{fa5f80370b82521e4f16cfb738de7b4d}
+      \strng{fullhash}{fa5f80370b82521e4f16cfb738de7b4d}
+      \strng{fullhashraw}{fa5f80370b82521e4f16cfb738de7b4d}
+      \strng{bibnamehash}{fa5f80370b82521e4f16cfb738de7b4d}
+      \strng{authorbibnamehash}{fa5f80370b82521e4f16cfb738de7b4d}
+      \strng{authornamehash}{fa5f80370b82521e4f16cfb738de7b4d}
+      \strng{authorfullhash}{fa5f80370b82521e4f16cfb738de7b4d}
+      \strng{authorfullhashraw}{fa5f80370b82521e4f16cfb738de7b4d}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Objective This pilot study aimed to characterize pedestrians’ exposure to air pollution alongside three routes with high traffic in Bogota, Colombia (ninth avenue, eleventh avenue and seventh avenue). Method Black carbon (BC) was used as an air quality indicator since it is recognized as a tracer compound for emissions from mobile sources. The concentrations of BC were recorded continuously with a portable MicroAethalometer Model AE51. The instrument was carried by the people doing the 1.5 kilometer-long routes, while they filled in an activity form that recorded the events occurring during the walk. Results A direct (observed) relationship between BC concentration peaks and documented events at each route was found. Although BC concentrations at all three studied corridors indicate an inadequate air quality, different concentration distributions were found for each route. The authors attribute this result to the difference in the volume of heavy traffic (mainly buses and minibuses). Eleventh Avenue was the route with the greatest flow of such vehicles and higher concentrations of BC. Conclusion The collected evidence reinforces the importance of involving air quality as a critical variable when designing non-motorized transport oriented infrastructure.}
+      \field{issn}{01240064}
+      \field{issue}{2}
+      \field{journaltitle}{Revista de Salud Publica}
+      \field{month}{3}
+      \field{title}{Exposición de peatones a la contaminación del aire en vías con alto tráfico vehicular}
+      \field{volume}{18}
+      \field{year}{2016}
+      \field{pages}{179\bibrangedash 187}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.15446/rsap.v18n2.47209
+      \endverb
+      \keyw{Air pollution,City planning,Particulate matter,Public health,Vehicular emissions}
+    \endentry
+    \entry{MuñozPérez2021}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=4f8034a1e9965bdef679d97e3b72cc6b}{%
+           family={Pérez},
+           familyi={P\bibinitperiod},
+           given={Sócrates\bibnamedelima Muñoz},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=e69bba684a3dd785ed0feb9af0aa99a8}{%
+           family={Reátegui},
+           familyi={R\bibinitperiod},
+           given={José\bibnamedelima Salcedo},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=04f3c3a19efae367d39788fbbb3b16f4}{%
+           family={Mendoza},
+           familyi={M\bibinitperiod},
+           given={Arturo\bibnamedelima Sotomayor},
+           giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Corporacion Minuto de Dios University - UNIMINUTO}%
+      }
+      \strng{namehash}{5e51f4c2c6853744374362980947816a}
+      \strng{fullhash}{ce362f5669233c32f921512342c9e3c7}
+      \strng{fullhashraw}{ce362f5669233c32f921512342c9e3c7}
+      \strng{bibnamehash}{ce362f5669233c32f921512342c9e3c7}
+      \strng{authorbibnamehash}{ce362f5669233c32f921512342c9e3c7}
+      \strng{authornamehash}{5e51f4c2c6853744374362980947816a}
+      \strng{authorfullhash}{ce362f5669233c32f921512342c9e3c7}
+      \strng{authorfullhashraw}{ce362f5669233c32f921512342c9e3c7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Este documento presenta una revisión de literatura sobre la contaminación por tráfico vehicular y sus efectos en la salud humana. El crecimiento vehicular en el mundo genera grandes cantidades de emisionesde gases contaminantes que impactan en la salud de la población, lo cual repercute en problemas respiratorios y pulmonares. Asimismo, la falta de educación y de planificación del desarrollo vial termina por ocasionarembotellamientos en las ciudades, generando así malestar en la población a causa de la alta contaminación del aire y por ruido, además de otras múltiples consecuencias. Se revisaron 48 artículos indexadosentre los años 2004 y 2020, distribuidos de la siguiente manera: 4 de Scopus, 24 de SciELO, 6 de Dialnet, 6 de Science Direct, 8 de Latindex y 1 sitio web sobre contaminación vehicular, tránsito vehicular, contaminaciónpor ruido vehicular y tráfico en la salud. Por último, se presentan algunas conclusiones con las cuales podemos llegar a entender un poco más sobre esta gran problemática que tiende a ser uno de los factoresmás perjudiciales que atentan contra la salud y que no poseen solución en la actualidad.}
+      \field{issn}{1909-2520}
+      \field{issue}{30}
+      \field{journaltitle}{INVENTUM}
+      \field{month}{4}
+      \field{title}{Contaminación ambiental producida por el tránsito vehicular y sus efectos en la salud humana: revisión de literatura}
+      \field{volume}{16}
+      \field{year}{2021}
+      \field{pages}{20\bibrangedash 30}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.26620/uniminuto.inventum.16.30.2021.20-30
+      \endverb
+    \endentry
+    \entry{wardrop1952}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=38b796a7ce9723fcc76efe1aaa1a7557}{%
+           family={Wardrop},
+           familyi={W\bibinitperiod},
+           given={J.\bibnamedelimi G.},
+           giveni={J\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \strng{fullhash}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \strng{fullhashraw}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \strng{bibnamehash}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \strng{authorbibnamehash}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \strng{authornamehash}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \strng{authorfullhash}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \strng{authorfullhashraw}{38b796a7ce9723fcc76efe1aaa1a7557}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the Institution of Civil Engineers}
+      \field{number}{3}
+      \field{title}{Some theoretical aspects of road traffic research}
+      \field{volume}{1}
+      \field{year}{1952}
+      \field{pages}{325\bibrangedash 362}
+      \range{pages}{38}
+    \endentry
+    \entry{Carr2014}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=e9bebe1ade33b52ddd283eeb4dcb2a8e}{%
+           family={Carr},
+           familyi={C\bibinitperiod},
+           given={Jenna},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \strng{fullhash}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \strng{fullhashraw}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \strng{bibnamehash}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \strng{authorbibnamehash}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \strng{authornamehash}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \strng{authorfullhash}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \strng{authorfullhashraw}{e9bebe1ade33b52ddd283eeb4dcb2a8e}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Genetic algorithms are a type of optimization algorithm, meaning they are used to find the maximum or minimum of a function. In this paper we introduce, illustrate, and discuss genetic algorithms for beginning users. We show what components make up genetic algorithms and how to write them. Using MATLAB, we program several examples, including a genetic algorithm that solves the classic Traveling Salesman Problem. We also discuss the history of genetic algorithms, current applications, and future developments. Genetic algorithms are a type of optimization algorithm, meaning they are used to find the optimal solution(s) to a given computational problem that maximizes or minimizes a particular function. Genetic algorithms represent one branch of the field of study called evolutionary computation [4], in that they imitate the biological processes of reproduction and natural selection to solve for the 'fittest' solutions [1]. Like in evolution, many of a genetic algorithm's processes are random, however this optimization technique allows one to set the level of randomization and the level of control [1]. These algorithms are far more powerful and efficient than random search and exhaustive search algorithms [4], yet require no extra information about the given problem. This feature allows them to find solutions to problems that other optimization methods cannot handle due to a lack of continuity, derivatives, linearity, or other features.}
+      \field{title}{An Introduction to Genetic Algorithms}
+      \field{type}{techreport}
+      \field{year}{2014}
+    \endentry
+    \entry{MR2004}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=04734decdde1ae48580a4731617941cd}{%
+           family={Haupt},
+           familyi={H\bibinitperiod},
+           given={Randy\bibnamedelima L.},
+           giveni={R\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=c378f94ec5d4a1908030f1ed3de86028}{%
+           family={Haupt},
+           familyi={H\bibinitperiod},
+           given={Sue\bibnamedelima Ellen},
+           giveni={S\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{765d8fd694c8629a008f2129c21a7ace}
+      \strng{fullhash}{765d8fd694c8629a008f2129c21a7ace}
+      \strng{fullhashraw}{765d8fd694c8629a008f2129c21a7ace}
+      \strng{bibnamehash}{765d8fd694c8629a008f2129c21a7ace}
+      \strng{authorbibnamehash}{765d8fd694c8629a008f2129c21a7ace}
+      \strng{authornamehash}{765d8fd694c8629a008f2129c21a7ace}
+      \strng{authorfullhash}{765d8fd694c8629a008f2129c21a7ace}
+      \strng{authorfullhashraw}{765d8fd694c8629a008f2129c21a7ace}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0-471-45565-2}
+      \field{title}{Practical Genetic Algorithms, Second Edition with CD-ROM}
+      \field{year}{2004}
+      \verb{urlraw}
+      \verb https://cdn.manesht.ir/8593___Practical%20Genetic%20Algorithms.pdf
+      \endverb
+      \verb{url}
+      \verb https://cdn.manesht.ir/8593___Practical%20Genetic%20Algorithms.pdf
+      \endverb
+    \endentry
+    \entry{Deb2002}{report}{}{}
+      \name{author}{4}{}{%
+        {{hash=b11d1da0cc2920eef235d484e6b858ef}{%
+           family={Deb},
+           familyi={D\bibinitperiod},
+           given={Kalyanmoy},
+           giveni={K\bibinitperiod}}}%
+        {{hash=9fbc80a7299653739376ff004f77fab1}{%
+           family={Pratap},
+           familyi={P\bibinitperiod},
+           given={Amrit},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4e180088c2d397bb169dfb45679eba22}{%
+           family={Agarwal},
+           familyi={A\bibinitperiod},
+           given={Sameer},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9661b0fa73eb1cbd0885c442a9870907}{%
+           family={Meyarivan},
+           familyi={M\bibinitperiod},
+           given={T},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{6943967d389ec1de2e10e25fbdf3b2a0}
+      \strng{fullhash}{b08e5063396137513578f8d3ebd59c5d}
+      \strng{fullhashraw}{b08e5063396137513578f8d3ebd59c5d}
+      \strng{bibnamehash}{b08e5063396137513578f8d3ebd59c5d}
+      \strng{authorbibnamehash}{b08e5063396137513578f8d3ebd59c5d}
+      \strng{authornamehash}{6943967d389ec1de2e10e25fbdf3b2a0}
+      \strng{authorfullhash}{b08e5063396137513578f8d3ebd59c5d}
+      \strng{authorfullhashraw}{b08e5063396137513578f8d3ebd59c5d}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Multiobjective evolutionary algorithms (EAs) that use nondominated sorting and sharing have been criticized mainly for their: 1) (3) computational complexity (where is the number of objectives and is the population size); 2) nonelitism approach; and 3) the need for specifying a sharing parameter. In this paper, we suggest a nondominated sorting-based multiobjective EA (MOEA), called nondominated sorting genetic algorithm II (NSGA-II), which alleviates all the above three difficulties. Specifically, a fast nondominated sorting approach with (2) computational complexity is presented. Also, a selection operator is presented that creates a mating pool by combining the parent and offspring populations and selecting the best (with respect to fitness and spread) solutions. Simulation results on difficult test problems show that the proposed NSGA-II, in most problems, is able to find much better spread of solutions and better convergence near the true Pareto-optimal front compared to Pareto-archived evolution strategy and strength-Pareto EA-two other elitist MOEAs that pay special attention to creating a diverse Pareto-optimal front. Moreover, we modify the definition of dominance in order to solve constrained multiobjective problems efficiently. Simulation results of the constrained NSGA-II on a number of test problems, including a five-objective seven-constraint nonlinear problem, are compared with another constrained multiobjective optimizer and much better performance of NSGA-II is observed. Index Terms-Constraint handling, elitism, genetic algorithms, multicriterion decision making, multiobjective optimization, Pareto-optimal solutions.}
+      \field{issue}{2}
+      \field{journaltitle}{IEEE TRANSACTIONS ON EVOLUTIONARY COMPUTATION}
+      \field{title}{A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II}
+      \field{type}{techreport}
+      \field{volume}{6}
+      \field{year}{2002}
+    \endentry
+    \entry{pymoo}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=7bddff23f49d64e8e1ddadc09d36e087}{%
+           family={{Blank}},
+           familyi={B\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=df5a5b37a49a0efc2943922fa4aa9f13}{%
+           family={{Deb}},
+           familyi={D\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{c0062aee405fcc8ddf290f5567113868}
+      \strng{fullhash}{c0062aee405fcc8ddf290f5567113868}
+      \strng{fullhashraw}{c0062aee405fcc8ddf290f5567113868}
+      \strng{bibnamehash}{c0062aee405fcc8ddf290f5567113868}
+      \strng{authorbibnamehash}{c0062aee405fcc8ddf290f5567113868}
+      \strng{authornamehash}{c0062aee405fcc8ddf290f5567113868}
+      \strng{authorfullhash}{c0062aee405fcc8ddf290f5567113868}
+      \strng{authorfullhashraw}{c0062aee405fcc8ddf290f5567113868}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{pymoo: Multi-Objective Optimization in Python}
+      \field{volume}{8}
+      \field{year}{2020}
+      \field{pages}{89497\bibrangedash 89509}
+      \range{pages}{13}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

@@ -1,0 +1,27 @@
+\chapter{Investigaciones previas relacionadas}
+\label{chap:investigaciones-previas}
+
+\insertminitoc
+\parindent0pt
+
+\section{Análisis de Redes Viales}
+
+\subsection{Teoría de grafos para representación de redes viales}
+
+Los grafos son una herramienta fundamental para modelar y analizar redes viales, ya que se presentan como el análogo matemático ideal para representar la estructura, conexiones y distribución de las vías que componen una ciudad. Como menciona \cite{Siri2021},
+la red vial puede representarse como un grafo dirigido, donde:\\ 
+\begin{itemize}
+    \item \textbf{Nodos}: representan intersecciones, cruces o puntos de interés en la red vial. Estos pueden ser semáforos, rotondas, o cualquier punto donde se produzca una interacción entre vehículos.
+    \item \textbf{Aristas}: representan las vías que conectan los nodos. Estas pueden ser calles, avenidas, autopistas, etc., y pueden tener atributos como longitud, capacidad, velocidad máxima permitida, entre otros.
+\end{itemize}
+
+Este hecho nos permite no sólo representar la estructura de la red vial, sino también aplicar a ella parámetros medibles, y luego analizarlos utilizando algoritmos de teoría de grafos. Por ejemplo, podemos encontrar la ruta más corta entre dos nodos con \cite{Dijkstra1959}, o podemos analizar el flujo de trafico con simulaciones basadas en grafos como en el trabajo de \cite{alvarenga2020}.
+
+\subsection{Análisis de redes viales: enfoque latinoamericano}
+
+El análisis vial ha sido abordado mediante diversas técnicas, desde modelos determinísticos que encuentran la respuesta exacta —como el algoritmo de Dijkstra \cite{Dijkstra1959} que determina la ruta más corta—, hasta enfoques heurísticos y metaheurísticos que permiten la búsqueda de soluciones aproximadas mediante la optimización de métricas propias de las redes.
+
+En el ámbito regional latinoaméricano, estas técnicas han demostrado ser superiores a los modelos determinísticos, los cuales, al operar de manera rígida, se ven limitados a la hora de representar y modelar la naturaleza dinámica del tráfico. Investigaciones previas han validado esta transición metodológica: \cite{SantistebanGonzlez2017} han aplicado algoritmos genéticos para la gestión de rutas alternas; \cite{HumberstoneMorales2023} han perfeccionado la gestión de tiempos en intersecciones semaforizadas; y \cite{AldsS2014} ha modelado dinámicas de transporte en entornos específicos, como áreas con alta densidad de tráfico.
+
+A pesar de la eficacia demostrada por estos trabajos en la optimización operativa, persiste una brecha técnica: la mayoría de estas implementaciones asumen una red estática e inalterable, dejando de lado incidentes claves y comunes en las ciudades. Así, accidentes, obras en curso, condiciones climáticas adversas o simplemente el tráfico bloqueante en horas pico no son tomados en cuenta. La presente investigación es un esfuerzo por trascender e integrar en el mismo enfoque la teoría de grafos con la \textbf{interdicción multiobjetivo}, lo que permite evaluar no solo la eficiencia del flujo, sino la resiliencia estructural de la red ante la posible inhabilitación de componentes críticos; un análisis que, hasta la fecha, no ha sido formalizado en la literatura citada.
+

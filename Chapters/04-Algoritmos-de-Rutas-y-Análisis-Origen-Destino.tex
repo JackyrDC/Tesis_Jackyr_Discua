@@ -1,0 +1,28 @@
+\chapter[Algoritmos de Rutas y Análisis Origen-Destino]{Algoritmos de Rutas y Análisis Origen-Destino}
+\label{cp:Algoritmos-de-Rutas-y-Análisis-Origen-Destino}
+
+\insertminitoc
+\parindent0pt
+
+\section{Algoritmo de Dijkstra para encontrar rutas óptimas}
+
+El algoritmo de Dijkstra, introducido por Edsger W. Dijkstra \cite{Dijkstra1959}, es un proceso iterativo diseñado para resolver el problema del camino más corto en grafos con aristas de peso no negativo. 
+Su lógica se fundamenta en el principio de optimalidad: para encontrar la ruta mínima desde un nodo origen hacia todos los demás nodos de la red, el algoritmo explora los caminos de forma progresiva, asignando un valor tentativo de distancia a cada nodo alcanzado.\\
+
+En el contexto del modelado de redes viales, las rutas óptimas se definen habitualmente mediante la minimización del tiempo de viaje, donde las aristas del grafo contienen pesos asociados a la longitud de la vía y la velocidad de circulación permitida.\\
+
+Aunque se presenta como el algoritmo de referencia para la búsqueda de rutas, su aplicación para el análisis de vulnerabilidad en redes viales es limitado, dado que se enfoca principalmente en la eficiencia de rutas individuales, sin considerar la dinámica de la red ante fallos ni la interacción entre múltiples rutas simultáneas. 
+
+\section{Modelos de Análisis Origen-Destino}
+
+El análisis de redes viales urbanas va más allá de la mera representación topológica al incorporar la demanda de movilidad, la cual se puede cuantificar mediante las matrices Origen-Destino (O-D). 
+Estas matrices representan la cantidad de flujos que requieren trasladarse entre pares de puntos específicos de la red durante un periodo de tiempo determinado. En la literatura de ingeniería de transporte, la matriz O-D es el insumo fundamental para modelar la carga de tráfico real que soporta la infraestructura \cite{AldsS2014}.\\
+
+A diferencia de la búsqueda de rutas individuales, el modelado basado en matrices O-D permite aplicar modelos de asignación de tráfico, tales como el equilibrio de Wardrop \cite{wardrop1952}. Este principio establece que, bajo condiciones de equilibrio, los usuarios eligen sus rutas de tal manera que nadie puede reducir su tiempo de viaje mediante un cambio individual de camino \cite{wardrop1952}.
+En el contexto de esta investigación, este enfoque es esencial para pasar de una visión estática de la red a una dinámica, donde la interdicción de un segmento genera un reajuste en los flujos globales, incrementando los tiempos de viaje en las rutas alternativas que asumen la carga del tráfico desviado \cite{Starita2021}.\\
+
+La construcción de una matriz O-D para el caso de Comayagua proporciona la base cuantitativa necesaria para evaluar el desempeño del sistema vial ante escenarios de interdicción. Al integrar los flujos de demanda con la topología de la red, es posible identificar no solo qué rutas son más cortas, sino cuáles son las más críticas para mantener la movilidad global de la ciudad frente a fallos estructurales \cite{Grubesic2008}.
+
+%\subsection{Modelos Gravitacionales para generación de demanda de redes viales}
+
+%\subsection{Ponderación sociodemográfica de Rutas Urbanas}

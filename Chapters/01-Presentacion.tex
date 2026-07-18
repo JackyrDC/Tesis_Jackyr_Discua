@@ -1,0 +1,69 @@
+\chapter[Presentacion]{Presentación}
+\label{cp:introduction}
+
+\insertminitoc
+\parindent0pt
+
+\section{Planteamiento del Problema}
+
+\subsection{Preguntas de Investigación}
+
+\begin{itemize}
+    \item ¿Realmente un enfoque determinístico no es suficiente para evaluar la vulnerabilidad de la red vial
+de Comayagua?
+    \item ¿En qué medida un algoritmo evolutivo optimiza la búsqueda de los peores escenarios de falla en
+comparación con los enfoques de simulación tradicionales de eventos al azar?
+    \item ¿Qué ventajas ofrece esta solución híbrida en términos de tiempo de procesamiento computacional
+frente a un análisis tradicional?
+    \item ¿Cuáles son las intersecciones o tramos viales específicos en Comayagua que el Algoritmo Genético
+identifica como los más críticos para el sistema?
+    \item ¿Posee el casco urbano de Comayagua la redundancia vial necesaria para soportar la desconexi´on
+de sus enlaces de alta centralidad?
+\end{itemize}
+
+\subsection{Planteamiento del Problema}
+El crecimiento demográfico de una comunidad, unido a la falta de planificación urbana, desembocan inevitablemente en la saturación de la red vial. Este fenómeno es una realidad en distintos lugares del mundo como San Salvador, El Salvador \cite{HumberstoneMorales2023} o Lima, Perú \cite{MedinaNolazco2015}. Otro de los factores relevantes para el deterioro de la calidad del tránsito es el aumento de los parques vehiculares, acompañado por el desarrollo económico y la topografía \cite{AldsS2014}, lo que provoca viajes demasiado largos, atascos, contaminación y una reducción en la calidad de vida de los ciudadanos.\\
+
+En Honduras, según \cite{ine-servicios-publicos-2025}, entre los años 2020 y 2024 el parque vehicular nacional creció en un 48.36\%, llegando a 3,449,784 vehículos, que al ser contrastado con los datos demográficos nacionales de 9,898,279 habitantes, resulta en una proporción aproximada de un vehículo por cada tres personas.\\
+
+De acuerdo con \cite{calymayor2018ingenieria}, los conceptos de demanda vehicular y oferta vial son fundamentales para entender la dinámica vial: mientras la demanda representa la cantidad de vehículos en circulación, la oferta es la capacidad de la red para satisfacer dicho tránsito. Bajo este marco, si una ciudad mantiene su oferta vial fija ante un aumento constante en la demanda, la congestión vehicular se vuelve inevitable.\\
+
+A día de hoy, la ciudad de Comayagua enfrenta esta disyuntiva. Partiendo de datos demográficos presentados en \cite{ine2018comayagua}, el municipio ha experimentado un crecimiento acelerado que se ha intensificado desde la entrada en operaciones del Aeropuerto Internacional de Palmerola. Esta expansión, documentada también por las variables de desarrollo humano y movilidad observadas en \cite{odh2026comayagua}, evidencia que la tasa de urbanización actual ha superado la capacidad de expansión de la malla vial histórica. Como resultado, una ciudad con calles coloniales, estrechas y sin una planificación integral, se enfrenta a una sobrecarga operativa para la cual no fue diseñada, generando una vulnerabilidad sistémica ante cualquier evento de interdicción o saturación en sus nodos críticos.\\
+
+De la mismamanera, la configuración urbana de Comayagua presenta una fuerte dependencia de corredores viales específicos que conectan el casco histórico, zonas residenciales, áreas comerciales y los principales accesos regionales, en especial los conectados a la CA-5. Esta dependencia podría convertir determinados segmentos de la red vial en puntos críticos cuya interrupción parcial o total afectaría de forma significativa la conectividad, accesibilidad y movilidad urbana. Sin embargo, actualmente no existe un estudio que permita identificar dichos puntos críticos ni evaluar el nivel de resiliencia de la red vial urbana ante escenarios de interdicción.
+\subsection{Justificación del Estudio}
+
+\subsection{Viabilidad del Estudio}
+
+La viabilidad del estudio se analiza en base a los siguientes puntos.
+\begin{enumerate} 
+    \item La disponibilidad de los recursos.
+    \begin{itemize} 
+        \item \textbf{Humanos:} La investigación se desarrollará principalmente por el tesista, con la guía y apoyo de los asesores correspondientes. 
+        \item \textbf{Tecnológicos:} Se utilizará Python como lenguaje  de programación principal, apoyado por librerías especializadas como Osmnx, NetworkX y Geopandas para el análisis de grafos y manejo de datos geoespaciales. Además, se contará con librerias como Pymoo para la optimización multiobjetivo con algoritmos genéticos. Para la visualización de resultados, se emplearán herramientas como Matplotlib y Seaborn.
+        \item \textbf{Datos:} Debido a la falta de acceso a la información oficial acerca del tráfico vehicular en Comayagua, se recurrirá a fuentes de datos abiertas como OpenStreetMap para obtener la información geoespacial y topológica de la red vial. Para complementar el análisis y darle coherencia con la realidad, se tomarán datos sociodemográficos del INE.
+    \end{itemize}
+    \item Alcances del estudio
+    
+    La investigación se centrará en el análisis topológico y sociodemográfico de la red vial urbana de la ciudad de Comayagua. Se evaluará la resiliencia de la red ante escenarios de interdicción, utilizando un modelo híbrido basado en teoría de grafos y optimización multiobjetivo. Sin embargo, el estudio no incluirá la implementación de soluciones físicas o cambios en la infraestructura vial, sino que se enfocará en proporcionar un análisis detallado y recomendaciones basadas en los resultados obtenidos. 
+    \item Implicaciones del estudio. 
+    \begin{itemize}
+        \item \textbf{Académicas:} El estudio contribuirá a campos como la movilidad urbana, la teoría de grafos y la optimización multiobjetivo desde el caso de estudio específico de Comayagua, aportando un enfoque metodológico que puede ser replicado en ciudades con características topológicas o demográficas similares.
+        \item \textbf{Tecnológicas:} Proporcionará una metodología innovadora para el análisis de redes viales urbanas, combinando técnicas de teoría de grafos, algoritmos genéticos y análisis de distribución poblacional. 
+        \item \textbf{Sociales:} Los resultados de este estudio pueden servir como base para la toma de decisiones informadas por parte de las autoridades municipales, con el fin de mejorar la movilidad urbana y la calidad de vida de los pobladores.  
+    \end{itemize}
+    \item Consecuencias de estudio
+    
+    El estudio tiene el potencial de generar un impacto positivo en la planificación urbana, la gestión del tráfico y la gestión de obras públicas en Comayagua. Al identificar las áreas críticas de la red vial, así como las posibles combinaciones de fallas que podrían ser catastróficas, se pueden diseñar estrategias de mitigación más eficientes, así como planes de reparación y mantenimiento más efectivos y con impacto reducido en la movilidad urbana.
+\end{enumerate}
+
+\section{Objetivo General}
+Modelar mediante técnicas de teoría de grafos la red vial urbana de Comayagua, Honduras, para evaluar su vulnerabilidad ante escenarios de interdicción, usando para ello un enfoque híbrido que combine análisis topológico, algoritmos de rutas y optimización multiobjetivo.
+\section{Objetivos Especificos}
+\begin{enumerate}
+    \item Modelar la red vial urbana de Comayagua mediante una representación geoespacial basada en teoría de grafos e información sociodemográfica.
+    \item Establecer una línea base funcional de la red vial mediante el análisis de rutas y conectividad bajo condiciones normales de operación.
+    \item Identificar escenarios críticos de degradación vial mediante técnicas de optimización multiobjetivo aplicadas a la red urbana.
+    \item Evaluar el comportamiento estructural de la red vial ante escenarios de interdicción mediante métricas híbridas de resiliencia y accesibilidad urbana.
+    \item Proponer estrategias de mejora a la movilidad urbana basadas en los resultados del análisis y la simulación con grafos, sirviendo como insumos para la gestión del tráfico en la ciudad de Comayagua.
+\end{enumerate}

@@ -1,0 +1,77 @@
+\chapter{Algoritmos Genéticos y su Aplicación para el Análisis de Redes Viales}
+\label{cp:algoritmos_geneticos}
+
+\insertminitoc
+\parindent0pt
+
+El análisis de la resiliencia en redes viales urbanas plantea un desafío clásico de optimización combinatoria.
+Cuando intentamos identificar qué elementos de una red vial provocan el mayor impacto sistémico al ser inhabilitados,
+nos enfrentamos a un problema de complejidad extrema ($NP$-hard). Si evaluamos la interdicción estratégica de componentes en el tejido urbano de una ciudad, 
+el espacio de soluciones crece de forma exponencial con respecto al número de calles y avenidas. 
+Los métodos exactos o analíticos se vuelven computacionalmente inviables ante este escenario. 
+Por esta razón, las metaheurísticas bioinspiradas, y específicamente los algoritmos evolutivos, surgen como la alternativa metodológica más eficiente. 
+Su fortaleza radica en la capacidad de explorar espacios de búsqueda masivos, no lineales y discontinuos sin estancarse en óptimos locales.
+
+\section{Algoritmos Genéticos: Concepto y Tipos}
+Los Algoritmos Genéticos (AG) constituyen procedimientos de búsqueda global estocástica que emulan los mecanismos de la selección natural
+y la herencia genética \cite{Carr2014}. A diferencia de los métodos de optimización tradicionales que avanzan de forma lineal modificando 
+un único punto en el espacio de soluciones, un AG gestiona simultáneamente un conjunto de soluciones candidatas conocido como población.
+
+Cada solución se codifica en una estructura digital abstracta denominada cromosoma o individuo. En el ámbito de la optimización de sistemas de transporte, 
+la literatura clasifica los AG principalmente según la naturaleza geométrica de sus variables y su esquema de representación \cite{MR2004}:
+
+\begin{itemize}
+    \item \textbf{Algoritmos Genéticos Canónicos (Discretos/Binarios):} Operan sobre cadenas de bits donde cada gen adopta un valor binario ($x_i \in \{0, 1\}$). En esta investigación, este enfoque se adapta de forma nativa: un valor de $1$ codifica la decisión de interdictar o bloquear un segmento vial específico del grafo de Comayagua, mientras que un valor de $0$ representa un estado operativo normal.
+    \item \textbf{Algoritmos Genéticos de Codificación Real:} Utilizados en problemas donde las variables de decisión pertenecen a un espacio continuo, como la asignación de presupuestos financieros para la fortificación de infraestructura o la calibración de flujos estimados en matrices origen-destino \cite{AldsS2014}.
+\end{itemize}
+
+\subsection{Optimización y Operadores Genéticos Canónicos}
+En términos matemáticos, optimizar mediante un algoritmo genético implica aproximar el extremo global de una función numérica conocida como función de aptitud o \textit{fitness function} \cite{MR2004}. Para el modelo bi-nivel de esta tesis, la función de aptitud no es una ecuación algebraica directa; es el resultado de evaluar el comportamiento del tráfico en el grafo de la ciudad tras la remoción de las aristas seleccionadas.
+
+La transición y mejora de la población hacia soluciones de alto rendimiento estructural se logra mediante la aplicación secuencial de tres operadores algorítmicos fundamentales \cite{Carr2014, MR2004}:
+
+\begin{enumerate}
+    \item \textbf{Selección:} Identifica y preserva a los individuos más aptos de la generación corriente para que actúen como progenitores de la siguiente oleada de soluciones. Al implementar métodos como la selección por torneo, garantizamos que las combinaciones de fallos más destructivos tengan una mayor probabilidad de reproducirse, manteniendo un equilibrio que evite la pérdida prematura de diversidad en la población.
+    \item \textbf{Cruce (\textit{Crossover}):} Representa el operador de explotación del espacio de búsqueda. Su objetivo es combinar la información de dos individuos seleccionados aleatoriamente para generar descendencia. Al mezclar subconjuntos de calles interdictadas que resultaron eficientes en cromosomas padres distintos, el operador busca consolidar zonas de vulnerabilidad crítica en los cromosomas hijos.
+    \item \textbf{Mutación:} Actúa como el mecanismo de exploración global y control de convergencia. Introduce alteraciones aleatorias con una probabilidad baja y controlada, conmutando bits específicos dentro del vector de interdicción. Este operador inyecta variabilidad matemática al sistema, permitiendo que el modelo escape de óptimos locales y explore regiones no convexas de la topología urbana.
+\end{enumerate}
+
+La viabilidad de este enfoque computacional para resolver problemáticas viales complejas en entornos centroamericanos ya ha sido validada en la literatura regional, demostrando ventajas competitivas frente a la planificación urbana tradicional \cite{SantistebanGonzlez2017}.
+
+\section{El Algoritmo Genético de Clasificación No Dominada II (NSGA-II)}
+La gestión de la infraestructura urbana real rara vez se limita a un único criterio de evaluación. El análisis de vulnerabilidad vial requiere resolver objetivos intrínsecamente contrapuestos: deseamos hallar los peores escenarios de congestión (maximizar el daño) pero utilizando la menor cantidad de intervenciones posibles (minimizar el costo de interdicción). Para abordar esta naturaleza multiobjetivo de manera eficiente, el modelo implementa el algoritmo NSGA-II (\textit{Non-dominated Sorting Genetic Algorithm II}), caracterizado por su enfoque elitista y un costo computacional óptimo de $\mathcal{O}(MN^2)$, donde $M$ representa el número de funciones objetivo y $N$ el tamaño de la población \cite{Deb2002}.
+
+\subsection{Dominancia de Pareto y Clasificación Jerárquica}
+En la optimización multiobjetivo, el concepto de una única solución óptima se sustituye por el de un conjunto de soluciones de compromiso denominado Frontera de Pareto \cite{Deb2002}. El NSGA-II discrimina la calidad de los cromosomas mediante el principio matemático de dominancia de soluciones.
+
+Se define formalmente que una estrategia de interdicción $x_1$ domina a una estrategia $x_2$ ($x_1 \prec x_2$) si y solo si se verifiquen simultáneamente dos condiciones:
+
+\begin{equation}
+    \forall i \in \{1, \dots, M\}: f_i(x_1) \leq f_i(x_2)
+\end{equation}
+\begin{equation}
+    \exists j \in \{1, \dots, M\}: f_j(x_1) < f_j(x_2)
+\end{equation}
+
+Donde $f_i(x)$ es la evaluación de la función objetivo $i$. El algoritmo ejecuta una ordenación por no dominancia que organiza a la población combinada de padres e hijos en frentes jerárquicos disjuntos ($F_1, F_2, \dots, F_k$). El primer frente ($F_1$) agrupa a las soluciones no dominadas de la generación actual, constituyendo la aproximación más sólida hacia el Frente de Pareto real del sistema vial.
+
+\subsection{Distancia de Apiñamiento (\textit{Crowding Distance})}
+Para asegurar que el Frente de Pareto no colapse en una sola región del espacio de objetivos y ofrezca alternativas diversas para la planificación urbana, el NSGA-II incorpora la distancia de apiñamiento \cite{Deb2002}. Esta métrica calcula la densidad de soluciones circundantes alrededor de cada individuo dentro de su respectivo frente jerárquico.
+
+El cálculo se realiza ordenando el frente de manera independiente para cada objetivo $m$ y aplicando la ecuación de dispersión:
+
+\begin{equation}
+    I[i]_{\text{distance}} = \sum_{m=1}^{M} \frac{f_m(I[i+1]) - f_m(I[i-1])}{f_m^{\max} - f_m^{\min}}
+\end{equation}
+
+A las soluciones situadas en los extremos de la frontera se les asigna un valor de apiñamiento infinito ($\infty$). Durante el proceso de selección, si dos individuos pertenecen al mismo frente jerárquico, el algoritmo prioriza sistemáticamente al elemento que posea la mayor distancia de apiñamiento. Este mecanismo preserva la diversidad fenotípica a lo largo de la frontera de soluciones, garantizando una distribución uniforme del Frente de Pareto final.
+
+\section{Modelado del Juego Atacante-Defensor en Redes Viales}
+La aplicación del NSGA-II al entorno vial se instrumenta operacionalmente mediante la Teoría de Juegos y la optimización bi-nivel bajo el esquema conceptual de un juego de Stackelberg. Este marco modela una estructura secuencial donde dos agentes con intereses opuestos toman decisiones consecutivas para evaluar la vulnerabilidad de la infraestructura crítica \cite{Brown2006, Grubesic2008}:
+
+\begin{enumerate}
+    \item \textbf{Nivel Superior (El Atacante):} Representado por el motor evolutivo del NSGA-II, el cual actúa como el líder del juego. Modifica la topología del grafo vial eliminando aristas de forma estratégica para maximizar la degradación funcional de la red (incremento del Tiempo Total de Viaje, $\Delta \text{TTV}$) bajo una restricción explícita de presupuesto o número máximo de calles bloqueadas.
+    \item \textbf{Nivel Inferior (El Defensor):} Representado por la masa de conductores que transitan por la ciudad, quienes actúan como seguidores. Al cambiar la estructura física del grafo debido a las calles cerradas por el nivel superior, los usuarios reaccionan reasignando sus rutas de forma óptima para minimizar sus tiempos de viaje individuales, alcanzando un estado de equilibrio estático regido por el principio de asignación de flujos y equilibrio de usuario \cite{Starita2021}.
+\end{enumerate}
+
+Este acoplamiento bi-nivel permite simular computacionalmente cómo fallos simultáneos en la infraestructura provocan un efecto cascada en el desvío del tráfico urbano. El procesamiento de esta dinámica se ejecuta integrando las librerías científicas \textit{pymoo} \cite{Deb2002} y \textit{networkx}, recalculando los caminos mínimos a través de implementaciones eficientes basadas en la teoría de grafos tradicional \cite{Dijkstra1959}. El Frente de Pareto resultante proporciona un diagnóstico cuantitativo para identificar los activos críticos de Comayagua y definir planes de mitigación robustos alineados con las metas de desarrollo sostenible de la Agenda 2030.

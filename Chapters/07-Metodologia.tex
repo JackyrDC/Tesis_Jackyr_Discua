@@ -13,7 +13,7 @@ Este enfoque se justifica por la necesidad de estudiar un fenómeno poco analiza
 La investigación se apoya en técnicas de modelado de redes viales y en algoritmos genéticos o evolutivos para el análisis de puntos críticos, segmentos vulnerables y escenarios de falla. En ese sentido, 
 el estudio busca producir información que pueda ser utilizada por las autoridades competentes para la toma de decisiones estratégicas en la gestión del tráfico urbano, lo que reafirma su carácter aplicado.
 
-\section{Diseño Metodológico}
+\section{Diseño metodológico}
 El presente trabajo se desarrolla bajo un \textbf{enfoque cuantitativo}, orientado a la recolección y el análisis de datos numéricos relacionados con la infraestructura vial y los patrones de movilidad de la población de Comayagua.\\
 
 El diseño es no experimental y transversal, debido a que no se realizará manipulación física alguna sobre la red vial, sino que serán observadas y analizadas en su estado en un momento concreto. 
@@ -25,7 +25,7 @@ Además, el uso de modelos computacionales sobre la teoría de grafos permite si
 En este sentido, el enfoque cuantitativo permite establecer patrones medibles y comparables que facilitan la evaluación estructural de la red vial urbana.
 
 
-\section{Técnicas e Instrumentos de recolección de datos}
+\section{Técnicas e instrumentos de recolección de datos}
 Para el desarrollo de la investigación se emplearán técnicas de recolección de datos orientadas al análisis de la red vial urbana de Comayagua como unidad de estudio. 
 Debido a que no se trabajará con una población de usuarios, la obtención de información se centrará en la infraestructura vial, sus características topológicas y su 
 comportamiento funcional bajo distintos escenarios desfavorables.
@@ -37,10 +37,14 @@ aristas y atributos asociados a la infraestructura vial.
 La información recolectada será procesada mediante herramientas de análisis de redes para identificar características topológicas de la malla vial, tales como conectividad,
 centralidad, redundancia y criticidad de segmentos.
 
+Como fuente complementaria se utilizarán datos sociodemográficos del INE \cite{ine2018comayagua}, en particular la población por barrio y colonia del casco urbano, proyectada al año de estudio
+según el ritmo de crecimiento de cada zona. Estos datos alimentan la estimación de la demanda de viajes descrita en el Capítulo \ref{cp:Algoritmos-de-Rutas-y-Análisis-Origen-Destino}. De OpenStreetMap
+se extraen además los puntos de interés de la ciudad (centros de salud, mercados y centros educativos), que se usan como polos de atracción de viajes.
+
 Como instrumentos de recolección y tratamiento de datos se utilizarán scripts en Python, la librería OSMnx para la descarga y construcción de la red, NetworkX para el
 análisis de grafos y Geopandas para el manejo de información espacial.
 
-En este estudio no se trabajará con población humana ni con conteo vehicular directo o indirecto, debido a que la unidad de análisis está constituida por la estructura de la red vial urbana.
+En este estudio no se aplicarán encuestas ni conteos vehiculares directos o indirectos; los datos poblacionales provienen únicamente de fuentes secundarias oficiales, debido a que la unidad de análisis está constituida por la estructura de la red vial urbana.
 
 \section{Procedimiento}
 
@@ -63,7 +67,6 @@ Se procede a la implementación del algoritmo NSGA-II. Esta fase abarca la defin
     \item{Maximización de la degradación funcional de la red (aumento del Tiempo Total de Viaje, TTV).}
     \item{Minimización del costo de interdicción (cantidad o importancia de aristas bloqueadas).}
 \end{itemize}
-Se establecen los hiperparámetros del algoritmo (tamaño de población, número de generaciones y tasa de mutación) para asegurar la convergencia hacia el Frente de Pareto.
 
 
 \textbf{Fase 4: Simulación de Escenarios de Interdicción} \\
@@ -71,8 +74,9 @@ Se ejecutan los experimentos de interdicción sobre el grafo modelado. Se evalú
 Esta fase permite generar el conjunto de soluciones óptimas (Frente de Pareto), analizando cómo el bloqueo de segmentos específicos altera la carga vehicular en rutas alternativas.\\
 
 \textbf{Fase 5: Análisis de Resultados y Validación} \\
-Como etapa final, se realiza la evaluación estadística de los resultados. Se emplean métricas como el Hipervolumen (HV) y el Punto de Saturación para medir la calidad del frente multiobjetivo y se realiza un análisis 
-de sensibilidad comparando los escenarios con mayor impacto en el TTV frente a la topología original de la red. 
+Como etapa final, se realiza la evaluación estadística de los resultados. La calidad del frente multiobjetivo se mide con el Hipervolumen (HV), calculado en cada generación para comprobar que el algoritmo converge.
+Los escenarios encontrados por el NSGA-II se contrastan además contra dos líneas base más simples: fallos aleatorios del mismo tamaño, generados por simulación Monte Carlo, y estrategias voraces (greedy) que cortan directamente las aristas de mayor flujo. Si la búsqueda evolutiva no superara a estas referencias, su uso no estaría justificado.
+Se realiza también un análisis de sensibilidad comparando los escenarios con mayor impacto en el TTV frente a la topología original de la red.
 Los hallazgos se contrastan con las metas de los ODS identificadas en el Capítulo IV para verificar la pertinencia de la estrategia de fortificación propuesta.\\
 
 \section{Herramientas tecnológicas utilizadas}
@@ -81,37 +85,33 @@ Cada una de estas herramientas ha sido seleccionada tomando en cuenta diversos c
 disponibilidad de recursos de aprendizaje. A continuación se describen las principales herramientas utilizadas en el desarrollo de esta investigación:
 
 \textbf{Lenguajes y entornos de programación}\\
-Se  eligió \textbf{Python} como el lenguaje de programacion principal para el desarrollo de los algoritmos pertinentes a este proyecto. Python destaca, entre otras cosas, por su simpleza, su facilidad de aprendizaje, su amplia comunidad,
+Se eligió \textbf{Python} como el lenguaje de programación principal para el desarrollo de los algoritmos pertinentes a este proyecto. Python destaca, entre otras cosas, por su simpleza, su facilidad de aprendizaje, su amplia comunidad,
 y la enorme cantidad de bibliotecas disponibles para diversas tareas como el análisis de datos, análisis de grafos, e inclusive los algoritmos genéticos. Entre esta multitud de bibliotecas, se ha seleccionado las siguientes:
 \begin{itemize}
-    \item \textbf{OSMMnx} es el corazón de la primer fase del proyecto. Permite descargar datos geoespaciales de redes viales desde OpenStreetMao y construir grafos para representarlas. Es de vital importancia ya que brinda el  punto de entrada ideal
+    \item \textbf{OSMnx} es el corazón de la primera fase del proyecto. Permite descargar datos geoespaciales de redes viales desde OpenStreetMap y construir grafos para representarlas. Brinda el punto de entrada
     para el modelado de cualquier red vial, facilitando la identificación de nodos, aristas, sentidos de circulación y atributos específicos asociados a cada segmento vial. Integrado con NetworkX y Geopandas, permite manejar eficientemente la información espacial y topológica de la red vial urbana. 
 
     \item Justo esta segunda librería, \textbf{Geopandas}, permite la manipulación y limpieza de datos geoespaciales, facilitando la integración entre la información cartográfica y el análisis de grafos. Geopandas es el puente necesario para que los datos obtenidos a través de OSMnx 
-    puedan ser procesados y analizados sin que pierdan su contexto espacial, lo que garantiza que el los grafos construidos reflejan con precisión la realidad geográfica de los datos descargados.
+    puedan ser procesados y analizados sin que pierdan su contexto espacial, lo que garantiza que los grafos construidos reflejan con precisión la realidad geográfica de los datos descargados.
 
     \item \textbf{Networkx} completa la tríada básica de herramientas para el análisis de grafos viales con Python. Mientras OSMnx se encarga de la adquisición de datos y Geopandas de su manipulación, NetworkX se encarga de el análisis estructural de la red. Con ella es posible calcular métricas propias de la teoría de grafos,
     como la centralidad, el grado, las componente conexas o los caminos mínimos, entre otros.  
 
     \item Otra librería fundamental es \textbf{pymoo}\cite{pymoo}, que implementa una serie de algoritmos de optimización multiobjetivo, incluyendo el NSGA-II que se utiliza en este trabajo.
     
-    \item Para la visualización de los resultados, se emplean \textbf{Matplotlib}, \textbf{Seaborn} y la propia capacidad de visualizacion de OSMnx, que en su conjunto permiten crear gráficos para demostrar efectivamente los hallazgos obtenidos tras el análisis de la red.
+    \item Para la visualización de los resultados, se emplean \textbf{Matplotlib} y la propia capacidad de visualización de OSMnx, que en su conjunto permiten crear gráficos para demostrar efectivamente los hallazgos obtenidos tras el análisis de la red.
     
 \end{itemize}
 
 \newcommand{\camote}{
 
 \textbf{Plataformas de desarrollo y análisis}\\
-Durante la fase de programación y simulación se utilizaron tres plataformas principales:
+Durante la fase de programación se utilizó la siguiente plataforma principal:
 
 \begin{itemize}
-    \item \textbf{Visual Studio Code (VS Code):} entorno de desarrollo integrado (IDE) utilizado para 
-    escribir, depurar y ejecutar los scripts en Python. Su soporte para extensiones Python permitió un 
+    \item \textbf{Visual Studio Code (VS Code):} entorno de desarrollo integrado (IDE) utilizado para
+    escribir, depurar y ejecutar los scripts en Python. Su soporte para extensiones Python permitió un
     entorno de trabajo ordenado y eficiente.
-    \item \textbf{Google Colab:} plataforma en la nube utilizada para el entrenamiento de los modelos de 
-    inteligencia artificial y la ejecución de procesos computacionalmente intensivos. Al ofrecer recursos 
-    de GPU gratuitos, permitió mejorar los tiempos de procesamiento sin necesidad de contar con hardware 
-    avanzado.
   \end{itemize}
 
 \textbf{Hardware y Software}\\

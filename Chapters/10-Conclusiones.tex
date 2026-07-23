@@ -4,104 +4,52 @@
 \insertminitoc
 \parindent0pt
 
-\section{Conclusiones generales}
+\section{Conclusiones}
 
-El modelado de la red vial de Comayagua como un grafo ha demostrado ser una táctica analítica muy eficaz para administrar el tráfico. Se ha conseguido detectar con exactitud 
-las rutas críticas, describir los flujos de movilidad predominantes y evaluar los patrones más significativos de congestión a través del uso de la simulación y la teoría de 
-grafos. Los hallazgos ofrecen un fundamento sólido y medible para la toma de decisiones, lo que posibilita sugerir estrategias específicas de gestión del tráfico con 
-georreferenciación y gran impacto, las cuales ayudarán a mejorar notablemente la movilidad urbana en Comayagua.
+El objetivo general de esta tesis era modelar la red vial urbana de Comayagua con teoría de grafos y evaluar su vulnerabilidad ante escenarios de interdicción, combinando análisis topológico, algoritmos de rutas y optimización multiobjetivo. Ese objetivo se cumplió: el sistema construido va desde la descarga de datos abiertos hasta un frente de Pareto de escenarios críticos, y su hallazgo principal es concreto y accionable. La vulnerabilidad de Comayagua no está repartida por toda la red; está concentrada en el centro de la ciudad, en el cruce de la 1a Calle SO y la 1a Avenida SO, una zona de tránsito denso que conecta con un boulevard y queda a dos cuadras del Hospital Regional Santa Teresa.
 
-Se logró \textbf{representar} con éxito la red vial de Comayagua utilizando un grafo, en el que las intersecciones son los nodos y los tramos viales son las aristas. Este modelo 
-posibilitó determinar que el embotellamiento vehicular se enfoca en un número restringido de tramos viales contiguos y cruces nodales. Los lugares donde la carga vehicular 
-supera significativamente la capacidad de la carretera se identificaron con exactitud.
+Sobre los objetivos específicos, el balance es el siguiente.
 
-La \textbf{recolección y el procesamiento} de los datos de movilidad confirmaron la existencia de patrones de flujo diarios y horarios bien definidos, típicamente asociados a horas. La 
-identificación de estos patrones de flujo y la determinación de puntos críticos de congestión son esenciales para la implementación de medidas de control de tráfico dinámicas.
+El primero pedía modelar la red con una representación geoespacial e información sociodemográfica. La red quedó modelada como un grafo dirigido desde OpenStreetMap, con zonas correspondientes a los barrios del casco urbano, población del INE proyectada al año de estudio y puntos de interés como polos de atracción de viajes.
 
-La \textbf{implementación de algoritmos de la Teoría de Grafos}, como el análisis de Centralidad (para identificar nodos clave), Caminos Mínimos y Flujo Máximo/Detección de Cuellos de 
-Botella, permitió identificar las rutas estratégicas más utilizadas y sus capacidades límite. Estos modelos no solo señalaron los cuellos de botella existentes, sino que 
-también permitieron predecir el impacto de la redistribución del tráfico, revelando rutas alternativas subutilizadas que pueden ser explotadas para descongestionar el núcleo 
-vial.
+El segundo pedía una línea base funcional bajo condiciones normales. Se construyó mediante una matriz origen-destino gravitacional y una asignación por equilibrio de usuario, y sus flujos alimentaron tanto la selección de candidatas como la evaluación de escenarios.
 
-Los escenarios de movilidad urbana fueron replicados con gran precisión por las herramientas de simulación del tráfico que se fundamentan en el modelo de grafos. Esta habilidad de simulación 
-fue esencial para realizar una evaluación no destructiva del efecto que distintas configuraciones viales hipotéticas tendrían y cuantificar la mejora potencial en el flujo 
-vehicular.
+El tercero pedía identificar escenarios críticos de degradación mediante optimización multiobjetivo. El NSGA-II produjo un frente final de 200 soluciones no dominadas, con convergencia verificada por hipervolumen, y superó o igualó a las estrategias voraces y a los fallos aleatorios en todos los tamaños de corte.
 
-Se ha propuesto un conjunto de estrategias para mejorar la movilidad, basándose en los puntos nodales críticos (las intersecciones de elevada centralidad) y en lo que se 
-infirió a partir del análisis de grafos y las situaciones evaluadas durante la simulación. Estas sugerencias abarcan la optimización de los tiempos y la sincronización de los 
-semáforos actuales para hacer más fluido el tráfico, así como transformar o crear rotondas en las intersecciones donde el volumen vehicular y la complejidad lo hagan necesario. 
-Estas intervenciones, que han sido validadas mediante simulaciones, constituyen un insumo estratégico y factible para manejar el tráfico y disminuir de manera sostenida la 
-congestión en Comayagua.
+El cuarto pedía evaluar el comportamiento estructural ante interdicción. La evaluación se centró en la degradación funcional medida por el incremento del tiempo total de viaje, complementada con el etiquetado estructural de las candidatas (puentes contra aristas con redundancia). La dimensión de accesibilidad entró por la vía de la demanda ponderada hacia servicios de salud, educación y comercio, no como métrica separada; esa parte quedó por debajo de lo que el objetivo enunciaba y se recoge como trabajo pendiente.
 
-\section{Aportes tecnológicos y prácticos de la investigación}
-El estudio de la circulación vehicular en Comayagua, el cual modeliza la red vial con grafos, produce aportes importantes que trascienden la mera sugerencia de políticas 
-públicas y que establecen un entorno metodológico y tecnológico para administrar el tráfico de manera inteligente.
+El quinto pedía proponer estrategias de mejora a partir de los resultados. Las recomendaciones de la sección siguiente salen directamente del frente de Pareto y de los contrastes del Capítulo \ref{chap:resultados}.
 
-\begin{itemize}
-    \item \textbf{Creación de un modelo de grafo ponderado y dirigido de la red vial:} La digitalización conceptual de la infraestructura de Comayagua es la primera contribución y 
-    la más importante. La red vial pasa de ser un mapa estático a transformarse en un \acrfull{gpd}.
-    \item \textbf{Desarrollo e implementación de un set de algoritmos analíticos de alto impacto:} la investigación se basa en la aplicación sistemática de algoritmos de la Teoría de 
-    Grafos que otorgan una inteligencia analítica a los datos de movilidad, algo que no se logra con métodos de conteo tradicionales.
-    \item \textbf{Plataforma de simulación y evaluación predictiva:} Se implementó una herramienta de simulación de tráfico (basada en el modelo de grafo) que representa un salto 
-    tecnológico clave. Esta plataforma permite.
-    \item \textbf{Marco metodológico replicable para la gestión inteligente:} En última instancia, la investigación no simplemente proporciona resultados; también define un marco 
-    metodológico integral y replicable. Este marco tiene la posibilidad de ser trasladado a otras ciudades que enfrenten retos de tráfico parecidos, actuando como un protocolo 
-    tecnológico para la administración urbana. El modelo combina la georreferenciación (captura de datos), el análisis matemático (procesamiento de grafos) y la simulación 
-    (visualización), lo que le brinda a Comayagua una habilidad para vigilar y manejar el tráfico, fundamentada en datos y proactiva.
-\end{itemize}
-
-\section{Limitaciones encontradas durante la implementación}
-La realización del proyecto de análisis de tráfico vehicular, a pesar de que alcanzó sus metas, tuvo que superar diversos retos propios de la utilización de métodos tecnológicos 
-avanzados en una situación urbana particular como la Comayagua. Para lograr resultados fiables, era esencial superar estas dificultades. \\
-
-\textbf{Disponibilidad y Calidad de los Datos de Movilidad} \\
-\begin{itemize}
-    \item \textbf{Ausencia de datos históricos centralizados:} No había un repositorio de datos central y público que incluyera incidentes de tránsito, conteos históricos de vehículos o tiempos de viaje.
-    \item \textbf{Dependencia en la recolección primaria:} Se necesitó un fuerte apoyo de la recolección de datos manual y primaria (conteo en campo) para realizar la investigación.
-\end{itemize}
-
-\textbf{Calibración y Validación de los Modelos de Simulación} \\
-
-\begin{itemize}
-    \item \textbf{Ajuste fino del comportamiento del flujo:} el proceso de ajustar los parámetros del modelo de simulación para que el tráfico vehicular en el entorno virtual concordara con la conducta real vista en las calles de Comayagua fue un procedimiento técnico y cíclico complicado.
-    \item \textbf{Limitaciones de infraestructura para simulación:} las herramientas que se emplearon requirieron una capacidad de procesamiento significativa para gestionar la complejidad del grafo y llevar a cabo simulaciones de gran envergadura con lapsos de respuesta razonables.
-\end{itemize}
-
-\textbf{Retos en la Integración y Transferencia Tecnológica} \\
-
-\begin{itemize}
-    \item \textbf{Curva de aprendizaje:} para el personal de gestión de tráfico tradicional, el uso de la Teoría de Grafos como herramienta de administración es conceptualmente nuevo y necesita un aprendizaje especializado para que se puedan entender e implementar adecuadamente los resultados.
-\end{itemize}
+Más allá de los objetivos, la tesis deja una conclusión metodológica: evaluar la criticidad vial arista por arista es insuficiente en redes con redundancia parcial. El daño del par crítico es 83 veces mayor que el de su mejor componente individual, y ese tipo de efecto solo aparece cuando la búsqueda opera sobre combinaciones. La comparación con las líneas base muestra, además, que ninguna heurística voraz fue confiable en todos los tamaños de corte, mientras el algoritmo evolutivo lo fue sin necesitar supuestos sobre qué heurística funcionaría en cada caso.
 
 \section{Recomendaciones}
-A partir de los resultados que se han logrado con la simulación de escenarios, el diagnóstico de la red vial y el modelado de grafos, se exponen las siguientes sugerencias 
-estratégicas para los organismos responsables de la planificación urbana y las autoridades municipales en Comayagua:
-\begin{itemize}
-    \item \textbf{Instalación de infraestructura vial esencial:} al llevar a cabo la transformación de intersecciones complicadas en rotondas y el rediseño geométrico de segmentos 
-congestionados para suprimir los cuellos de botella y asegurar un flujo constante, se da prioridad a la inversión física en los nodos centrales que han sido identificados.
-    \item \textbf{Sincronización y actualización del sistema de semáforos:} mejorar el control del tráfico a través de la puesta en marcha de una "onda verde" coordinada en las vías principales y la transformación hacia semáforos inteligentes que funcionan con sensores, lo que posibilita ajustar los tiempos de luz verde según la demanda vehicular en tiempo real.
-    \item \textbf{Digitalización y seguimiento constante (Smart City):} Cambiar hacia un modelo de gestión inteligente a través de la implementación de sensores IoT para recopilar datos en tiempo real, así como la institucionalización del modelo de grafos como instrumento oficial y duradero para evaluar las obras públicas.
-    \item \textbf{Gestión de la demanda y normativas:} Se deben establecer políticas de organización vial, las cuales se fundamentan en los patrones de flujo detectados, por ejemplo, restringiendo la circulación de vehículos pesados en horarios pico y señalizando oficialmente rutas alternativas que sean estratégicas para una distribución más efectiva de la carga vehicular.
-    \item \textbf{Líneas de investigación futuras:} Ampliar la cobertura del modelo vigente incorporando capas de análisis para el transporte público y la movilidad multimodal (incluidos ciclistas y peatones), con el propósito de diseñar una planificación urbana más equitativa y sostenible.
-\end{itemize}
 
-\section{Trabajos Futuros}
-La presente investigación ha establecido un modelo base utilizando la teoría de grafos para el análisis estático del tráfico en Comayagua. Sin embargo, para escalar esta 
-solución hacia una gestión inteligente y autónoma ("Smart City"), se proponen las siguientes líneas de desarrollo basadas en la integración tecnológica: \\
+Para la municipalidad de Comayagua y las instituciones a cargo de la gestión vial, de los resultados se desprenden cinco recomendaciones.
 
-\textbf{Incorporación de la visión artificial para automatizar los conteos:} reemplazar el proceso de recolección manual de datos a través del uso de algoritmos de visión por 
-computadora (como SSD o YOLO) en las cámaras urbanas. Esto posibilitará la clasificación de vehículos, el conteo volumétrico y la detección de trayectorias en un modo 
-automático y constante, lo cual disminuirá los costos operativos de recolección de datos y suprimirá el error humano. \\
+Tratar la 1a Calle SO y la 1a Avenida SO como una pareja crítica, no como dos vías independientes. Ningún plan de obras, mantenimiento o eventos debería cerrarlas de forma simultánea; el costo de esa coincidencia es desproporcionado respecto a cualquier cierre individual.
 
-\textbf{Creación de un sistema híbrido: Simulación + Visión artificial + Grafos:} desarrollar una plataforma integral que integre las tres tecnologías fundamentales:
-\begin{itemize}
-    \item Grafos: para la lógica estructural y el cálculo de las rutas más eficaces.
-    \item Visión artificial: para la introducción de datos en tiempo real.
-    \item Simulación: para la predicción de situaciones en el futuro. Este sistema híbrido operará como un "Gemelo Digital" de la ciudad, con la capacidad de auto ajustarse de manera continua.
-\end{itemize}
+Preparar un plan de contingencia específico para ese cruce del centro, con rutas de desvío señalizadas y prioridad de restablecimiento, pensado para el caso en que un evento no planificado (accidente, inundación, obra de emergencia) afecte una de las dos vías del par mientras la otra está degradada. La cercanía del Hospital Regional Santa Teresa hace que ese plan sea más urgente que en un cruce cualquiera.
 
-\textbf{Implementación de un Centro de Monitoreo Urbano Inteligente:} crear un centro de control único que integre la información que proviene del sistema híbrido. Utilizando tableros de control
-interactivos que se nutren del análisis automático de las cámaras, este centro facilitará a las autoridades la visualización de alertas de congestión en el mapa de grafos y la toma de decisiones 
-proactivas desde un sitio centralizado.\\
+Evaluar la creación de redundancia nueva en ese sector. Una conexión alterna que descargue el par crítico del centro reduciría el peor escenario de la red completa, y el modelo de esta tesis permite estimar el efecto de esa obra antes de construirla, repitiendo el análisis sobre el grafo modificado.
 
-\textbf{Evaluación y medición de impacto mediante visión artificial:} usar la infraestructura de las cámaras no solo con el fin de monitorear, sino también como instrumento para auditar las estrategias que se han implementado. El sistema llevará a cabo una comparación visual de los flujos "Antes" y "Después" de la intervención, cuantificando la disminución real de las colas y validando de forma empírica la eficacia de las proposiciones del estudio.
+Usar el frente de Pareto como lista de verificación operativa: antes de autorizar cierres por obras o eventos, comprobar que la combinación solicitada no coincida con un escenario del frente. La lista es corta y el chequeo es inmediato.
+
+Repetir el análisis cuando la red cambie. El sistema quedó automatizado de punta a punta y una ejecución completa toma unas dos horas en hardware de escritorio, así que mantener el diagnóstico actualizado es viable para un equipo técnico municipal.
+
+\section{Trabajos futuros}
+
+Del alcance y las limitaciones de esta tesis salen líneas de continuación directas.
+
+La primera es calibrar la demanda con datos de campo. Conteos vehiculares en un puñado de puntos, aun manuales, permitirían ajustar la matriz gravitacional y convertir los valores de ΔTTV en estimaciones absolutas defendibles, no solo comparativas.
+
+La segunda es resolver el equilibrio de usuario completo para los escenarios del frente final. Son pocas soluciones, así que el costo computacional deja de ser prohibitivo, y eso convertiría la cota inferior del daño en una estimación con congestión secundaria incluida.
+
+La tercera es ampliar la verificación de estabilidad a más semillas con tratamiento estadístico formal. La ejecución de referencia se contrastó contra otras tres semillas independientes y el frente demostró ser estable, pero una muestra de cuatro no permite reportar una media y una desviación con rigor estadístico. La máquina virtual del servidor disponible para el proyecto (28 núcleos) vuelve razonable ese lote de ejecuciones adicional.
+
+La cuarta es adaptar el pool de candidatas durante la búsqueda, en lugar de fijarlo una sola vez a partir del flujo de la red intacta. Duplicar el pool de 100 a 200 aristas no cambió el par crítico ni el hipervolumen final, así que ampliarlo por sí solo no parece ser la vía; lo que queda pendiente es que el pool se actualice según qué aristas cobran importancia después de que otras ya fueron cortadas, como se señala en el Capítulo \ref{cp:algoritmos_geneticos}.
+
+La quinta es explorar la optimización evolutiva asistida por sustitutos (\textit{surrogate-assisted}): entrenar un modelo aproximado que prediga el ΔTTV de un escenario de interdicción sin recorrer el grafo completo en cada evaluación. El cuello de botella actual es justamente ese recálculo de caminos mínimos; un sustituto suficientemente preciso permitiría evaluar pools de candidatas mucho más amplios, o incluso el grafo completo, dentro del mismo presupuesto de tiempo, y así poner a prueba directamente si el pool de 100 aristas por flujo deja fuera combinaciones relevantes, en lugar de inferirlo solo por comparación con un pool más grande.
+
+La sexta es evaluar medidas concretas de mitigación sobre los segmentos críticos que identifica el frente de Pareto: agregar carriles, construir pasos a desnivel o trazar calles nuevas que los conecten con otras zonas de la red. El modelo permite estimar el efecto de cada intervención antes de construirla, repitiendo el análisis de interdicción sobre una versión modificada del grafo y comparando el hipervolumen resultante contra el de la red actual.
+
+La séptima es extender el modelo del juego: pasar de identificar los peores ataques a optimizar la defensa, asignando un presupuesto de fortificación sobre los segmentos del frente y midiendo cuánto daño evita cada inversión. Con ello se completaría el ciclo que va del diagnóstico de vulnerabilidad a la decisión de inversión pública, que es donde este trabajo aspira a ser útil.

@@ -4,9 +4,9 @@
 \insertminitoc
 \parindent0pt
 
-\section{Planteamiento del Problema}
+\section{Planteamiento del problema}
 
-\subsection{Preguntas de Investigación}
+\subsection{Preguntas de investigación}
 
 \begin{itemize}
     \item ¿Realmente un enfoque determinístico no es suficiente para evaluar la vulnerabilidad de la red vial
@@ -17,11 +17,11 @@ comparación con los enfoques de simulación tradicionales de eventos al azar?
 frente a un análisis tradicional?
     \item ¿Cuáles son las intersecciones o tramos viales específicos en Comayagua que el Algoritmo Genético
 identifica como los más críticos para el sistema?
-    \item ¿Posee el casco urbano de Comayagua la redundancia vial necesaria para soportar la desconexi´on
+    \item ¿Posee el casco urbano de Comayagua la redundancia vial necesaria para soportar la desconexión
 de sus enlaces de alta centralidad?
 \end{itemize}
 
-\subsection{Planteamiento del Problema}
+\subsection{Planteamiento del problema}
 El crecimiento demográfico de una comunidad, unido a la falta de planificación urbana, desembocan inevitablemente en la saturación de la red vial. Este fenómeno es una realidad en distintos lugares del mundo como San Salvador, El Salvador \cite{HumberstoneMorales2023} o Lima, Perú \cite{MedinaNolazco2015}. Otro de los factores relevantes para el deterioro de la calidad del tránsito es el aumento de los parques vehiculares, acompañado por el desarrollo económico y la topografía \cite{AldsS2014}, lo que provoca viajes demasiado largos, atascos, contaminación y una reducción en la calidad de vida de los ciudadanos.\\
 
 En Honduras, según \cite{ine-servicios-publicos-2025}, entre los años 2020 y 2024 el parque vehicular nacional creció en un 48.36\%, llegando a 3,449,784 vehículos, que al ser contrastado con los datos demográficos nacionales de 9,898,279 habitantes, resulta en una proporción aproximada de un vehículo por cada tres personas.\\
@@ -30,17 +30,17 @@ De acuerdo con \cite{calymayor2018ingenieria}, los conceptos de demanda vehicula
 
 A día de hoy, la ciudad de Comayagua enfrenta esta disyuntiva. Partiendo de datos demográficos presentados en \cite{ine2018comayagua}, el municipio ha experimentado un crecimiento acelerado que se ha intensificado desde la entrada en operaciones del Aeropuerto Internacional de Palmerola. Esta expansión, documentada también por las variables de desarrollo humano y movilidad observadas en \cite{odh2026comayagua}, evidencia que la tasa de urbanización actual ha superado la capacidad de expansión de la malla vial histórica. Como resultado, una ciudad con calles coloniales, estrechas y sin una planificación integral, se enfrenta a una sobrecarga operativa para la cual no fue diseñada, generando una vulnerabilidad sistémica ante cualquier evento de interdicción o saturación en sus nodos críticos.\\
 
-De la mismamanera, la configuración urbana de Comayagua presenta una fuerte dependencia de corredores viales específicos que conectan el casco histórico, zonas residenciales, áreas comerciales y los principales accesos regionales, en especial los conectados a la CA-5. Esta dependencia podría convertir determinados segmentos de la red vial en puntos críticos cuya interrupción parcial o total afectaría de forma significativa la conectividad, accesibilidad y movilidad urbana. Sin embargo, actualmente no existe un estudio que permita identificar dichos puntos críticos ni evaluar el nivel de resiliencia de la red vial urbana ante escenarios de interdicción.
-\subsection{Justificación del Estudio}
+De la misma manera, la configuración urbana de Comayagua presenta una fuerte dependencia de corredores viales específicos que conectan el casco histórico, zonas residenciales, áreas comerciales y los principales accesos regionales, en especial los conectados a la CA-5. Esta dependencia podría convertir determinados segmentos de la red vial en puntos críticos cuya interrupción parcial o total afectaría de forma significativa la conectividad, accesibilidad y movilidad urbana. Sin embargo, actualmente no existe un estudio que permita identificar dichos puntos críticos ni evaluar el nivel de resiliencia de la red vial urbana ante escenarios de interdicción.
+\subsection{Justificación del estudio}
 
-\subsection{Viabilidad del Estudio}
+\subsection{Viabilidad del estudio}
 
 La viabilidad del estudio se analiza en base a los siguientes puntos.
 \begin{enumerate} 
     \item La disponibilidad de los recursos.
     \begin{itemize} 
         \item \textbf{Humanos:} La investigación se desarrollará principalmente por el tesista, con la guía y apoyo de los asesores correspondientes. 
-        \item \textbf{Tecnológicos:} Se utilizará Python como lenguaje  de programación principal, apoyado por librerías especializadas como Osmnx, NetworkX y Geopandas para el análisis de grafos y manejo de datos geoespaciales. Además, se contará con librerias como Pymoo para la optimización multiobjetivo con algoritmos genéticos. Para la visualización de resultados, se emplearán herramientas como Matplotlib y Seaborn.
+        \item \textbf{Tecnológicos:} Se utilizará Python como lenguaje  de programación principal, apoyado por librerías especializadas como Osmnx, NetworkX y Geopandas para el análisis de grafos y manejo de datos geoespaciales. Además, se contará con librerias como Pymoo para la optimización multiobjetivo con algoritmos genéticos. Para la visualización de resultados, se emplearán herramientas como Matplotlib y las capacidades gráficas de OSMnx.
         \item \textbf{Datos:} Debido a la falta de acceso a la información oficial acerca del tráfico vehicular en Comayagua, se recurrirá a fuentes de datos abiertas como OpenStreetMap para obtener la información geoespacial y topológica de la red vial. Para complementar el análisis y darle coherencia con la realidad, se tomarán datos sociodemográficos del INE.
     \end{itemize}
     \item Alcances del estudio
@@ -57,9 +57,9 @@ La viabilidad del estudio se analiza en base a los siguientes puntos.
     El estudio tiene el potencial de generar un impacto positivo en la planificación urbana, la gestión del tráfico y la gestión de obras públicas en Comayagua. Al identificar las áreas críticas de la red vial, así como las posibles combinaciones de fallas que podrían ser catastróficas, se pueden diseñar estrategias de mitigación más eficientes, así como planes de reparación y mantenimiento más efectivos y con impacto reducido en la movilidad urbana.
 \end{enumerate}
 
-\section{Objetivo General}
+\section{Objetivo general}
 Modelar mediante técnicas de teoría de grafos la red vial urbana de Comayagua, Honduras, para evaluar su vulnerabilidad ante escenarios de interdicción, usando para ello un enfoque híbrido que combine análisis topológico, algoritmos de rutas y optimización multiobjetivo.
-\section{Objetivos Especificos}
+\section{Objetivos específicos}
 \begin{enumerate}
     \item Modelar la red vial urbana de Comayagua mediante una representación geoespacial basada en teoría de grafos e información sociodemográfica.
     \item Establecer una línea base funcional de la red vial mediante el análisis de rutas y conectividad bajo condiciones normales de operación.

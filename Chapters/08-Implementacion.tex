@@ -4,243 +4,208 @@
 \insertminitoc
 \parindent0pt
 
+En este capítulo se documenta el paso del modelo a un sistema que corre de principio a fin sobre la red vial de Comayagua. Se describe primero la organización del código, después las decisiones técnicas que hubo que tomar durante el desarrollo, y al final se presentan los resultados de la ejecución de referencia.
 
-\section{Diseño de la Solución tecnológica}
-El diseño de la solución tecnológica es un paso fundamental en el proyecto, pues establece la estructura técnica y conceptual del sistema que se dirige a analizar y 
-optimizar la circulación de vehículos utilizando teoría de grafos.  Este método posibilita representar la red vial de Comayagua como un grafo ponderado, en el que las 
-aristas son las vías de circulación y los nodos son las intersecciones. Se les asignan características como longitud, capacidad y velocidad máxima.  El propósito es crear 
-una herramienta que sea pertinente, versátil y acorde con la realidad de la ciudad. 
+\section{Arquitectura de la solución}
 
-La estructura del sistema se organiza bajo un \textbf{diseño modular}, integrando cuatro componentes principales:
-\begin{itemize}
-    \item \textbf{Captura y organización de datos:} la recolección de datos sobre la movilidad vehicular se realiza en este módulo, utilizando técnicas de observación directa y 
-    fuentes de información georreferenciadas, como OSM. Se organizan y limpian los datos para crear el grafo vial y determinar las características necesarias de aristas y nodos.
-    \item \textbf{Análisis de la red vial mediante teoría de grafos:} aquí se utilizan algoritmos y métricas de grafos, como caminos mínimos y centralidad, así como la detección de 
-    nodos críticos, para detectar cuellos de botella, rutas eficaces y debilidades en la infraestructura vial. Este análisis posibilita entender la topología de la red y prever 
-    cómo se comportará el flujo de vehículos en diferentes situaciones.
-    \item \textbf{Simulación del tráfico:} se utiliza SUMO para simular el comportamiento de los vehículos en la red de grafos. Este módulo posibilita la realización de diferentes escenarios, 
-    el análisis de cómo repercuten las modificaciones en el flujo y la evaluación de cómo se distribuye el tráfico en situaciones normales, de congestión o de contingencia.
-    \item \textbf{Presentación y estudio de resultados:} los datos obtenidos a partir de la simulación y el análisis se procesan y visualizan por medio de herramientas adicionales como 
-    Excel y entornos de programación como Python. Se producen gráficos, diagramas de flujo y métricas que hacen más sencillo el análisis de los resultados y la toma de 
-    decisiones.
-\end{itemize}
+El sistema está escrito en Python y dividido en módulos, cada uno a cargo de una etapa del análisis. El script principal (\texttt{main.py}) ejecuta la secuencia completa: descarga y limpieza del grafo, construcción de la matriz O-D, cálculo del equilibrio base, optimización de interdicción y exportación de resultados. Cada módulo consume la salida del anterior. La Tabla \ref{tab:modulos} resume el reparto de responsabilidades.
 
-Desde la perspectiva modular, esta arquitectura permite que la mantenibilidad y escalabilidad del sistema sean sencillas. Esto posibilita que la implementación de 
-modificaciones futuras en la red vial, incorporación de sensores urbanos o integración con sistemas \acrshort{iot} no alteren la estructura general del modelo.  Asimismo, la utilización 
-de grafos ofrece una representación exacta y adaptable del sistema vial, lo cual es esencial para planificar y mejorar la movilidad urbana en Comayagua.
+\begin{table}[!htbp]
+\centering
+\caption{Módulos del sistema y su responsabilidad}
+\label{tab:modulos}
+\small
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+\toprule
+\textbf{Módulo} & \textbf{Responsabilidad} \\
+\midrule
+\texttt{graph\_handler} & Descarga del grafo vial desde OpenStreetMap, limpieza y caché local en formato GraphML. \\
+\addlinespace
+\texttt{neighborhood\_data} / \texttt{population\_projector} & Catálogo de barrios y colonias con su población, y proyección demográfica al año de estudio bajo tres escenarios de crecimiento. \\
+\addlinespace
+\texttt{od\_matrix\_builder} & Zonificación por barrios, cálculo de pesos de origen y destino, y construcción de la matriz O-D gravitacional descrita en el Capítulo \ref{cp:Algoritmos-de-Rutas-y-Análisis-Origen-Destino}. \\
+\addlinespace
+\texttt{traffic\_assignment} / \texttt{baseline\_builder} & Asignación de la demanda por equilibrio de usuario \cite{wardrop1952}, resuelta con el algoritmo de Frank-Wolfe sobre funciones de costo BPR; produce los flujos de la línea base. \\
+\addlinespace
+\texttt{interdiction\_optimizer} & Pool de aristas candidatas, ejecución del NSGA-II y evaluación del daño de cada escenario de interdicción (Capítulo \ref{cp:algoritmos_geneticos}). \\
+\addlinespace
+\texttt{random\_failures} / \texttt{greedy\_baseline} & Líneas base de contraste: fallos aleatorios por Monte Carlo y estrategias voraces por flujo. \\
+\addlinespace
+\texttt{results\_exporter} & Persistencia de cada ejecución: parámetros, frente de Pareto por generación, gráficas y metadatos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\subsection{Arquitectura general del sistema}
-La arquitectura del sistema se estructura en cuatro niveles interconectados, los cuales se han creado para mostrar de forma precisa el recorrido de la información desde que es recolectada 
-hasta que se visualizan los resultados:
+La Figura \ref{fig:arquitectura-uml} resume ese mismo flujo de forma visual: cada módulo consume la salida del anterior, y la optimización con NSGA-II, el aporte central de la tesis, queda resaltada.
 
-\begin{itemize}
-    \item \textbf{Capa de obtención de datos:} esta capa alberga toda la información que se ha reunido acerca de la movilidad urbana en Comayagua. Se adquirieron los datos a través de observación directa. Combinan el número de vehículos, los horarios con mayor tráfico y las particularidades de las vías.
-    \item \textbf{Capa de análisis con grafos:} se desarrolla y analiza la red vial en esta capa, utilizando herramientas informáticas y matemáticas que se fundamentan en la teoría de grafos. Las principales tareas que realiza son:
-    \begin{itemize}
-        \item Edificación del grafo vial utilizando OSMnx, una biblioteca especializada en la descarga, modelado y proyección de redes urbanas directamente desde OpenStreetMap.
-        \item Análisis y procesamiento de la estructura con NetworkX, lo que posibilita el cálculo de métricas esenciales como:
-        \begin{itemize}
-            \item el grado de los nodos,
-            \item rutas mínimas,
-            \item centralidades (grados de cercanía, grados de intermediación y grados),
-            \item detección de cuellos de botella y nodos decisivos.
-        \end{itemize}
-        \item Conversión del mapa vial en un grafo dirigido o no dirigido, dependiendo de las características de las carreteras.
-        \item Acondicionamiento de la red para exportarla a ambientes de simulación.
-        
-        La combinación de OSMnx y NetworkX posibilita realizar un análisis sólido, replicable y basado en matemáticas del comportamiento de la red.
-    \end{itemize}
-    \item \textbf{Capa de simulación:} En esta capa, se incorpora el grafo vial al simulador \Acrshort{sumo}, lo que da lugar a un ambiente digital en el que se simulan diferentes situaciones de tráfico: condiciones normales, congestión o contingencias. La simulación posibilita la evaluación del efecto de las fluctuaciones en el tránsito vehicular y la exploración de la redistribución del tráfico según la topología de la red, confirmando así los patrones estructurales que se identificaron en la capa previa.
-    \item \textbf{Capa de resultados:} esta capa muestra los resultados del análisis y la simulación a través de gráficos, empleando herramientas como hojas de cálculo y Matplotlib. Esta capa ayuda a interpretar la información, identificar patrones significativos y generar insumos para tomar decisiones acerca de la gestión de la movilidad urbana.
-\end{itemize}
-Este diseño por capas permite una \textbf{integración modular y escalable}, donde cada componente puede actualizarse o ajustarse sin afectar la totalidad del sistema, 
-asegurando que la red vial y los escenarios simulados puedan adaptarse a futuros cambios en la infraestructura urbana o nuevas estrategias de movilidad.
+\usetikzlibrary{positioning, arrows.meta, calc}
+\definecolor{unahgold}{HTML}{B8892B}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={rectangle, rounded corners=2pt, draw=maincolor, fill=maincolor!6,
+        text width=2.3cm, minimum height=2.5cm, align=center, font=\small},
+    core/.style={box, draw=unahgold, fill=unahgold!15, line width=1.2pt},
+    arr/.style={-{Latex[length=2.2mm]}, draw=maincolor, thick}
+]
+    \node[box]                 (f1) {\rule{0pt}{1.05cm}\\ Datos\\[1pt] {\footnotesize\itshape grafo vial}};
+    \node[box,  right=of f1]   (f2) {\rule{0pt}{1.05cm}\\ Modelado\\[1pt] {\footnotesize\itshape O-D y equilibrio}};
+    \node[core, right=of f2]   (f3) {\rule{0pt}{1.05cm}\\ Optimización\\[1pt] {\footnotesize\itshape NSGA-II}};
+    \node[box,  right=of f3]   (f4) {\rule{0pt}{1.05cm}\\ Contraste\\[1pt] {\footnotesize\itshape voraz y aleatorio}};
+    \node[box,  right=of f4]   (f5) {\rule{0pt}{1.05cm}\\ Resultados\\[1pt] {\footnotesize\itshape frente de Pareto}};
+
+    \draw[arr] (f1) -- (f2);
+    \draw[arr] (f2) -- (f3);
+    \draw[arr] (f3) -- (f4);
+    \draw[arr] (f4) -- (f5);
+
+    % --- icono 1: grafo vial (nodos y aristas) ---
+    \begin{scope}[shift={($(f1.north)+(0,-0.62)$)}]
+        \coordinate (a) at (-0.28,0.14);
+        \coordinate (b) at (0.06,0.32);
+        \coordinate (c) at (0.4,0.06);
+        \coordinate (d) at (0.12,-0.2);
+        \coordinate (e) at (-0.34,-0.16);
+        \draw[maincolor, semithick] (a)--(b) (a)--(e) (a)--(d) (b)--(c) (c)--(d);
+        \foreach \p in {a,b,c,d,e}{ \fill[maincolor] (\p) circle (1.4pt); }
+    \end{scope}
+
+    % --- icono 2: matriz O-D (celdas con distinta intensidad) ---
+    \begin{scope}[shift={($(f2.north)+(-0.36,-0.85)$)}]
+        \fill[maincolor!25] (0,0)    rectangle ++(0.24,0.24);
+        \fill[maincolor!55] (0.24,0) rectangle ++(0.24,0.24);
+        \fill[maincolor!35] (0.48,0) rectangle ++(0.24,0.24);
+        \fill[maincolor!60] (0,0.24)    rectangle ++(0.24,0.24);
+        \fill[maincolor!85] (0.24,0.24) rectangle ++(0.24,0.24);
+        \fill[maincolor!45] (0.48,0.24) rectangle ++(0.24,0.24);
+        \fill[maincolor!30] (0,0.48)    rectangle ++(0.24,0.24);
+        \fill[maincolor!50] (0.24,0.48) rectangle ++(0.24,0.24);
+        \fill[maincolor!70] (0.48,0.48) rectangle ++(0.24,0.24);
+        \draw[maincolor] (0,0) rectangle (0.72,0.72);
+    \end{scope}
+
+    % --- icono 3: frente de Pareto (escalera de puntos) ---
+    \begin{scope}[shift={($(f3.north)+(-0.42,-0.72)$)}]
+        \draw[unahgold, thick]
+            (0,0.44) -- (0.22,0.44) -- (0.22,0.3) -- (0.44,0.3)
+            -- (0.44,0.16) -- (0.66,0.16) -- (0.66,0) -- (0.84,0);
+        \foreach \x/\y in {0/0.44, 0.22/0.3, 0.44/0.16, 0.66/0}{ \fill[unahgold] (\x,\y) circle (1.5pt);}
+    \end{scope}
+
+    % --- icono 4: barras de contraste entre estrategias ---
+    \begin{scope}[shift={($(f4.north)+(-0.36,-0.78)$)}]
+        \draw[maincolor] (-0.06,0) -- (0.78,0);
+        \fill[maincolor!45] (0,0)    rectangle (0.18,0.22);
+        \fill[maincolor!70] (0.28,0) rectangle (0.46,0.4);
+        \fill[maincolor]    (0.56,0) rectangle (0.74,0.62);
+    \end{scope}
+
+    % --- icono 5: cruce crítico resaltado ---
+    \begin{scope}[shift={($(f5.north)+(0,-0.62)$)}]
+        \draw[maincolor!35, line width=2.2pt] (-0.34,0) -- (0.34,0);
+        \draw[maincolor!35, line width=2.2pt] (0,-0.34) -- (0,0.34);
+        \draw[unahgold, line width=2.6pt] (-0.34,0) -- (-0.09,0);
+        \draw[unahgold, line width=2.6pt] (0.09,0)  -- (0.34,0);
+        \fill[unahgold] (0,0) circle (2.1pt);
+    \end{scope}
+\end{tikzpicture}
+\caption{Arquitectura de la solución: flujo de datos entre las cinco etapas del pipeline, de la adquisición del grafo vial al frente de Pareto de interdicción.}
+\label{fig:arquitectura-uml}
+\end{figure}
+
+Trabajar así facilitó desarrollar y probar cada etapa por separado. El contraste greedy, por ejemplo, puede correrse sobre una ejecución ya guardada del NSGA-II sin repetir la optimización: lee los resultados desde disco.
+
+\section{Decisiones de implementación}
+
+Durante el desarrollo hubo que tomar varias decisiones que afectan la validez y la reproducibilidad de los resultados. Quedan registradas aquí.
+
+La primera descarga del grafo desde OpenStreetMap se guarda en un archivo GraphML local, y las ejecuciones posteriores leen ese archivo en lugar de volver a descargar. Así los datos de entrada quedan congelados: si otros usuarios editan el mapa después de esa fecha, los resultados no cambian, y cualquier ejecución puede repetirse sobre el mismo grafo exacto.
+
+En el mismo sentido, todos los componentes con azar usan una sola semilla fija por ejecución: el NSGA-II, los muestreos de visualización y la simulación Monte Carlo de fallos aleatorios. Cada ejecución guarda además sus parámetros completos en un archivo de metadatos, incluida la semilla usada. Con la semilla y esos parámetros, los resultados de esta tesis pueden regenerarse.
+
+El costo computacional obligó a optimizar la evaluación de escenarios. Evaluar un individuo del NSGA-II no recalcula todos los caminos de la red: antes de optimizar se determina, para cada arista candidata, qué pares O-D con demanda pasan por ella, y al evaluar un escenario solo se recorren los orígenes afectados por los cortes, con un Dijkstra por origen. Una ejecución completa implica 10,000 evaluaciones (200 individuos por 50 generaciones); sin este atajo el tiempo de cómputo se saldría del hardware disponible. La población de cada generación se evalúa además repartida entre varios procesos. El grafo y las estructuras de evaluación se copian a cada proceso una sola vez al arrancar, no en cada generación, porque esa copia es cara en Windows.
+
+Los operadores de cruce y mutación del NSGA-II (SBX y mutación polinomial, respectivamente) se dejaron en los valores por defecto de \textit{pymoo}: no se calibraron de forma específica para este problema.
+
+Por último, el hipervolumen del frente se calcula en cada generación contra un punto de referencia fijo definido al inicio. Si el punto de referencia se recalculara por generación, los valores no serían comparables entre sí y la curva de convergencia perdería sentido.
+
+\subsection{Entorno y parámetros de la ejecución de referencia}
+
+El desarrollo del sistema y la ejecución de referencia se realizaron en una PC de escritorio con procesador Intel Core i5-12400 (6 núcleos, 12 hilos), 16 GB de RAM y almacenamiento SSD, bajo Windows 11 y con Visual Studio Code como entorno de trabajo. El sistema usa Python 3.14 con las librerías OSMnx 2.1, NetworkX 3.6, Geopandas 1.1, pymoo 0.6.1 y Matplotlib. Para experimentos de mayor duración se cuenta además con un servidor Dell PowerEdge R620, con dos procesadores Intel Xeon de 16 núcleos cada uno (32 en total) y 64 GB de RAM, administrado con Proxmox; la máquina virtual dedicada a este proyecto corre Ubuntu Server 24.04 con 28 núcleos y 32 GB de RAM asignados. La Tabla \ref{tab:parametros} muestra la configuración de la ejecución de referencia cuyos resultados se presentan en la sección siguiente.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parámetros de la ejecución de referencia}
+\label{tab:parametros}
+\small
+\begin{tabular}{@{} l r @{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\
+\midrule
+Escenario poblacional (proyección a 2025) & central \\
+Población urbana proyectada & 127,195 hab. \\
+Fracción de viajes en vehículo privado (\textit{modal split}) & 0.33 \\
+Iteraciones máximas de Frank-Wolfe & 50 \\
+Tamaño del pool de aristas candidatas & 100 \\
+Presupuesto de interdicción (cortes máximos) & 5 \\
+Población del NSGA-II & 200 \\
+Generaciones & 50 \\
+Semilla & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pruebas y resultados preliminares}
+
+La ejecución de referencia completó las 50 generaciones en 2 horas y 6 minutos, a un promedio de 151 segundos por generación. El frente de Pareto final contiene 200 soluciones no dominadas y su hipervolumen es de $1.32\times10^{8}$. En la Figura \ref{fig:convergencia-hv} se ve la evolución del hipervolumen: casi todo el crecimiento ocurre en las primeras generaciones y la curva se aplana hacia el final. El algoritmo convergió dentro del presupuesto de generaciones configurado.
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=1\linewidth]{Figures/Arquitectura de Sistema.pdf}
-    \caption[Arquitectura del Sistema de Análisis y Optimización del Tráfico Vehicular]{Arquitectura del Sistema de Análisis y Optimización del Tráfico Vehicular. Fuente: Elaboración propia.}
-    \label{fig:figure-arquitectura-sistema}
+    \includegraphics[width=0.85\textwidth]{results/run_20260717_172220/convergencia_hv.pdf}
+    \caption{Convergencia del NSGA-II: hipervolumen del frente por generación. Fuente: Elaboración propia.}
+    \label{fig:convergencia-hv}
 \end{figure}
 
-\subsection{Flujo de procesos}
-El recorrido operativo del sistema, conocido como flujo de procesos, se encarga de convertir la 
-información reunida del tráfico datos sobre volumen, velocidad, densidad en hallazgos que ayudan a tomar 
-buenas decisiones sobre cómo manejar el transporte, tanto a nivel estratégico como operativo. Pero ojo, 
-esta conversión no es directa; más bien, sigue un ciclo estricto y permanente. El flujo tiene seis fases 
-clave, puestas en orden en un circuito que va del análisis a la simulación y luego a la retroalimentación, 
-todo para que el sistema mejore sin parar.
+La Figura \ref{fig:frente-resultado} presenta el frente final en el plano daño-costo. Cada punto es un escenario de interdicción: el eje horizontal indica cuántas aristas se cortan y el vertical el incremento del tiempo total de viaje (TTV, en vehículo-segundos adicionales por día). El daño crece con cada corte adicional, aunque de forma despareja; el salto más grande ocurre al pasar de uno a dos cortes.
 
-\begin{itemize}
-    \item Recolección de datos
-    \item Analisis de la red vial (teoría de grafos)
-    \item Simulación del tráfico (SUMO)
-    \item Visualización de resultados
-\end{itemize}
-
-\begin{figure}
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.9\linewidth]{Figures/Flujo de procesos .pdf}
-    \caption[Flujo de procesos del sistema de análisis y optimización del tráfico vehicular]{Flujo de procesos del Sistema de Análisis y Optimización del Tráfico Vehicular. Fuente: Elaboración propia.}
-    \label{fig:figure-flujo-procesos}
+    \includegraphics[width=0.85\textwidth]{results/run_20260717_172220/frente_pareto.png}
+    \caption{Frente de Pareto final de la ejecución de referencia: daño (ΔTTV) contra número de aristas cortadas. Fuente: Elaboración propia.}
+    \label{fig:frente-resultado}
 \end{figure}
 
-\section{Implementación}
+Sobre el mapa de la ciudad (Figura \ref{fig:mapa-frente}), las soluciones del frente se concentran en pocas aristas. Dos segmentos aparecen en 197 de las 200 soluciones no dominadas: la 1a Calle SO y la 1a Avenida SO, dos vías cercanas entre sí en el centro de la ciudad, con tránsito habitualmente denso, cuyo cruce conecta con un boulevard y queda a dos cuadras del Hospital Regional Santa Teresa. Con esa recurrencia, la criticidad de ambos segmentos parece un atributo propio de su posición en la red, independiente de con qué otros cortes se combinen.
 
-\subsection{Preparación y estructuración de los datos}
-El procedimiento inició con la recogida y la estructuración de los datos observacionales que se habían 
-recopilado en las avenidas y las intersecciones más relevantes de Comayagua. Los datos se volcaron en una 
-hoja de cálculo de Microsoft Excel, en la que constituimos campos de datos como: la hora, el tipo de 
-vehículo, la cantidad, la velocidad estimada y el tiempo medio de espera.
-
-El siguiente paso fue llevar a cabo un proceso de limpieza y de normalización de los datos. Se eliminaron 
-valores incorrectos o fuera de rango y, por medio de este proceso, se definieron promedios representativos 
-a intervalos de tiempo. La labor de preparación de los datos fue muy importante para obtener una 
-coherencia en las variables antes de ser volcada el modelo predictivo.
-
-\subsection{Desarrollo del modelo de análisis basado en teoría de grafos}
-El modelo de análisis fue desarrollado en Google Colab, aprovechando su compatibilidad con librerías especializadas para el tratamiento de datos y análisis de redes 
-como Pandas, NumPy, Matplotlib, OSMnx y NetworkX. La construcción y evaluación del modelo se organizaron en tres bloques fundamentales:
-
-\begin{itemize}
-    \item \textbf{Importación de datos y creación del gráfico vial:} la cartografía vial fue obtenida a través de OSMnx, lo que posibilitó la extracción de la red vial desde 
-    OpenStreetMap. Luego, se creó un grafo dirigido (DiGraph) en el que:
-    \begin{itemize}
-        \item Las intersecciones son representadas por los nodos.
-        \item Los arcos son segmentos de vía.
-        \item A cada arco se le asignaron características como la velocidad permitida, la longitud, el tipo de vía y la demanda proyectada.
-        
-        Antes de llevar a cabo el análisis estructural, se llevaron a cabo visualizaciones iniciales utilizando histogramas, mapas y tablas; esto posibilitó entender cómo se distribuyó el tráfico en términos espaciales y temporales.
-    \end{itemize}
-    \item \textbf{Construcción y análisis del modelo basado en grafos:} después de que la red vial fue estructurada, se pusieron en práctica métricas de teoría de grafos para examinar 
-    su funcionamiento y encontrar patrones significativos. Las métricas utilizadas abarcaron:
-    \begin{itemize}
-        \item Centralidad de grado y betweenness: para determinar los nodos y aristas que ejercen una influencia más notable en el flujo vehicular.
-        \item Dijkstra: cálculo de rutas más cortas para estimar caminos óptimos en función del tiempo o la distancia.
-        \item Identificación de cuellos de botella: a través del reconocimiento de aristas con carga relativa alta.
-        \item Análisis de conectividad: con el fin de valorar la redundancia y la vulnerabilidad de la red. 
-        
-        La combinación de OSMnx y NetworkX posibilitó el manejo del grafo y la realización de algoritmos para el análisis estructural de manera exacta, sin recurrir a modelos predictivos.
-    \end{itemize}
-    \item \textbf{Interpretación y visualización de los resultados:} por último, se elaboraron mapas y gráficos que revelaron:
-    \begin{itemize}
-        \item •	Los caminos con mayor probabilidad de congestión y centralidad.
-        \item •	Porciones que funcionan como conexiones esenciales dentro de la red.
-        \item •	Distribución territorial del flujo vehicular calculado tomando como base la estructura del grafo.
-        
-        Las visualizaciones posibilitaron la comparación de las métricas topológicas con los datos reales del tráfico, lo que validó la consistencia del modelo y facilitó el reconocimiento de las zonas más vulnerables en la red vial estudiada.
-    \end{itemize}
-\end{itemize}
-
-\subsection{Integración con la simulación de trafico}
-Una vez desarrollado y validado el modelo de análisis basado en teoría de grafos, este se integró con \Acrshort{sumo}, herramienta open-source ampliamente utilizada en estudios 
-académicos para simular redes de transporte urbano. La simulación permitió reproducir digitalmente las condiciones del tráfico urbano de Comayagua y evaluar cómo la estructura 
-y características del grafo influyen en el comportamiento vehicular bajo distintos escenarios. El proceso se llevó a cabo en las siguientes etapas: \\
-
-\textbf{Creación del mapa urbano} \\
-Se creó un archivo .net.xml que muestra la red vial principal de Comayagua, con avenidas, cruces y direcciones de tránsito.
-Para ello, se extrajeron las coordenadas y atributos viales desde OpenStreetMap y luego se convirtieron a un formato que \Acrshort{sumo} puede procesar. En áreas de baja importancia, 
-el mapa se simplificó; sin embargo, las zonas con más densidad de tráfico, que se identificaron mediante el análisis topológico del grafo, se conservaron con precisión. \\
-
-\textbf{Definición de flujos de vehículos} \\
-Se generaron archivos .rou.xml a partir de los cuales se definieron los tipos de vehículos (automóviles, buses, camiones, motocicletas) junto con sus rutas más utilizadas. Estos flujos fueron calibrados en función de los datos observacionales. \\
-
-\textbf{Simulación y control de tráfico} \\
-Se ejecutaron múltiples simulaciones considerando distintos escenarios: horas pico, horas valle, modificaciones en la demanda y variaciones estructurales menores.
-\Acrshort{sumo} permitió registrar métricas como:
-\begin{itemize}
-    \item velocidad media por segmento,
-    \item tiempos de espera en intersecciones,
-    \item densidad vehicular por tramo,
-    \item y número de detenciones por nodo.
-\end{itemize}
-Toda la información fue exportada en archivos .xml y .csv, los cuales almacenan de forma estructurada los resultados detallados de cada escenario. \\
-
-\textbf{Análisis de escenarios} \\
-Los datos exportados se procesaron nuevamente en Python para comparar el desempeño de la red vial bajo diferentes configuraciones estructurales del grafo.
-A partir del análisis fue posible:
-\begin{itemize}
-    \item identificar segmentos críticos,
-    \item evaluar la sensibilidad del sistema a cambios en la demanda,
-    \item comparar la eficiencia entre rutas alternativas,
-    \item y examinar cómo la estructura topológica influye en la fluidez global del tráfico.
-\end{itemize}
-Los resultados permitieron evaluar la red desde una perspectiva analítica sin recurrir a modelos predictivos, basándose únicamente en métricas de teoría de grafos y comportamiento simulado.
-
-
-\subsection{Entorno de desarrollo y herramientas utilizadas}
-El desarrollo completo del sistema se llevó a cabo utilizando los siguientes recursos tecnológicos:
-
-\begin{itemize}
-    \item Lenguaje de programación: Python 3.11
-    \item Entornos de trabajo: Google Colab y Visual Studio Code
-    \item Software de simulación: SUMO (versión 1.19.0)
-    \item Gestión de datos: Microsoft Excel
-\end{itemize}
-
-Equipo de desarrollo: PC Lenovo Ideapad S340 15IWL, procesador Intel Core i5, 8 GB RAM, 500 GB SSD, 
-sistema operativo Windows 11. Estos elementos permitieron un flujo de trabajo eficiente, combinando 
-potencia de cálculo local y recursos en la nube para la ejecución de tareas de análisis y simulación 
-intensivas.
-
-\subsection{Validación inicial del sistema}
-El proceso de implementación incluyó la realización de pruebas iniciales utilizando diferentes volúmenes de datos y configuraciones de simulación. El sistema era capaz de 
-procesar los datasets experimentales sin errores y de generar reportes automáticos de congestión.
-
-\section{Pruebas y resultado preliminares}
-
-\subsection{Análisis de la red vial mediante la teoría de grafos}
-El análisis de la infraestructura vial del municipio de Comayagua se llevó a cabo mediante el uso del lenguaje 
-de programación \textbf{Python} en el entorno de \textbf{Google Colaboratory}, una plataforma clave para el desarrollo de proyectos 
-de análisis de datos y machine learning. La metodología implementada se basó en el modelado de la red vial como un 
-grafo a partir de datos geográficos. Para ello, se emplearon las librerías especializadas \textbf{OSMnx} y \textbf{NetworkX}, que facilitaron 
-tanto la descarga de la información de la red como la subsiguiente generación de la estructura del grafo. Tras el análisis 
-topológico, se logró la identificación de las aristas críticas (o enlaces cruciales) del sistema. A estas se les asignó una 
-alta ponderación debido a su significación estructural: su inhabilitación o interrupción del flujo vehicular generaría un 
-impacto sustancial en la conectividad de toda la red, obligando a los usuarios a recurrir a rutas alternativas cuya longitud 
-resultaría significativamente mayor. Este hallazgo subraya la vulnerabilidad de la red ante fallas en puntos clave.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=1\linewidth]{Figures/graph_black_white.pdf}
-    \caption[Grafo inicial de la red vial de la Cuidad de Comayagua]{Grafo inicial de la red vial de la Cuidad de Comayagua. Fuente: Elaboración propia.}
-    \label{fig:figure-grafo-inicial-comayagua}
+    \includegraphics[width=0.9\textwidth]{results/run_20260717_172220/mapa_frente_final.png}
+    \caption{Aristas del frente de Pareto final resaltadas sobre la red vial de Comayagua. El grosor indica en cuántas soluciones aparece cada arista. Fuente: Elaboración propia.}
+    \label{fig:mapa-frente}
 \end{figure}
 
-\subsection{Pruebas de simulación en SUMO}
-La evaluación inicial del modelo se llevó a cabo utilizando los escenarios base, los cuales se construyeron a partir de la 
-data empírica recolectada mediante métodos de observación. Como parte del proceso de refinamiento metodológico, fue 
-necesaria la modificación del diseño de una de las arterias viales, lo cual se atribuyó a una generación inconsistente de su 
-representación en la fase de modelado. Posteriormente, se procedió a la simulación del flujo vehicular que caracteriza las 
-principales carreteras de la ciudad. Este proceso permitió cuantificar y mapear la demanda de tráfico, logrando identificar y 
-especificar numéricamente la cantidad de vehículos que transitan por las zonas de mayor congestión observada. Esta fase es 
-crucial para la validación y la calibración del modelo de red.
+\subsection{Contraste con fallos aleatorios y estrategias voraces}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\linewidth]{Figures/configuracion_flujo.png}
-    \caption[Configuración del flujo vehicular en Netedit]{Configuración del flujo vehicular en Netedit. Fuente: Elaboración propia.}
-    \label{fig:figure-configuracion-netedit}
-\end{figure}
+Para dimensionar el valor de la búsqueda dirigida, cada tamaño de corte del frente se comparó contra 50 muestras de fallos aleatorios del mismo tamaño (Tabla \ref{tab:contraste-aleatorio}). La diferencia va de dos a tres órdenes de magnitud, y ninguna de las 250 muestras aleatorias alcanzó el daño del escenario dirigido correspondiente. La red tolera bien las fallas fortuitas; las fallas coordinadas sobre sus puntos débiles son otra historia, y por eso vale la pena buscarlas con un algoritmo en lugar de esperar a que el azar las encuentre.
 
-\subsection{Pruebas de carga}
+\begin{table}[!htbp]
+\centering
+\caption{Daño dirigido (NSGA-II) contra fallos aleatorios del mismo tamaño}
+\label{tab:contraste-aleatorio}
+\small
+\begin{tabular}{@{} c r r r @{}}
+\toprule
+\textbf{Cortes} & \textbf{ΔTTV aleatorio (media)} & \textbf{ΔTTV dirigido} & \textbf{Razón} \\
+\midrule
+1 & 26,834 & 4,190,103 & 156× \\
+2 & 36,630 & 23,748,720 & 648× \\
+3 & 39,221 & 27,938,823 & 712× \\
+4 & 19,879 & 36,301,372 & 1,826× \\
+5 & 68,622 & 40,044,859 & 584× \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Se llevaron a cabo pruebas de sensibilidad incrementales con el propósito de evaluar la resiliencia y capacidad de la red vial frente 
-a diversos escenarios de demanda futura. Específicamente, se modelaron dos condiciones críticas:
-
-\begin{itemize}
-    \item \textbf{Escenario Proyectado:} Se aplicó un incremento en el flujo vehicular que corresponde al porcentaje de crecimiento estimado para el 
-horizonte temporal de 2030.
-    \item \textbf{Escenario de Capacidad Máxima:} Se simuló una etapa de saturación potencial, donde el volumen de tráfico se duplica con respecto a 
-los valores registrados en el escenario base.
-\end{itemize}
-
-Estas simulaciones son esenciales para determinar los umbrales de servicio, identificar puntos de falla prematura en la infraestructura y 
-predecir el desempeño del sistema vial ante incrementos significativos en la movilidad urbana.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\linewidth]{Figures/cap_simulacion_mod_exa.png}
-    \caption[Simulacion de Escenarios en sumo-gui]{Simulación de escenarios en SUMO-GUI. Fuente: Elaboración propia.}
-    \label{fig:figure-simulacion-sumo-gui}
-\end{figure}
+Frente a las estrategias voraces el margen es menor, como era de esperarse: cortar las aristas de mayor flujo es una heurística razonable. Aun así, en ningún tamaño de corte el NSGA-II quedó por debajo de la mejor greedy por más de un 0.5\%, y en los tamaños intermedios la superó por factores de hasta 3.7. El detalle de este contraste y el análisis de los escenarios corresponden al Capítulo \ref{chap:resultados}.

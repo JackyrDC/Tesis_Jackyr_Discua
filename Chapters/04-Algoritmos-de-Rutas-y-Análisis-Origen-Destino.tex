@@ -13,7 +13,7 @@ En el contexto del modelado de redes viales, las rutas óptimas se definen habit
 
 Aunque se presenta como el algoritmo de referencia para la búsqueda de rutas, su aplicación para el análisis de vulnerabilidad en redes viales es limitado, dado que se enfoca principalmente en la eficiencia de rutas individuales, sin considerar la dinámica de la red ante fallos ni la interacción entre múltiples rutas simultáneas. 
 
-\section{Modelos de Análisis Origen-Destino}
+\section{Modelos de análisis origen-destino}
 
 El análisis de redes viales urbanas va más allá de la mera representación topológica al incorporar la demanda de movilidad, la cual se puede cuantificar mediante las matrices Origen-Destino (O-D). 
 Estas matrices representan la cantidad de flujos que requieren trasladarse entre pares de puntos específicos de la red durante un periodo de tiempo determinado. En la literatura de ingeniería de transporte, la matriz O-D es el insumo fundamental para modelar la carga de tráfico real que soporta la infraestructura \cite{AldsS2014}.\\
@@ -21,8 +21,37 @@ Estas matrices representan la cantidad de flujos que requieren trasladarse entre
 A diferencia de la búsqueda de rutas individuales, el modelado basado en matrices O-D permite aplicar modelos de asignación de tráfico, tales como el equilibrio de Wardrop \cite{wardrop1952}. Este principio establece que, bajo condiciones de equilibrio, los usuarios eligen sus rutas de tal manera que nadie puede reducir su tiempo de viaje mediante un cambio individual de camino \cite{wardrop1952}.
 En el contexto de esta investigación, este enfoque es esencial para pasar de una visión estática de la red a una dinámica, donde la interdicción de un segmento genera un reajuste en los flujos globales, incrementando los tiempos de viaje en las rutas alternativas que asumen la carga del tráfico desviado \cite{Starita2021}.\\
 
-La construcción de una matriz O-D para el caso de Comayagua proporciona la base cuantitativa necesaria para evaluar el desempeño del sistema vial ante escenarios de interdicción. Al integrar los flujos de demanda con la topología de la red, es posible identificar no solo qué rutas son más cortas, sino cuáles son las más críticas para mantener la movilidad global de la ciudad frente a fallos estructurales \cite{Grubesic2008}.
+La construcción de una matriz O-D para el caso de Comayagua proporciona la base cuantitativa necesaria para evaluar el desempeño del sistema vial ante escenarios de interdicción. Al integrar los flujos de demanda con la topología de la red es posible identificar qué rutas son más cortas y, sobre todo, cuáles son las más críticas para mantener la movilidad global de la ciudad frente a fallos estructurales \cite{Grubesic2008}.
 
-%\subsection{Modelos Gravitacionales para generación de demanda de redes viales}
+\subsection{Modelos gravitacionales para la generación de demanda}
 
-%\subsection{Ponderación sociodemográfica de Rutas Urbanas}
+En ciudades sin encuestas de movilidad ni sistemas de conteo vehicular (el caso de Comayagua), la matriz O-D no puede medirse: debe estimarse de forma sintética. El método clásico para hacerlo es el \textbf{modelo gravitacional}, llamado así por su analogía con la ley de gravitación de Newton. El supuesto de fondo es simple: la cantidad de viajes entre dos zonas crece con la capacidad de cada una para producir y atraer viajes, y decrece con la separación entre ellas \cite{ortuzar2011modelling}. Su forma general es
+
+\begin{equation}
+    T_{ij} = w_i \cdot w_j \cdot f(c_{ij})
+    \label{eq:gravitacional}
+\end{equation}
+
+donde $T_{ij}$ es el número de viajes entre la zona de origen $i$ y la de destino $j$, $w_i$ mide la capacidad de $i$ para generar viajes, $w_j$ la capacidad de $j$ para atraerlos, y $f(c_{ij})$ es una función de impedancia que decrece con el costo de viajar entre ambas (distancia, tiempo o costo generalizado).
+
+En esta investigación se adopta la impedancia exponencial $f(t_{ij}) = e^{-\beta t_{ij}}$, una de las formas más usadas en la práctica \cite{ortuzar2011modelling}, donde $t_{ij}$ es el tiempo mínimo de viaje entre los centroides de las zonas, calculado sobre el grafo vial con el algoritmo de Dijkstra \cite{Dijkstra1959}, y $\beta$ controla qué tan rápido decae la interacción con el tiempo de viaje. La matriz resultante se escala para que la suma de todos sus viajes coincida con la demanda diaria estimada de la ciudad, obtenida como el producto de la población urbana por una tasa promedio de viajes por habitante. El resultado no pretende reproducir los flujos exactos de la ciudad, sino producir una distribución de demanda plausible y coherente con su estructura demográfica y espacial, suficiente para comparar el desempeño de la red entre el escenario base y los escenarios de interdicción.
+
+\subsection{Ponderación sociodemográfica y atracción por puntos de interés}
+
+El realismo de la Ecuación \ref{eq:gravitacional} depende de cómo se construyan los pesos de las zonas. En este trabajo las zonas corresponden a los barrios y colonias del casco urbano, y sus pesos de origen y destino se calculan de manera distinta, reflejando que un barrio residencial genera viajes por motivos diferentes a los que atrae.
+
+El peso de \textbf{origen} de cada zona combina su población, tomada de los datos censales y proyecciones del INE \cite{ine2018comayagua}, con una componente topológica basada en la conectividad de sus nodos dentro del grafo:
+
+\begin{equation}
+    w_i = \alpha \, w_i^{\text{demo}} + (1 - \alpha) \, w_i^{\text{topo}}
+\end{equation}
+
+donde $\alpha \in [0,1]$ regula el balance entre ambas fuentes. La componente demográfica captura la intuición de que los viajes se originan donde vive la gente; la topológica actúa como respaldo para zonas sin datos poblacionales confiables.
+
+El peso de \textbf{destino} reconoce que los viajes no se reparten de manera uniforme: hospitales, mercados, centros educativos y comercios concentran la atracción de la ciudad, en línea con la teoría de generación y atracción de viajes \cite{calymayor2018ingenieria}. Para capturarlo, se extraen de \mbox{OpenStreetMap} los puntos de interés de cada zona (salud, educación y comercio), se les asigna un peso relativo por categoría, y se mezclan con el peso de origen:
+
+\begin{equation}
+    w_j^{\text{dest}} = \gamma \, w_j^{\text{poi}} + (1 - \gamma) \, w_j
+\end{equation}
+
+donde $\gamma$ controla cuánto pesa la atracción por puntos de interés frente a la atracción base entre zonas residenciales. Con estos pesos, la matriz O-D distribuye la demanda de forma consistente con la realidad de Comayagua: los barrios más poblados generan más viajes, y las zonas con servicios críticos los reciben. Esta matriz es el insumo que alimenta tanto la línea base de equilibrio como la evaluación del daño en los escenarios de interdicción de los capítulos siguientes.

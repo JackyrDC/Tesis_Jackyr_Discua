@@ -4,9 +4,9 @@
 \insertminitoc
 \parindent0pt
 
-\section{Modelado de Redes Viales Urbanas Mediante Teoría de Grafos}
+\section{Modelado de redes viales urbanas mediante teoría de grafos}
 
-\subsection{Redes Viales Urbanas}
+\subsection{Redes viales urbanas}
 
 Comprendemos como red vial o malla vial al sistema que permite la comunicación entre las unidades residenciales con los diferentes elementos que componen el ordenamiento territorial, asi como de los tejidos sociales que se desarrollan en torno a estos \cite{umng_vias_transporte}. Constituyen un elemento fundamental para comprender la configuración espacial de un territorio, y según \cite{plan-movilidad-tegucigalpa-2012} inclusive son útiles para comprender aspectos socieconómicos y las desigualdades entre los habitantes de uno u otro sector de una ciudad.\\
 Una red vial adecuada y con suficientes elementos infraestructurales contribuye a mejorar las condiciones de  conectividad y accesibilidad incluso entre varios centros urbanos \cite{Bautista2018}.
@@ -30,11 +30,11 @@ donde \(V\) es el conjunto de vértices y \(E\) es el conjunto de aristas.
 
 La génesis de la teoría de grafos como disciplina matemática se encuentra vinculada estrechamente al análisis de la conectividad en redes urbanas, siendo el "Problema de los Siete Puentes de Königsberg" su hito fundacional. Tal como documenta \cite{gomez2016teoria}, la resolución de este problema por Leonhard Euler en 1736 permitió trascender la representación física de la ciudad para centrarse en su estructura topológica subyacente. Euler demostró que la configuración geométrica de los puentes era secundaria frente a la conectividad del grafo resultante, estableciendo que la viabilidad del flujo dependía estrictamente de la relación entre los nodos (tierra firme) y las aristas (puentes).
 
-\subsection{Modelado de Redes Viales Mediante OSMNx}
+\subsection{Modelado de redes viales mediante OSMnx}
 
 La representación de las redes viales urbanas exige encontrar un punto de equilibrio entre la representar fielmente la estructura de las calles mientras se mantiene una estructura matemática simple y manejable, con el fin de permitir la aplicación de algoritmos de teoría de grafos sin omitir los atributos críticos de la infraestructura. Para este fin, se emplea OSMnx \cite{Boeing2017}, una librería de código abierto diseñada para la extracción, modelado y análisis de redes viales mediante los datos almacenados en el proyecto colaborativos de OpenStreetMap.\\
 A diferencia de las metodologías de digitalización o modelado manuales, propensas a errores de trazado producto de la intervención humana, OSMnx ofrece un flujo de trabajo automatizado, escalable y reproducible. Esta herramienta normaliza la estructura del grafo al limpiar nodos redundantes y corregir errores en la topología de las intersecciones, garantizando que el modelo sea apto para el análisis computacional. Respecto a la calidad de la fuente, la fiabilidad de los datos de OpenStreetMap para estudios de ingeniería ha sido confirmada mediante metodologías de comparación automatizada frente a fuentes oficiales \cite{brovelli2016}, lo que valida su uso como una base de datos robusta para casos que requieren modelos precisos como el presente.
-\subsection{Métricas Topológicas Aplicadas a Redes Viales}
+\subsection{Métricas topológicas aplicadas a redes viales}
 
 La cuantificación de la robustez de una red vial depende de su configuración topológica, la cual determina cómo se distribuyen los flujos ante fallos en sus componentes. En la literatura técnica, el análisis de redes se sustenta en diversas métricas que permiten evaluar el desempeño estructural y la conectividad global frente a perturbaciones.\\
 
@@ -47,7 +47,7 @@ Adicionalmente, las medidas de centralidad constituyen el estándar para identif
 Por otro lado, la conectividad global de una red suele cuantificarse mediante indicadores de eficiencia y resiliencia topológica. La eficiencia \cite{Latora2001}, permite medir la eficacia del flujo a través del grafo basándose en la distancia geodésica entre nodos. Complementariamente, la resiliencia topológica evalúa la capacidad del sistema para preservar su funcionalidad ante perturbaciones, un concepto esencial para diferenciar entre la vulnerabilidad ante interdicciones y la capacidad de recuperación del sistema \cite{Mattsson2015}. Estas métricas permiten caracterizar la estructura urbana más allá de la mera conectividad, proporcionando los indicadores base necesarios para evaluar la eficacia de los modelos de optimización y algoritmos de interdicción vial, estableciendo un marco de referencia comparativo para validar nuevas propuestas de resolución.\\
 
 
-\section{Interdicción y Vulnerabilidad en Redes Viales}
+\section{Interdicción y vulnerabilidad en redes viales}
 
 
 \subsection{Concepto de interdicción en redes}
@@ -56,11 +56,11 @@ La vulnerabilidad de una infraestructura vial se define como la susceptibilidad 
 
 \subsection{Interdicción de aristas en redes viales}
 
-La interdicción de aristas consiste en la eliminación deliberada o accidental de enlaces específicos dentro de un grafo. A diferencia de los fallos aleatorios, la interdicción estratégica busca identificar el conjunto mínimo de segmentos cuya remoción maximiza la ruptura de la conectividad o el incremento del costo general del sistema \cite{Grubesic2008}. Este enfoque permite evaluar la criticidad de los enlaces no solo por su volumen de tráfico, sino por su valor estructural para la conectividad global, permitiendo distinguir entre aristas que actúan como "puentes" únicos y aquellas que poseen redundancia en la red.
+La interdicción de aristas consiste en la eliminación deliberada o accidental de enlaces específicos dentro de un grafo. A diferencia de los fallos aleatorios, la interdicción estratégica busca identificar el conjunto mínimo de segmentos cuya remoción maximiza la ruptura de la conectividad o el incremento del costo general del sistema \cite{Grubesic2008}. Este enfoque permite evaluar la criticidad de los enlaces por su valor estructural para la conectividad global, más allá de su volumen de tráfico, y distinguir entre aristas que actúan como "puentes" únicos y aquellas que poseen redundancia en la red.
 
 \subsection{Modelo atacante-defensor y degradación funcional}
 
 La interdicción se modela frecuentemente como un problema de optimización bi-nivel: el nivel superior representa la decisión del atacante de eliminar un conjunto de aristas bajo restricciones presupuestarias, mientras que el nivel inferior representa la respuesta del sistema a través de la reasignación del tráfico según el principio de equilibrio de Wardrop \cite{Starita2021}. Dado que la resolución de estos problemas mediante métodos exactos resulta computacionalmente prohibitiva en redes de gran escala debido a su naturaleza combinatoria, la literatura técnica ha virado hacia el uso de algoritmos meta-heurísticos \cite{Mengyue2020, Faroqi2024}. Estos modelos capturan la degradación funcional mediante el incremento del tiempo total de viaje (TTV), cuantificando cómo la pérdida de un componente desencadena una cascada de congestión en las rutas alternativas.
 \subsection{Identificación de segmentos críticos y tolerancia a fallos}
 
-La identificación de segmentos críticos es el objetivo último del análisis de vulnerabilidad. Un segmento se considera crítico si su interdicción supera un umbral de tolerancia a fallos, provocando la fragmentación del componente conexo gigante o un aumento inaceptable en los tiempos de viaje del sistema \cite{Dong2020}. La tolerancia a fallos se mide mediante la capacidad de la red para mantener su eficiencia topológica —entendida como la suma de las distancias mínimas inversas entre todos los pares origen-destino— ante la remoción de sus componentes más relevantes \cite{Latora2001}. Esta métrica permite priorizar las inversiones en fortificación, enfocando los recursos en aquellos enlaces que, de fallar, comprometerían severamente la resiliencia operativa de la ciudad.
+La identificación de segmentos críticos es el objetivo último del análisis de vulnerabilidad. Un segmento se considera crítico si su interdicción supera un umbral de tolerancia a fallos, provocando la fragmentación del componente conexo gigante o un aumento inaceptable en los tiempos de viaje del sistema \cite{Dong2020}. La tolerancia a fallos se mide mediante la capacidad de la red para mantener su eficiencia topológica, entendida como la suma de las distancias mínimas inversas entre todos los pares origen-destino, ante la remoción de sus componentes más relevantes \cite{Latora2001}. Esta métrica permite priorizar las inversiones en fortificación, enfocando los recursos en aquellos enlaces que, de fallar, comprometerían severamente la resiliencia operativa de la ciudad.

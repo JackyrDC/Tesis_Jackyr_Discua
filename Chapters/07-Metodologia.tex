@@ -14,7 +14,7 @@ La investigación se apoya en técnicas de modelado de redes viales y en algorit
 el estudio busca producir información que pueda ser utilizada por las autoridades competentes para la toma de decisiones estratégicas en la gestión del tráfico urbano, lo que reafirma su carácter aplicado.
 
 \section{Diseño metodológico}
-El presente trabajo se desarrolla bajo un \textbf{enfoque cuantitativo}, orientado a la recolección y el análisis de datos numéricos relacionados con la infraestructura vial y los patrones de movilidad de la población de Comayagua.\\
+El estudio se desarrolla bajo un \textbf{enfoque cuantitativo}, orientado a la recolección y el análisis de datos numéricos relacionados con la infraestructura vial y los patrones de movilidad de la población de Comayagua.\\
 
 El diseño es no experimental y transversal, debido a que no se realizará manipulación física alguna sobre la red vial, sino que serán observadas y analizadas en su estado en un momento concreto. 
 
@@ -79,10 +79,19 @@ Los escenarios encontrados por el NSGA-II se contrastan además contra dos líne
 Se realiza también un análisis de sensibilidad comparando los escenarios con mayor impacto en el TTV frente a la topología original de la red.
 Los hallazgos se contrastan con las metas de los ODS identificadas en el Capítulo IV para verificar la pertinencia de la estrategia de fortificación propuesta.\\
 
+La Figura \ref{fig:capas-pipeline} presenta esas mismas fases como una secuencia de capas, indicando para cada una qué información consume y qué produce. Cada capa recibe únicamente la salida de la anterior, de modo que el procedimiento puede detenerse, revisarse o repetirse en cualquier punto sin rehacer las etapas previas.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{Figures/Capas_Pipeline.pdf}
+    \caption{Flujo del procedimiento por capas: entrada, proceso y salida de cada etapa, desde la adquisición de datos hasta el contraste de la solución obtenida. Fuente: Elaboración propia.}
+    \label{fig:capas-pipeline}
+\end{figure}
+
 \section{Herramientas tecnológicas utilizadas}
 El desarrollo de este estudio requiere de un amplio abanico de herramientas tecnológicas especializadas que permiten desarrollar cada una de las fases propuestas para completar este trabajo. \\
 Cada una de estas herramientas ha sido seleccionada tomando en cuenta diversos criterios, como su curva de aprendizaje, la intercompatibilidad con el resto de herramientas, trabajos previos desarrollados sobre el tema, 
-disponibilidad de recursos de aprendizaje. A continuación se describen las principales herramientas utilizadas en el desarrollo de esta investigación:
+disponibilidad de recursos de aprendizaje.
 
 \textbf{Lenguajes y entornos de programación}\\
 Se eligió \textbf{Python} como el lenguaje de programación principal para el desarrollo de los algoritmos pertinentes a este proyecto. Python destaca, entre otras cosas, por su simpleza, su facilidad de aprendizaje, su amplia comunidad,
@@ -103,96 +112,55 @@ y la enorme cantidad de bibliotecas disponibles para diversas tareas como el an�
     
 \end{itemize}
 
-\newcommand{\camote}{
-
-\textbf{Plataformas de desarrollo y análisis}\\
-Durante la fase de programación se utilizó la siguiente plataforma principal:
-
-\begin{itemize}
-    \item \textbf{Visual Studio Code (VS Code):} entorno de desarrollo integrado (IDE) utilizado para
-    escribir, depurar y ejecutar los scripts en Python. Su soporte para extensiones Python permitió un
-    entorno de trabajo ordenado y eficiente.
-  \end{itemize}
-
-\textbf{Hardware y Software}\\
-El proyecto se desarrolló en una computadora portátil Lenovo Ideapad S340 15IWL, equipada con procesador 
-Intel Core i5, 8 GB de memoria RAM y 500 GB de almacenamiento interno, con sistema operativo Windows 11. 
-Este equipo ofreció un equilibrio adecuado entre capacidad de procesamiento y portabilidad, permitiendo 
-ejecutar las simulaciones de tráfico, procesar datos y entrenar modelos de inteligencia artificial de 
-manera eficiente. La configuración del hardware fue suficiente para soportar los requerimientos 
-computacionales de SUMO y Python, siempre que los escenarios de simulación se mantuvieran dentro de un 
-tamaño y complejidad moderados.
-
 \section{Métodos de validación}
-La \textbf{validación} constituye una de las etapas más críticas dentro del proceso metodológico, pues garantiza que el modelo propuesto y las herramientas implementadas cumplan con 
-los objetivos establecidos de manera eficaz, precisa y reproducible. En el presente estudio, la validación se llevó a cabo mediante pruebas de rendimiento del modelo de 
-simulación, evaluación de métricas cuantitativas y análisis de casos de uso específicos que permitieron comprobar la aplicabilidad del sistema en distintos escenarios de 
-tráfico urbano en la ciudad de Comayagua.
 
-\subsection{Métricas de evaluación del modelo}
-Para asegurar que los hallazgos logrados mediante el análisis por teoría de grafos y la simulación en SUMO reflejan con precisión la conducta real del sistema vial de 
-Comayagua, la validación es una fase esencial.  Para evaluar la pertinencia, la confiabilidad y la consistencia del modelo desarrollado, este estudio utilizó una mezcla de 
-métodos comparativos y cuantitativos.  Estos procedimientos posibilitan comparar los patrones simulados con observaciones empíricas, comprobar la coherencia de las métricas 
-topológicas y examinar el rendimiento del sistema en diferentes contextos.  Los métodos más importantes que se usaron fueron:
+La red vial de Comayagua no cuenta con aforos vehiculares publicados ni con un registro de incidentes viales georreferenciado. Esa ausencia condiciona qué puede validarse y qué no, y conviene decirlo antes de describir el procedimiento. Los valores absolutos del daño dependen de una demanda estimada con un modelo gravitacional sin calibrar contra conteos de campo, de modo que no se sostiene afirmar que cortar un segmento produzca exactamente tantos vehículo-segundos de retraso en la ciudad real.
 
-\subsubsection{Validación empírica de campo}
-Esta técnica se basa en cotejar los resultados que el modelo ha dado (duración de trayectos, puntos de congestión) con las observaciones directas que se han recopilado 
-durante la etapa de diagnóstico.
+Lo que sí se sostiene es el ordenamiento entre escenarios. Si dos estrategias de interdicción actúan sobre el mismo grafo, con la misma demanda y bajo la misma función de daño, y una encuentra escenarios peores que la otra, esa diferencia es atribuible a la estrategia y no a los supuestos del modelo, porque los supuestos son idénticos en ambos casos. La validación de este trabajo se construye sobre esa idea: en lugar de contrastar el modelo contra el mundo, contrasta entre sí varias estrategias bajo condiciones controladas.
 
-Se implementó a través de:
+\subsection{Condiciones de comparabilidad}
+
+Para que el contraste sea legítimo hay que fijar qué se mantiene constante. Las tres estrategias comparadas comparten:
+
 \begin{itemize}
-    \item Comparación entre los tiempos de desplazamiento simulados y los que se han medido manualmente en horas de mayor afluencia. 
-    \item Comprobación de la coincidencia entre los nodos críticos que se encuentran en el grafo y las intersecciones observadas como problemáticas. 
-    \item Verificación de los patrones de congestión que se repiten y se han observado en el campo.
+    \item El mismo grafo dirigido y ponderado de la red, con los mismos tiempos de viaje por arista.
+    \item La misma matriz Origen-Destino y la misma fracción de viajes en vehículo privado.
+    \item La misma función de daño: se remueven las aristas seleccionadas, se recalculan los caminos mínimos únicamente para los orígenes de los pares afectados, y el daño es la suma, sobre esos pares, de la demanda multiplicada por el incremento de tiempo de viaje. Los pares que quedan sin conexión se penalizan con cinco veces su tiempo original.
+    \item El mismo presupuesto de interdicción: la comparación se hace por separado para cada número de cortes, de uno a cinco.
 \end{itemize}
-Este procedimiento hace posible establecer si la red modelada replica de manera apropiada la dinámica vehicular real.
 
-\subsubsection{Validación estructural del grafo}
-Se comprobó la estructura de la red vial para asegurarse de que el grafo creado cumpliera con las características esperadas de una red urbana real:
-\begin{itemize}
-    \item Conexión apropiada (falta de elementos desconectados en las vías principales).
-    \item Correspondencia entre longitudes reales y pesos dados a los bordes.
-    \item Sucesión lógica entre sentidos de circulación, limitaciones y jerarquías de las vías.
-    \item Relación entre el grado de los nodos y la estructura vial que se puede observar (por ejemplo, en intersecciones primordiales o rotondas).
-\end{itemize}
-Antes de llevar a cabo simulaciones, este tipo de validación garantiza que el grafo represente con exactitud la estructura urbana.
+Esa igualdad no es una coincidencia de implementaciones paralelas. La rutina que calcula el daño está escrita una sola vez y las dos líneas base la comparten por importación directa; a su vez reproduce la fórmula del optimizador, con el que comparte la constante de penalización por desconexión. No hay margen para que las cifras difieran por haberse medido distinto.
 
-\subsubsection{Validación del modelo de simulación}
-Para verificar si el modelo en SUMO reproduce de manera apropiada conductas creíbles del tráfico urbano, se analizó su rendimiento.
+Lo único que varía entre estrategias es la regla con que se eligen las aristas a cortar. Eso convierte cualquier diferencia observada en una diferencia de criterio de selección, que es justamente lo que se quiere medir.
 
-La validación abarcó:
-\begin{itemize}
-    \item Evaluación de la estabilidad del flujo vehicular en las simulaciones.
-    \item Evaluación de la reacción del sistema a las fluctuaciones en la demanda.
-    \item Verificación de que los patrones emergentes (colas, cuellos de botella, demoras) son congruentes con las conductas anticipadas en situaciones urbanas reales.
-\end{itemize}
-Aquellos escenarios cuyos resultados simulados se mantuvieron dentro de parámetros lógicos, basados en la literatura y la observación, fueron considerados plausibles.
+\subsection{Línea base por fallo aleatorio}
 
-\subsubsection{Validación comparativa con trabajos y modelos existentes}
-Se contrastaron los resultados obtenidos con estudios similares en ciudades latinoamericanas de tamaño y estructura comparable, con el fin de verificar:
-\begin{itemize}
-    \item Si los niveles de congestión pronosticados son lógicos.
-    \item Si los patrones que se han encontrado (saturación en las horas pico, cuellos de botella en vías arteriales) concuerdan con investigaciones anteriores
-    \item Si las métricas de centralidad y su interpretación concuerdan con lo que la literatura científica dice acerca de la movilidad urbana.
-\end{itemize}
-Esta validación facilita el análisis de si la conducta de la red vial en Comayagua se ajusta a patrones típicos en ciudades que están creciendo.
+La primera referencia es una simulación Monte Carlo de fallos fortuitos. Para cada tamaño de corte se extraen al azar, sin reemplazo, conjuntos de aristas de la red y se evalúa el daño de cada muestra; el procedimiento se repite cincuenta veces por tamaño, con una semilla fija que permite regenerar el experimento. De cada tamaño se registran la media, la desviación, el máximo observado y la fracción de muestras que produjo algún impacto medible.
 
-\subsection{Casos de uso}
-Finalmente, se desarrollaron casos de uso concretos con el propósito de validar el modelo en diferentes condiciones operativas. Estos escenarios permitieron analizar la 
-respuesta del sistema ante variaciones en el flujo vehicular, cambios en la infraestructura y modificaciones en el comportamiento del tránsito. Los casos más relevantes 
-fueron los siguientes:\\
+Esta línea base responde a una objeción concreta: que los escenarios hallados por el algoritmo evolutivo no tengan nada de particular y cualquier conjunto de cortes del mismo tamaño produzca un daño comparable. Si eso fuera cierto, la vulnerabilidad estaría repartida por toda la red y no habría puntos críticos que identificar.
 
-\textbf{Caso 1 \- Condición base (hora valle):} \\
-Se simuló la operación del tráfico bajo condiciones normales, con un volumen promedio de 300 vehículos por hora. Este escenario fue utilizado para calibrar los parámetros 
-iniciales del modelo y establecer una línea de referencia que sirviera como punto de comparación para los demás casos.\\
+A diferencia de las líneas base voraces, el muestreo aleatorio no se restringe al conjunto de aristas candidatas: puede caer sobre cualquier arista de la red. La asimetría es deliberada. Un fallo fortuito —un derrumbe, una inundación, un vehículo averiado— no tiene motivo para respetar el criterio con que se armó el conjunto de candidatas, y restringirlo a ese conjunto convertiría el azar en una búsqueda informada, que es precisamente lo que la referencia debe evitar.
 
-\textbf{Caso 2 \- Condición de congestión (hora pico):} \\
-Se incrementó la demanda vehicular en un 30 \% con respecto al caso base, con el objetivo de analizar el efecto sobre la velocidad promedio y los tiempos de recorrido. Este 
-escenario permitió verificar la capacidad del modelo para representar situaciones de saturación y la formación de cuellos de botella dentro de la red vial. \\
+\subsection{Líneas base voraces}
 
-\textbf{Caso 3 \- Escenario de contingencia:} \\
-Se simuló la sustitución de un semáforo por una rotonda, lo que implicó modificar la estructura del grafo mediante la eliminación de la arista asociada al cruce semaforizado y 
-la incorporación de nuevas conexiones que representan el flujo circular. Esta intervención permitió analizar la capacidad del modelo para adaptarse a cambios en la 
-infraestructura vial y evaluar cómo se redistribuye el tráfico ante transformaciones físicas como obras, rediseños geométricos o mejoras operativas.\\
+La segunda referencia son dos heurísticas deterministas, ambas sobre el mismo conjunto de aristas candidatas que recibe el algoritmo evolutivo. Aquí sí importa igualar el espacio de búsqueda: lo que se compara es la capacidad de encontrar buenas combinaciones dentro de un mismo universo de opciones.
 
-}
+\textbf{Voraz por flujo.} Corta las aristas de mayor flujo vehicular en el equilibrio base, en orden descendente. Representa la estrategia intuitiva de suponer que las vías más transitadas son las más críticas.
+
+\textbf{Voraz iterativa.} En cada paso evalúa todas las candidatas restantes y fija la que más daño agrega a lo ya cortado. Es una heurística sensiblemente más fuerte que la anterior, porque incorpora el efecto de las decisiones previas y es el enfoque estándar para esta clase de problema combinatorio.
+
+\subsection{Qué demuestra cada contraste}
+
+Las tres referencias no son redundantes; cada una descarta una explicación alternativa distinta del resultado.
+
+Superar al fallo aleatorio muestra que la vulnerabilidad de la red está concentrada y no repartida, es decir, que existen puntos críticos identificables. Superar a la voraz por flujo muestra que la criticidad no se reduce al volumen de tránsito: una vía muy cargada con ruta alterna disponible absorbe mal el papel de punto crítico, de modo que la redundancia topológica pesa tanto como el flujo. Superar a la voraz iterativa muestra que existen sinergias entre cortes que una selección secuencial no alcanza a ver, porque el valor de un corte depende de con cuáles otros se combine.
+
+La utilidad del planteamiento está en que puede fallar. Si el algoritmo evolutivo no superara a estas referencias, no habría justificación para incurrir en su costo computacional, y la conclusión metodológica sería que un ordenamiento por flujo basta para el problema. El contraste se reporta para todos los tamaños de corte, no solo para aquellos en que resulta favorable.
+
+Queda una condición que conviene explicitar: la comparación se hace a igual presupuesto de interdicción, no a igual presupuesto de cómputo. Las heurísticas voraces resuelven su búsqueda en unos cientos de evaluaciones, mientras que el algoritmo evolutivo consume varios miles. Esa diferencia es parte de lo que se está midiendo —cuánto se gana al invertir más cómputo en la búsqueda— y el costo de ambos enfoques se reporta por separado junto con los resultados.
+
+\subsection{Verificación de la convergencia del algoritmo}
+
+Las comparaciones anteriores solo tienen sentido si el algoritmo evolutivo llegó a un resultado estable. Para comprobarlo se calcula el hipervolumen del frente de Pareto en cada generación, contra un punto de referencia fijado al inicio y mantenido durante toda la ejecución, de modo que los valores sean comparables entre generaciones. Una curva que crece y luego se aplana indica que las generaciones adicionales ya no aportan soluciones mejores.
+
+Como el algoritmo es estocástico, la estabilidad se verifica además repitiendo la ejecución con semillas independientes y comprobando que todas alcancen el mismo hipervolumen final.

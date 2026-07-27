@@ -3,7 +3,7 @@
 \addcontentsline{toc}{chapter}{Anexos}
 
 
-\begin{tcolorbox}[colback=gray!5!white, colframe=gray!60!black, title=Anexo A \- Proceso de configuración de SUMO]
+\begin{tcolorbox}[colback=gray!5!white, colframe=gray!60!black, title=Anexo A \- Equipo de procesamiento utilizado]
 	Este anexo presenta imágenes del servidor utilizado para la ejecución de los experimentos, aprovechando su potencia de procesamiento para disminuir el tiempo necesario para la ejecución de NSGA-II
 
 \end{tcolorbox}
@@ -21,3 +21,282 @@
     \caption{Parte trasera del servidor utilizado para la ejecución de los experimentos.}
     \label{fig:anexo-server-back}
 \end{figure}
+
+\clearpage
+
+\begin{tcolorbox}[colback=gray!5!white, colframe=gray!60!black, title=Anexo B \- Equilibrio de usuario: función de costo BPR y algoritmo de Frank-Wolfe]
+	El núcleo del módulo \texttt{traffic\_assignment.py}, que resuelve la línea base de operación normal descrita en el Capítulo \ref{ch:metodologia}. La función de costo BPR hace que el tiempo de recorrido de cada arista crezca con el flujo que soporta, y el algoritmo de Frank-Wolfe reparte la demanda hasta que ningún viaje pueda mejorar cambiando de ruta. El criterio de paro es el \textit{relative gap}, que vale cero en el equilibrio exacto. El algoritmo no proviene de ninguna biblioteca: está implementado sobre NumPy para este trabajo.
+\end{tcolorbox}
+
+\begin{listing}[!htbp]
+    \caption{Función de costo BPR y búsqueda de línea exacta}
+    \label{cod:bpr-linesearch}
+    \begin{minted}[autogobble]{python}
+        # Parámetros BPR (Bureau of Public Roads, 1964)
+        BPR_ALPHA: float = 0.15
+        BPR_BETA: float = 4.0
+
+        def _costs(self, flow: np.ndarray) -> np.ndarray:
+            """Tiempo de recorrido por arista en función del flujo que la carga."""
+            return self.t0 * (1.0 + self.alpha * (flow / self.cap) ** self.beta)
+
+        def _line_search(self, x: np.ndarray, d: np.ndarray) -> float:
+            """
+            Paso lambda en [0, 1] que minimiza el objetivo de Beckmann a lo largo
+            de x + lambda*d. La derivada direccional g(lambda) es monótona
+            creciente, porque el costo crece con el flujo, de modo que basta
+            una bisección para hallar su raíz.
+            """
+            def g(lam: float) -> float:
+                return float(np.dot(self._costs(x + lam * d), d))
+
+            if g(0.0) >= 0.0:
+                return 0.0
+            if g(1.0) <= 0.0:
+                return 1.0
+            lo, hi = 0.0, 1.0
+            for _ in range(40):
+                mid = 0.5 * (lo + hi)
+                if g(mid) > 0.0:
+                    hi = mid
+                else:
+                    lo = mid
+            return 0.5 * (lo + hi)
+    \end{minted}
+\end{listing}
+
+\begin{listing}[!htbp]
+    \caption{Iteración principal de Frank-Wolfe con criterio de paro por \textit{relative gap}}
+    \label{cod:frank-wolfe}
+    \begin{minted}[autogobble]{python}
+        def run(self) -> dict[tuple, float]:
+            """Ejecuta Frank-Wolfe y devuelve el flujo de equilibrio {(u, v): flujo}."""
+            # Iteración 0: asignación todo-o-nada a costo de flujo libre.
+            self.flow = self._all_or_nothing(self._costs(self.flow))
+
+            for it in range(1, self.max_iter + 1):
+                cost = self._costs(self.flow)
+                y = self._all_or_nothing(cost)
+
+                # Relative gap = TSTT / SPTT - 1 (vale 0 en el equilibrio exacto).
+                tstt = float(np.dot(cost, self.flow))   # tiempo total del sistema
+                sptt = float(np.dot(cost, y))           # cota inferior por caminos mínimos
+                gap = (tstt / sptt - 1.0) if sptt > 0.0 else 0.0
+                self.gap_history.append(gap)
+
+                d = y - self.flow
+                lam = self._line_search(self.flow, d)
+                self.flow = self.flow + lam * d
+
+                if gap < self.tol:
+                    break
+
+            self._cleanup()
+            return self.edge_flows()
+    \end{minted}
+\end{listing}
+
+\clearpage
+
+\begin{tcolorbox}[colback=gray!5!white, colframe=gray!60!black, title=Anexo C \- Evaluación del daño de un escenario de interdicción]
+	Esta es la pieza de código más importante del trabajo, porque define qué se entiende por daño y porque es la que hace comparables entre sí a las tres estrategias contrastadas en el Capítulo \ref{ch:metodologia}. Recibe un conjunto de aristas a cortar y devuelve el par de objetivos que el NSGA-II minimiza. Los pares origen-destino que quedan incomunicados se penalizan con cinco veces su tiempo original, en lugar de descartarse, para que la desconexión cuente como el peor resultado posible y no como un dato faltante. La optimización de agrupar los pares afectados por origen es la que vuelve viable el experimento: acota el costo de cada evaluación a un Dijkstra por zona afectada en lugar de uno por par.
+\end{tcolorbox}
+
+\begin{listing}[!htbp]
+    \caption{Función objetivo: cálculo del incremento del tiempo total de viaje}
+    \label{cod:evaluacion-dano}
+    \begin{minted}[autogobble]{python}
+        _PENALTY_MULTIPLIER = 5.0  # penalización a los pares que quedan desconectados
+
+        def _evaluate_solution(ctx: _EvalContext, x) -> tuple[float, float]:
+            """
+            Evalúa una solución y devuelve (-Delta TTV, número de cortes).
+
+            Los pares afectados se agrupan por ORIGEN y se corre un único Dijkstra
+            single-source por origen afectado, en lugar de un Dijkstra por par O-D:
+            con Z zonas, el costo por evaluación queda acotado por Z Dijkstras.
+            """
+            idxs = _decode_indices(x, len(ctx.pool_edges))
+            if not idxs:
+                return 0.0, 0.0
+
+            edges_cut = [ctx.pool_edges[i - 1] for i in idxs]
+            cut_uv = {(u, v) for u, v, _ in edges_cut}
+
+            # Solo los pares O-D cuyo camino mínimo original pasa por alguna
+            # arista cortada pueden verse afectados.
+            affected: set[tuple[int, int]] = set()
+            for uv in cut_uv:
+                affected |= ctx.edge_to_pairs.get(uv, set())
+            if not affected:
+                return 0.0, float(len(edges_cut))
+
+            by_origin: dict[int, list[int]] = {}
+            for o, d in affected:
+                by_origin.setdefault(o, []).append(d)
+
+            view = nx.restricted_view(ctx.graph, nodes=[], edges=edges_cut)
+            delta = 0.0
+            for o, dests in by_origin.items():
+                lengths = nx.single_source_dijkstra_path_length(
+                    view, o, weight="travel_time"
+                )
+                i = ctx.node_index[o]
+                for d in dests:
+                    j = ctx.node_index[d]
+                    demand = ctx.od_matrix[i, j]
+                    original_time = ctx.travel_times[i, j]
+                    new_time = lengths.get(d, original_time * _PENALTY_MULTIPLIER)
+                    delta += demand * max(0.0, new_time - original_time)
+
+            return -delta, float(len(edges_cut))
+    \end{minted}
+\end{listing}
+
+\clearpage
+
+\begin{tcolorbox}[colback=gray!5!white, colframe=gray!60!black, title=Anexo D \- Formulación del problema bi-objetivo y configuración del NSGA-II]
+	La traducción del problema de interdicción al lenguaje de la biblioteca \textit{pymoo}. Cada individuo es un vector de tantos genes como cortes permita el presupuesto, y cada gen es un índice entero dentro del conjunto de aristas candidatas, donde el valor cero significa no cortar. Esa codificación permite que el algoritmo explore soluciones con menos cortes que el presupuesto máximo sin necesidad de restricciones adicionales. Los operadores de cruce y mutación se dejaron en los valores por defecto de \textit{pymoo}, con reparación por redondeo para mantener los genes enteros.
+\end{tcolorbox}
+
+\begin{listing}[!htbp]
+    \caption{Definición del problema de interdicción y configuración del algoritmo}
+    \label{cod:problema-nsga2}
+    \begin{minted}[autogobble]{python}
+        def _decode_indices(x, n_pool: int) -> list[int]:
+            """Vector de genes -> índices 1-based distintos del pool (0 = sin corte)."""
+            return sorted({min(int(round(g)), n_pool) for g in x if int(round(g)) > 0})
+
+        class InterdictionProblem(Problem):
+
+            def __init__(self, graph, od_matrix, travel_times, nodes, paths,
+                         pool: list[CandidateEdge], budget: int = 3):
+                self.pool = pool
+                self.n_pool = len(pool)
+                self.ctx = _EvalContext(
+                    graph=graph,
+                    od_matrix=od_matrix,
+                    travel_times=travel_times,
+                    node_index={n: i for i, n in enumerate(nodes)},
+                    pool_edges=[ce.edge for ce in pool],
+                    edge_to_pairs=_build_edge_to_pairs(od_matrix, nodes, paths, pool),
+                )
+                # n_var = presupuesto de cortes; n_obj = 2 (daño y número de cortes)
+                super().__init__(n_var=budget, n_obj=2, n_ieq_constr=0,
+                                 xl=0, xu=self.n_pool)
+
+            def _evaluate(self, X, out, *args, **kwargs):
+                rows = list(X)
+                if self._parallel_map is not None:
+                    F = self._parallel_map(_worker_evaluate, rows)
+                else:
+                    F = [_evaluate_solution(self.ctx, x) for x in rows]
+                out["F"] = np.array(F, dtype=float)
+
+
+        self.algorithm = NSGA2(
+            pop_size=pop_size,
+            sampling=IntegerRandomSampling(),
+            crossover=SBX(vtype=float, repair=RoundingRepair()),
+            mutation=PM(vtype=float, repair=RoundingRepair()),
+            eliminate_duplicates=True,
+        )
+    \end{minted}
+\end{listing}
+
+\clearpage
+
+\begin{tcolorbox}[colback=gray!5!white, colframe=gray!60!black, title=Anexo E \- Líneas base voraces]
+	Las dos heurísticas deterministas contra las que se contrasta el algoritmo evolutivo, descritas en el Capítulo \ref{ch:metodologia}. Ambas operan sobre el mismo conjunto de aristas candidatas que recibe el NSGA-II, de modo que la única diferencia entre las tres estrategias es la regla con que se eligen los cortes. La voraz por flujo representa la estrategia intuitiva de atacar las vías más transitadas; la voraz iterativa incorpora el efecto de las decisiones previas, pero sigue sin poder ver sinergias entre cortes que no se manifiestan de forma secuencial.
+\end{tcolorbox}
+
+\begin{listing}[!htbp]
+    \caption{Estrategias voraces por flujo y por ganancia marginal}
+    \label{cod:greedy}
+    \begin{minted}[autogobble]{python}
+        def _greedy_static(pool, cut_sizes, evaluate):
+            """
+            Daño de cortar las k candidatas de mayor flujo, para cada k.
+            Es la estrategia "obvia": atacar las calles más transitadas.
+            """
+            ranked = sorted(pool, key=lambda c: c.flow, reverse=True)
+            results = {}
+            for k in cut_sizes:
+                if k > len(ranked):
+                    continue
+                edges = [c.edge for c in ranked[:k]]
+                results[k] = (evaluate(edges), edges)
+            return results
+
+
+        def _greedy_iterative(pool, max_k, evaluate):
+            """
+            Selección secuencial: en cada paso se prueba agregar cada candidata
+            restante al conjunto ya cortado y se fija la que maximiza el daño
+            acumulado. Captura efectos secuenciales, pero no sinergias
+            combinatorias.
+            """
+            remaining = list(pool)
+            chosen: list = []
+            results = {}
+            for step in range(1, min(max_k, len(pool)) + 1):
+                best_delta, best_cand = -1.0, None
+                for cand in remaining:
+                    delta = evaluate([c.edge for c in chosen] + [cand.edge])
+                    if delta > best_delta:
+                        best_delta, best_cand = delta, cand
+                chosen.append(best_cand)
+                remaining.remove(best_cand)
+                results[step] = (best_delta, [c.edge for c in chosen])
+            return results
+    \end{minted}
+\end{listing}
+
+\clearpage
+
+\begin{tcolorbox}[colback=gray!5!white, colframe=gray!60!black, title=Anexo F \- Simulación Monte Carlo de fallos aleatorios]
+	La tercera referencia de contraste. A diferencia de las voraces, el muestreo no se restringe al conjunto de aristas candidatas: cualquier arista de la red puede fallar, porque un fallo fortuito no tiene motivo para respetar el criterio con que se armó ese conjunto. La semilla se fija al inicio para que el experimento pueda regenerarse. El daño de cada muestra se calcula con la misma rutina que emplea el algoritmo evolutivo, importada directamente, de modo que las cifras dirigida y aleatoria son comparables sin conversión alguna.
+\end{tcolorbox}
+
+\begin{listing}[!htbp]
+    \caption{Muestreo Monte Carlo de fallos aleatorios y estadísticas por tamaño de corte}
+    \label{cod:montecarlo}
+    \begin{minted}[autogobble]{python}
+        def run_random_failure_analysis(graph, od_matrix, travel_times, nodes, paths,
+                                        cut_sizes, n_samples: int = 500, seed: int = 42,
+                                        directed_by_size=None, edge_universe=None):
+            """
+            Para cada tamaño de corte, remueve k aristas al azar n_samples veces
+            y mide el daño resultante. Si se entrega `directed_by_size`, contrasta
+            cada tamaño contra el óptimo dirigido correspondiente.
+            """
+            node_index = {n: i for i, n in enumerate(nodes)}
+            # A diferencia del optimizador, el universo NO se limita al pool:
+            # cualquier arista de la red puede fallar de forma fortuita.
+            edge_to_pairs = _build_edge_to_pairs_all(od_matrix, nodes, paths)
+            all_edges = edge_universe or list(graph.edges(keys=True))
+            rng = np.random.default_rng(seed)
+
+            results: dict[int, dict] = {}
+            for k in cut_sizes:
+                if k > len(all_edges):
+                    continue
+                deltas = np.empty(n_samples)
+                for s in range(n_samples):
+                    idx = rng.choice(len(all_edges), size=k, replace=False)
+                    edges_cut = [all_edges[int(t)] for t in idx]
+                    deltas[s] = _delta_ttv(
+                        graph, od_matrix, travel_times, node_index,
+                        edge_to_pairs, edges_cut,
+                    )
+                results[k] = {
+                    "num_cortes": k,
+                    "n_muestras": n_samples,
+                    "aleatorio_media": float(deltas.mean()),
+                    "aleatorio_std": float(deltas.std()),
+                    "aleatorio_max": float(deltas.max()),
+                    "dirigido": (directed_by_size or {}).get(k),
+                }
+            return results
+    \end{minted}
+\end{listing}

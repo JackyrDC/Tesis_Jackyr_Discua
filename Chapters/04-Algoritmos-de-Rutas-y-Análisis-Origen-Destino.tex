@@ -13,6 +13,8 @@ En el contexto del modelado de redes viales, las rutas óptimas se definen habit
 
 Aunque se presenta como el algoritmo de referencia para la búsqueda de rutas, su aplicación para el análisis de vulnerabilidad en redes viales es limitado, dado que se enfoca principalmente en la eficiencia de rutas individuales, sin considerar la dinámica de la red ante fallos ni la interacción entre múltiples rutas simultáneas. 
 
+Aún con sus limitaciones, su simpleza y eficiencia lo hacen la herramienta ideal para calcular tanto los tiempos de viaje mínimos como las rutas óptimas base para la construcción de la matriz Origen-Destino (O-D). 
+
 \section{Modelos de análisis origen-destino}
 
 El análisis de redes viales urbanas va más allá de la mera representación topológica al incorporar la demanda de movilidad, la cual se puede cuantificar mediante las matrices Origen-Destino (O-D). 
@@ -55,3 +57,27 @@ El peso de \textbf{destino} reconoce que los viajes no se reparten de manera uni
 \end{equation}
 
 donde $\gamma$ controla cuánto pesa la atracción por puntos de interés frente a la atracción base entre zonas residenciales. Con estos pesos, la matriz O-D distribuye la demanda de forma consistente con la realidad de Comayagua: los barrios más poblados generan más viajes, y las zonas con servicios críticos los reciben. Esta matriz es el insumo que alimenta tanto la línea base de equilibrio como la evaluación del daño en los escenarios de interdicción de los capítulos siguientes.
+
+\section{Asignación de tráfico por equilibrio de usuario}
+
+El principio de Wardrop describe la condición que cumple el tráfico en equilibrio, pero no ofrece un procedimiento para calcular ese reparto sobre una red concreta. La dificultad está en que el costo de una arista no es fijo: crece conforme más vehículos la utilizan, de modo que una ruta que es la más rápida a velocidad libre deja de serlo al saturarse. Determinar el flujo en el que ningún conductor puede reducir su tiempo cambiando de ruta requiere, por tanto, resolver un problema de optimización más que un simple cálculo de caminos mínimos.\\
+
+Para representar cómo aumenta el costo con la carga se emplea la función de la \textit{Bureau of Public Roads} (BPR), que expresa el tiempo de viaje de una arista en función de su flujo:
+
+\begin{equation}
+    t(v) = t_0 \left[ 1 + \alpha \left( \frac{v}{c} \right)^{\beta} \right]
+    \label{eq:bpr}
+\end{equation}
+
+donde $t_0$ es el tiempo a flujo libre, $v$ el flujo asignado, $c$ la capacidad de la vía y $\alpha = 0.15$, $\beta = 4$ los valores estándar de la BPR. La capacidad de cada arista se define a partir de su clase dentro de la jerarquía \texttt{highway} de OpenStreetMap, tomando como referencia el flujo de saturación del \textit{Highway Capacity Manual}. Con esta función el costo permanece cercano a $t_0$ mientras el flujo es bajo y aumenta rápidamente cuando $v$ se aproxima a $c$.\\
+
+Bajo costos que dependen del flujo, el equilibrio de Wardrop equivale a minimizar la integral de la función de costo sobre todas las aristas, un problema convexo cuya solución se aproxima con el algoritmo de Frank-Wolfe \cite{frank_wolfe_1956}, aplicado por primera vez a la asignación de tráfico en redes viales por LeBlanc, Morlok y Pierskalla \cite{leblanc1975}. El método es iterativo y combina dos pasos en cada ronda:
+
+\begin{enumerate}
+    \item Con los costos actuales, asigna toda la demanda O-D a sus caminos mínimos mediante una asignación \textit{todo-o-nada} resuelta con Dijkstra \cite{Dijkstra1959}. Esa asignación auxiliar marca una dirección de descenso.
+    \item Avanza desde el flujo vigente hacia esa asignación una fracción $\lambda \in [0,1]$, elegida por búsqueda de línea de modo que el nuevo flujo reduzca el costo total de la red.
+\end{enumerate}
+
+El proceso se detiene cuando el \textit{relative gap} (la diferencia relativa entre el tiempo total del sistema y la cota que darían los caminos mínimos a los costos actuales) cae por debajo de una tolerancia fijada. En la implementación de esta investigación esa tolerancia se sitúa en $10^{-4}$.\\
+
+El resultado es un flujo de equilibrio por arista y, a partir de él, un cociente $v/c$ que funciona como índice de congestión relativa de cada segmento. Como el modelo es estático (asigna la demanda diaria en un único equilibrio, sin distinguir franjas horarias), ese cociente debe interpretarse como una medida de presión estructural, útil para comparar segmentos entre sí antes y después de la interdicción. Este equilibrio es la base sobre la que opera el análisis de interdicción de los capítulos siguientes: se recalcula cada vez que se bloquea un conjunto de segmentos, lo que permite medir cómo el tráfico desviado recarga las rutas alternativas y en qué magnitud crece el tiempo total de viaje \cite{Starita2021}.

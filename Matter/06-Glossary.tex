@@ -1,12 +1,165 @@
-% Place here all the terms that need definition within your document.
-\newglossaryentry{latex}
-{
-    name=Latex,
-    description={Typesetting system commonly used for the production of scientific and mathematical documents due to its powerful handling of formulas and references. It is widely used for the preparation of documents such as research papers, theses, reports, and articles}
+% Glosario de términos utilizados en la tesis.
+
+% ── Grafos y red vial ────────────────────────────────────────────────────────
+\newglossaryentry{grafo-pd}{
+  name={Grafo ponderado y dirigido},
+  description={Estructura formada por nodos y aristas en la que cada arista tiene una dirección y un peso numérico; en esta tesis modela la red vial, con las intersecciones como nodos y los tramos de calle, junto con su tiempo de viaje, como aristas dirigidas}
 }
 
-\newglossaryentry{maths}
-{
-    name=Mathematics,
-    description={Mathematics is what mathematicians do}
+\newglossaryentry{nodo}{
+  name={Nodo},
+  description={Punto del grafo que representa una intersección o el extremo de una calle; es donde confluyen o se bifurcan las aristas}
+}
+
+\newglossaryentry{arista}{
+  name={Arista},
+  description={Conexión dirigida entre dos nodos que representa un tramo de vía, con atributos como su longitud, la velocidad permitida y el tiempo de viaje a flujo libre}
+}
+
+\newglossaryentry{centralidad}{
+  name={Centralidad de intermediación},
+  description={Medida de la importancia de un nodo o arista según cuántas rutas más cortas de la red pasan por él; los elementos de alta centralidad concentran tráfico y suelen ser sensibles ante fallos}
+}
+
+% ── Demanda y asignación de tráfico ──────────────────────────────────────────
+\newglossaryentry{matriz-od}{
+  name={Matriz Origen-Destino},
+  description={Tabla que cuantifica cuántos viajes se desplazan entre cada par de zonas de la ciudad en un periodo dado; traduce la demanda de movilidad en carga sobre la red}
+}
+
+\newglossaryentry{modelo-gravitacional}{
+  name={Modelo gravitacional},
+  description={Método para estimar la matriz Origen-Destino cuando no hay conteos de campo, que supone que los viajes entre dos zonas crecen con la capacidad de cada una para generar y atraer viajes, y decrecen con la separación entre ellas}
+}
+
+\newglossaryentry{wardrop}{
+  name={Equilibrio de Wardrop},
+  description={Estado de la asignación de tráfico en el que ningún conductor puede reducir su tiempo de viaje cambiando de ruta por su cuenta, dado que el costo de cada vía crece con el flujo que la utiliza}
+}
+
+\newglossaryentry{funcion-bpr}{
+  name={Función BPR},
+  description={Función de la \textit{Bureau of Public Roads} que expresa cómo aumenta el tiempo de viaje de una vía a medida que su flujo se acerca a la capacidad; en esta tesis emplea los parámetros estándar $\alpha = 0.15$ y $\beta = 4$}
+}
+
+\newglossaryentry{todo-o-nada}{
+  name={Asignación todo-o-nada},
+  description={Reparto en el que todos los viajes entre un origen y un destino se cargan sobre una sola ruta, la de menor costo según los tiempos vigentes; es el paso interno que Frank-Wolfe resuelve con Dijkstra en cada iteración}
+}
+
+\newglossaryentry{frank-wolfe}{
+  name={Algoritmo de Frank-Wolfe},
+  description={Método iterativo que calcula el equilibrio de Wardrop alternando una asignación todo-o-nada con una búsqueda de línea, hasta que la brecha relativa baja de una tolerancia}
+}
+
+\newglossaryentry{brecha-relativa}{
+  name={Brecha relativa (\textit{relative gap})},
+  description={Indicador de convergencia que mide la diferencia relativa entre el tiempo total del sistema y la cota que darían los caminos mínimos a los costos actuales; tiende a cero conforme la asignación se acerca al equilibrio}
+}
+
+\newglossaryentry{cociente-vc}{
+  name={Cociente v/c},
+  description={Relación entre el flujo asignado a una vía y su capacidad; funciona como índice de congestión relativa y estructural, dado el carácter estático del modelo}
+}
+
+% ── Optimización multiobjetivo e interdicción ────────────────────────────────
+\newglossaryentry{opt-multiobjetivo}{
+  name={Optimización multiobjetivo},
+  description={Problema con varios objetivos en conflicto que se resuelven de forma simultánea, cuya solución no es un único punto sino un conjunto de compromisos entre esos objetivos}
+}
+
+\newglossaryentry{dominancia-pareto}{
+  name={Dominancia de Pareto},
+  description={Relación por la cual una solución domina a otra si es al menos igual en todos los objetivos y estrictamente mejor en al menos uno; una solución es no dominada cuando ninguna otra la domina}
+}
+
+\newglossaryentry{frente-pareto}{
+  name={Frente de Pareto},
+  description={Conjunto de soluciones en las que no se puede mejorar un objetivo sin empeorar otro; en esta tesis, los escenarios de interdicción de mayor daño para cada número de cortes}
+}
+
+\newglossaryentry{hipervolumen}{
+  name={Hipervolumen},
+  description={Métrica que resume la calidad de un frente de Pareto por el volumen del espacio de objetivos que domina respecto a un punto de referencia; se usa para medir la convergencia de la búsqueda}
+}
+
+\newglossaryentry{nsga2-alg}{
+  name={NSGA-II},
+  description={Algoritmo genético multiobjetivo que ordena las soluciones por niveles de no dominancia y preserva la diversidad del frente; en esta tesis busca los peores escenarios de interdicción}
+}
+
+\newglossaryentry{interdiccion}{
+  name={Interdicción de redes},
+  description={Análisis que evalúa el efecto de inhabilitar deliberadamente uno o varios elementos de una red para identificar aquellos que, al fallar de forma coordinada, provocan el mayor deterioro en su funcionamiento}
+}
+
+\newglossaryentry{atacante-defensor}{
+  name={Esquema atacante-defensor},
+  description={Formulación en dos niveles en la que un atacante elige qué elementos inhabilitar para maximizar el daño y un defensor responde reasignando el tráfico al nuevo equilibrio; sostiene el análisis de vulnerabilidad de la tesis}
+}
+
+\newglossaryentry{resiliencia}{
+  name={Resiliencia vial},
+  description={Capacidad de la red para conservar o recuperar su funcionamiento ante la pérdida de uno o varios de sus elementos; aquí se evalúa ante cierres coordinados, además de fallos fortuitos}
+}
+
+\newglossaryentry{vulnerabilidad}{
+  name={Vulnerabilidad},
+  description={Grado en que el funcionamiento de la red se degrada ante la falla de elementos específicos; cuanto mayor es el daño que causa un fallo, mayor la vulnerabilidad asociada a ese elemento}
+}
+
+\newglossaryentry{par-critico}{
+  name={Par crítico},
+  description={Pareja de segmentos viales cuyo bloqueo simultáneo produce un daño muy superior a la suma de sus efectos individuales; en Comayagua, la 1a Calle SO y la 1a Avenida SO}
+}
+
+\newglossaryentry{pool-candidatas}{
+  name={Pool de aristas candidatas},
+  description={Subconjunto de vías sobre el que la búsqueda evalúa los escenarios de interdicción, formado por las aristas de mayor flujo en la red intacta, que acota el espacio de combinaciones a explorar}
+}
+
+% ── Algoritmos genéticos ─────────────────────────────────────────────────────
+\newglossaryentry{poblacion}{
+  name={Población},
+  description={Conjunto de soluciones candidatas que el algoritmo genético mantiene y hace evolucionar de forma simultánea, en lugar de mejorar una sola solución paso a paso}
+}
+
+\newglossaryentry{generacion}{
+  name={Generación},
+  description={Cada iteración del algoritmo en la que la población se renueva mediante selección, cruce y mutación; las soluciones mejoran a lo largo de las generaciones}
+}
+
+\newglossaryentry{cromosoma}{
+  name={Cromosoma (individuo)},
+  description={Estructura que codifica una solución candidata; en esta tesis guarda los índices de las aristas a cortar dentro del conjunto de candidatas}
+}
+
+\newglossaryentry{gen}{
+  name={Gen},
+  description={Cada componente de un cromosoma; aquí, uno de los índices de arista que conforman la estrategia de interdicción de un individuo}
+}
+
+\newglossaryentry{aptitud}{
+  name={Función de aptitud (\textit{fitness})},
+  description={Criterio que mide la calidad de un individuo; en este trabajo se obtiene simulando el tráfico sobre el grafo tras remover las aristas que el individuo bloquea, y no de una fórmula cerrada}
+}
+
+\newglossaryentry{seleccion}{
+  name={Selección},
+  description={Operador que decide qué individuos se reproducen, dando más probabilidad a los más aptos sin descartar del todo a los demás para no perder diversidad; en esta tesis por torneo}
+}
+
+\newglossaryentry{cruce}{
+  name={Cruce (\textit{crossover})},
+  description={Operador que combina dos individuos para producir descendencia que hereda partes de ambos padres}
+}
+
+\newglossaryentry{mutacion}{
+  name={Mutación},
+  description={Operador que, con baja probabilidad, altera genes individuales de un cromosoma, introduciendo variación que la selección y el cruce no generan}
+}
+
+\newglossaryentry{apinamiento}{
+  name={Distancia de apiñamiento},
+  description={Medida con que el NSGA-II prefiere individuos en zonas menos pobladas del frente, para que las soluciones queden repartidas a lo largo de todo el rango de objetivos}
 }

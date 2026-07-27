@@ -4,7 +4,7 @@
 \insertminitoc
 \parindent0pt
 
-En este capítulo se documenta el paso del modelo a un sistema que corre de principio a fin sobre la red vial de Comayagua. Se describe primero la organización del código, después las decisiones técnicas que hubo que tomar durante el desarrollo, y al final se presentan los resultados de la ejecución de referencia.
+Este capítulo documenta el paso del modelo a un sistema que corre de principio a fin sobre la red vial de Comayagua: cómo quedó organizado el código, qué decisiones técnicas hubo que tomar durante el desarrollo y qué produjo la ejecución de referencia.
 
 \section{Arquitectura de la solución}
 
@@ -21,7 +21,7 @@ El sistema está escrito en Python y dividido en módulos, cada uno a cargo de u
 \midrule
 \texttt{graph\_handler} & Descarga del grafo vial desde OpenStreetMap, limpieza y caché local en formato GraphML. \\
 \addlinespace
-\texttt{neighborhood\_data} / \texttt{population\_projector} & Catálogo de barrios y colonias con su población, y proyección demográfica al año de estudio bajo tres escenarios de crecimiento. \\
+\texttt{neighborhood\_data} / \texttt{population\_projector} & Catálogo de barrios y colonias con su población \cite{unah-perfil-comayagua-2022}, y proyección demográfica al año de estudio bajo tres escenarios de crecimiento. \\
 \addlinespace
 \texttt{od\_matrix\_builder} & Zonificación por barrios, cálculo de pesos de origen y destino, y construcción de la matriz O-D gravitacional descrita en el Capítulo \ref{cp:Algoritmos-de-Rutas-y-Análisis-Origen-Destino}. \\
 \addlinespace
@@ -36,86 +36,18 @@ El sistema está escrito en Python y dividido en módulos, cada uno a cargo de u
 \end{tabularx}
 \end{table}
 
-La Figura \ref{fig:arquitectura-uml} resume ese mismo flujo de forma visual: cada módulo consume la salida del anterior, y la optimización con NSGA-II, el aporte central de la tesis, queda resaltada.
-
-\usetikzlibrary{positioning, arrows.meta, calc}
-\definecolor{unahgold}{HTML}{B8892B}
+La Figura \ref{fig:arquitectura-uml} resume ese mismo flujo de forma visual: cada módulo consume la salida del anterior, y la optimización con NSGA-II, el aporte central de la tesis, queda resaltada. La figura señala también con qué biblioteca se resolvió cada etapa.
 
 \begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[
-    node distance=0.8cm,
-    box/.style={rectangle, rounded corners=2pt, draw=maincolor, fill=maincolor!6,
-        text width=2.3cm, minimum height=2.5cm, align=center, font=\small},
-    core/.style={box, draw=unahgold, fill=unahgold!15, line width=1.2pt},
-    arr/.style={-{Latex[length=2.2mm]}, draw=maincolor, thick}
-]
-    \node[box]                 (f1) {\rule{0pt}{1.05cm}\\ Datos\\[1pt] {\footnotesize\itshape grafo vial}};
-    \node[box,  right=of f1]   (f2) {\rule{0pt}{1.05cm}\\ Modelado\\[1pt] {\footnotesize\itshape O-D y equilibrio}};
-    \node[core, right=of f2]   (f3) {\rule{0pt}{1.05cm}\\ Optimización\\[1pt] {\footnotesize\itshape NSGA-II}};
-    \node[box,  right=of f3]   (f4) {\rule{0pt}{1.05cm}\\ Contraste\\[1pt] {\footnotesize\itshape voraz y aleatorio}};
-    \node[box,  right=of f4]   (f5) {\rule{0pt}{1.05cm}\\ Resultados\\[1pt] {\footnotesize\itshape frente de Pareto}};
-
-    \draw[arr] (f1) -- (f2);
-    \draw[arr] (f2) -- (f3);
-    \draw[arr] (f3) -- (f4);
-    \draw[arr] (f4) -- (f5);
-
-    % --- icono 1: grafo vial (nodos y aristas) ---
-    \begin{scope}[shift={($(f1.north)+(0,-0.62)$)}]
-        \coordinate (a) at (-0.28,0.14);
-        \coordinate (b) at (0.06,0.32);
-        \coordinate (c) at (0.4,0.06);
-        \coordinate (d) at (0.12,-0.2);
-        \coordinate (e) at (-0.34,-0.16);
-        \draw[maincolor, semithick] (a)--(b) (a)--(e) (a)--(d) (b)--(c) (c)--(d);
-        \foreach \p in {a,b,c,d,e}{ \fill[maincolor] (\p) circle (1.4pt); }
-    \end{scope}
-
-    % --- icono 2: matriz O-D (celdas con distinta intensidad) ---
-    \begin{scope}[shift={($(f2.north)+(-0.36,-0.85)$)}]
-        \fill[maincolor!25] (0,0)    rectangle ++(0.24,0.24);
-        \fill[maincolor!55] (0.24,0) rectangle ++(0.24,0.24);
-        \fill[maincolor!35] (0.48,0) rectangle ++(0.24,0.24);
-        \fill[maincolor!60] (0,0.24)    rectangle ++(0.24,0.24);
-        \fill[maincolor!85] (0.24,0.24) rectangle ++(0.24,0.24);
-        \fill[maincolor!45] (0.48,0.24) rectangle ++(0.24,0.24);
-        \fill[maincolor!30] (0,0.48)    rectangle ++(0.24,0.24);
-        \fill[maincolor!50] (0.24,0.48) rectangle ++(0.24,0.24);
-        \fill[maincolor!70] (0.48,0.48) rectangle ++(0.24,0.24);
-        \draw[maincolor] (0,0) rectangle (0.72,0.72);
-    \end{scope}
-
-    % --- icono 3: frente de Pareto (escalera de puntos) ---
-    \begin{scope}[shift={($(f3.north)+(-0.42,-0.72)$)}]
-        \draw[unahgold, thick]
-            (0,0.44) -- (0.22,0.44) -- (0.22,0.3) -- (0.44,0.3)
-            -- (0.44,0.16) -- (0.66,0.16) -- (0.66,0) -- (0.84,0);
-        \foreach \x/\y in {0/0.44, 0.22/0.3, 0.44/0.16, 0.66/0}{ \fill[unahgold] (\x,\y) circle (1.5pt);}
-    \end{scope}
-
-    % --- icono 4: barras de contraste entre estrategias ---
-    \begin{scope}[shift={($(f4.north)+(-0.36,-0.78)$)}]
-        \draw[maincolor] (-0.06,0) -- (0.78,0);
-        \fill[maincolor!45] (0,0)    rectangle (0.18,0.22);
-        \fill[maincolor!70] (0.28,0) rectangle (0.46,0.4);
-        \fill[maincolor]    (0.56,0) rectangle (0.74,0.62);
-    \end{scope}
-
-    % --- icono 5: cruce crítico resaltado ---
-    \begin{scope}[shift={($(f5.north)+(0,-0.62)$)}]
-        \draw[maincolor!35, line width=2.2pt] (-0.34,0) -- (0.34,0);
-        \draw[maincolor!35, line width=2.2pt] (0,-0.34) -- (0,0.34);
-        \draw[unahgold, line width=2.6pt] (-0.34,0) -- (-0.09,0);
-        \draw[unahgold, line width=2.6pt] (0.09,0)  -- (0.34,0);
-        \fill[unahgold] (0,0) circle (2.1pt);
-    \end{scope}
-\end{tikzpicture}
-\caption{Arquitectura de la solución: flujo de datos entre las cinco etapas del pipeline, de la adquisición del grafo vial al frente de Pareto de interdicción.}
+\includegraphics[width=\textwidth]{Figures/Arquitectura_y_Herramientas.pdf}
+\caption{Arquitectura de la solución: flujo de datos entre las cinco etapas del pipeline, de la adquisición del grafo vial al frente de Pareto de interdicción. Bajo el nombre de cada etapa se indican las bibliotecas con las que se implementó; los datos viales provienen de OpenStreetMap y se descargan mediante OSMnx.}
 \label{fig:arquitectura-uml}
 \end{figure}
 
 Trabajar así facilitó desarrollar y probar cada etapa por separado. El contraste greedy, por ejemplo, puede correrse sobre una ejecución ya guardada del NSGA-II sin repetir la optimización: lee los resultados desde disco.
+
+El código fuente completo está disponible en el repositorio público \href{https://github.com/JackyrDC/Tesis_Code}{github.com/JackyrDC/Tesis\_Code}, que además de los módulos descritos contiene los archivos de metadatos y los resultados en formato CSV de cada ejecución. Los fragmentos más relevantes para entender el método se reproducen en los Anexos B a F del Capítulo \ref{chap:anexos}.
 
 \section{Decisiones de implementación}
 
@@ -133,7 +65,7 @@ Por último, el hipervolumen del frente se calcula en cada generación contra un
 
 \subsection{Entorno y parámetros de la ejecución de referencia}
 
-El desarrollo del sistema y la ejecución de referencia se realizaron en una PC de escritorio con procesador Intel Core i5-12400 (6 núcleos, 12 hilos), 16 GB de RAM y almacenamiento SSD, bajo Windows 11 y con Visual Studio Code como entorno de trabajo. El sistema usa Python 3.14 con las librerías OSMnx 2.1, NetworkX 3.6, Geopandas 1.1, pymoo 0.6.1 y Matplotlib. Para experimentos de mayor duración se cuenta además con un servidor Dell PowerEdge R620, con dos procesadores Intel Xeon de 16 núcleos cada uno (32 en total) y 64 GB de RAM, administrado con Proxmox; la máquina virtual dedicada a este proyecto corre Ubuntu Server 24.04 con 28 núcleos y 32 GB de RAM asignados. La Tabla \ref{tab:parametros} muestra la configuración de la ejecución de referencia cuyos resultados se presentan en la sección siguiente.
+El desarrollo del sistema se realizó en una PC de escritorio con procesador Intel Core i5-12400 (6 núcleos, 12 hilos), 16 GB de RAM y almacenamiento SSD, bajo Windows 11 y con Visual Studio Code como entorno de trabajo. El sistema usa Python 3.14 con las librerías OSMnx 2.1, NetworkX 3.6, Geopandas 1.1, pymoo 0.6.1 y Matplotlib. La ejecución de referencia se realizó en un servidor Dell PowerEdge R620, con dos procesadores Intel Xeon de 8 núcleos y 16 hilos cada uno (16 núcleos y 32 hilos en total) y 64 GB de RAM, administrado con Proxmox; la máquina virtual dedicada a este proyecto corre Ubuntu Server 24.04 con 28 vCPU y 32 GB de RAM asignados. La Tabla \ref{tab:parametros} muestra la configuración de la ejecución de referencia cuyos resultados se presentan en la sección siguiente.
 
 \begin{table}[!htbp]
 \centering
@@ -157,9 +89,49 @@ Semilla & 48 \\
 \end{tabular}
 \end{table}
 
+La Tabla \ref{tab:parametros} recoge lo que varía entre ejecuciones. Los parámetros internos de los dos algoritmos, en cambio, se fijaron por diseño y se mantuvieron constantes en todo el trabajo; la Tabla \ref{tab:parametros-algoritmos} los documenta. Entre ellos conviene señalar las capacidades por clase de vía, que son un supuesto de modelado y no un dato observado: se derivan del flujo de saturación del \textit{Highway Capacity Manual}, cercano a 1,900 veh/h por carril, escalado según los carriles típicos de cada clase y reducido para tener en cuenta las interrupciones propias de la circulación urbana.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parámetros de los algoritmos de asignación e interdicción. A diferencia de la Tabla \ref{tab:parametros}, estos valores no varían entre ejecuciones.}
+\label{tab:parametros-algoritmos}
+\small
+\begin{tabularx}{\textwidth}{@{} l X r @{}}
+\toprule
+& \textbf{Parámetro} & \textbf{Valor} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Asignación de tráfico: Frank-Wolfe con función BPR}} \\
+& Coeficiente $\alpha$ & 0.15 \\
+& Exponente $\beta$ & 4 \\
+& Criterio de paro & \textit{relative gap} $=$ TSTT/SPTT $-$ 1 \\
+& Tolerancia del \textit{relative gap} & $1\times10^{-4}$ \\
+& Búsqueda de línea & bisección sobre el objetivo de Beckmann \\
+& Escala de calibración de capacidad & 1.0 \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Capacidad efectiva por clase de vía (veh/h por sentido)}} \\
+& \texttt{motorway} & 2,200 \\
+& \texttt{trunk} & 2,000 \\
+& \texttt{primary} & 1,800 \\
+& \texttt{secondary} & 1,200 \\
+& \texttt{tertiary} & 800 \\
+& \texttt{residential}, \texttt{unclassified} & 600 \\
+& \texttt{living\_street} & 300 \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Interdicción: NSGA-II}} \\
+& Funciones objetivo & 2 \\
+& Codificación del individuo & vector de enteros; 0 = sin corte \\
+& Muestreo inicial & aleatorio entero \\
+& Cruce & SBX con reparación por redondeo \\
+& Mutación & polinomial con reparación por redondeo \\
+& Eliminación de duplicados & sí \\
+& Penalización por desconexión & 5$\times$ el tiempo original del par \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Pruebas y resultados preliminares}
 
-La ejecución de referencia completó las 50 generaciones en 2 horas y 6 minutos, a un promedio de 151 segundos por generación. El frente de Pareto final contiene 200 soluciones no dominadas y su hipervolumen es de $1.32\times10^{8}$. En la Figura \ref{fig:convergencia-hv} se ve la evolución del hipervolumen: casi todo el crecimiento ocurre en las primeras generaciones y la curva se aplana hacia el final. El algoritmo convergió dentro del presupuesto de generaciones configurado.
+La ejecución de referencia completó las 50 generaciones en 2 horas y 5 minutos, a un promedio de 150 segundos por generación. El frente de Pareto final contiene 200 soluciones no dominadas y su hipervolumen es de $1.32\times10^{8}$. En la Figura \ref{fig:convergencia-hv} se ve la evolución del hipervolumen: casi todo el crecimiento ocurre en las primeras generaciones y la curva se aplana hacia el final. El algoritmo convergió dentro del presupuesto de generaciones configurado.
 
 \begin{figure}[!htbp]
     \centering

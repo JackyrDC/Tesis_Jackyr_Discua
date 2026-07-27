@@ -4,74 +4,26 @@
 \insertminitoc
 \parindent0pt
 
-\section{Normativa legal y estándares técnicos}
-A nivel internacional, existen diversos marcos regulatorios y estándares que orientan el diseño, 
-la interoperabilidad y la seguridad de los \acrshort{its} y de las 
-aplicaciones basadas en inteligencia artificial. Algunos de los más relevantes para esta investigación 
-son:\\
+El diagnóstico que produce este estudio (una lista priorizada de los segmentos viales cuya interrupción coordinada causaría el mayor daño a la movilidad de Comayagua) solo cobra utilidad si existe una autoridad facultada para actuar sobre él. Este capítulo sitúa esa capacidad de actuación en el ordenamiento jurídico hondureño y recorre, de lo nacional a lo municipal, las normas que regulan la infraestructura vial, el uso del suelo y la gestión del riesgo.\\
 
-\begin{itemize}
-    \item \textbf{ISO 14813 (Intelligent Transport Systems \- ITS Reference Model Architecture):}\\
-    Define una arquitectura de referencia para los sistemas de transporte inteligente, estableciendo 
-    una estructura común para la integración de componentes de hardware, software y comunicación dentro 
-    de los \acrshort{its}. Este estándar orienta cómo deben organizarse los subsistemas y servicios para garantizar 
-    la interoperabilidad entre distintos entornos urbanos.
-    \item \textbf{ISO 39001:2012 (Road Traffic Safety Management Systems):}\\
-    Se fundamenta en la idea de que la responsabilidad es un asunto de todos: cada entidad con injerencia 
-    en el ámbito del transporte terrestre debe velar por la protección en las carreteras \cite{lie_iso_2022}.
-    \item \textbf{IEEE 1609 \- Wireless Access in Vehicular Environments (WAVE):}\\
-    Se establece una estructura técnica y se normaliza una serie de funciones y puntos de conexión 
-    que facilitan la intercomunicación inalámbrica protegida y la entrada física dentro del automóvil \cite{noauthor_pdf_2025}.
-    \item \textbf{IEEE 2846-2022 \- Assumptions for Safety-Related Models in Automated Vehicle Behavior:}\\
-    El estándar IEEE establece las premisas básicas sobre el movimiento de los usuarios viales que un 
-    modelo de seguridad en un Sistema de Conducción Automatizada debe tener en cuenta sin falta \cite{ieee_vt_literature_2022}.
-\end{itemize}
+\section{Marco nacional}
 
-\section{Normativa regional (Latinoamérica)}
-En América Latina, las políticas sobre movilidad inteligente y tecnologías de IA aún se encuentran 
-en proceso de consolidación, pero existen lineamientos relevantes emitidos por organismos regionales 
-y multilaterales:
+En la cúspide, la Constitución de la República de 1982 organiza el territorio nacional en departamentos y estos en municipios autónomos, administrados por corporaciones electas por el pueblo (artículo 294) \cite{constitucion-honduras-1982}. Esa autonomía es la que habilita al municipio a gobernar su propio desarrollo, y de ella derivan las competencias que las leyes ordinarias detallan.\\
 
-\begin{itemize}
-    \item \textbf{Banco Interamericano de Desarrollo (BID):} aborda la necesidad crítica de mejorar la 
-    movilidad y el acceso al transporte para las poblaciones vulnerables en América Latina y el Caribe. 
-    La publicación define la movilidad universal como la capacidad de transportarse sin peligros y con 
-    información adecuada, y examina cómo los ITS a través de la tecnología, son herramientas esenciales 
-    para hacer que el transporte público y privado sea más accesible, seguro y confiable \cite{granada_sistemas_2018}.
-    \item \textbf{Comisión Económica para América Latina y el Caribe (CEPAL):} proporciona un panorama 
-    detallado sobre cómo la transformación digital y la IA pueden ayudar a América Latina y el Caribe a 
-    superar sus principales obstáculos de desarrollo, identificados como la baja productividad, la alta 
-    desigualdad y la debilidad institucional \cite{noauthor_superar_nodate}.
-\end{itemize} 
+La Ley de Municipalidades (Decreto 134-90) concreta esas competencias. Su artículo 13 asigna a las municipalidades la elaboración y ejecución de los planes de desarrollo del municipio, y el control y regulación del desarrollo urbano, el uso y administración de las tierras municipales y la ampliación del perímetro de las ciudades \cite{ley-municipalidades-1990}. La misma ley obliga a cada municipalidad a levantar el catastro de su territorio y a elaborar un Plan Regulador que ordene, entre otros elementos, las vías de circulación y los servicios públicos. La red vial que esta tesis modela es, por tanto, materia de competencia municipal directa.\\
 
-\section{Marco Legal Nacional (Honduras)}
-En Honduras, aunque no existe una ley específica que regule directamente los sistemas inteligentes de 
-transporte o la inteligencia artificial, sí hay marcos normativos generales que inciden en su 
-desarrollo y aplicación:
+La Ley de Ordenamiento Territorial (Decreto 180-2003) eleva la planificación del territorio a política de Estado y provee el marco que articula los niveles nacional, departamental y municipal \cite{ley-ordenamiento-territorial-2003}. Establece los instrumentos de planificación y los consejos que los coordinan, de modo que las decisiones municipales sobre uso del suelo y crecimiento urbano se inscriban en una visión más amplia. Es la ley que enlaza las tres capas de este marco.\\
 
-\begin{itemize}
-    \item \textbf{Ley de Tránsito:} Regula la circulación vehicular, las competencias de la Dirección 
-    Nacional de Vialidad y Transporte (DNVT) y la gestión de la seguridad vial.
-    \item \textbf{Ley de Telecomunicaciones (Decreto No. 185-95):} Regula el uso de redes y sistemas de 
-    comunicación, lo que incluye la transmisión de datos vehiculares y la interconexión entre \acrshort{its} 
-    en caso de que se incorporen futuras plataformas conectadas \cite{noauthor_ley_nodate}.
-    \item \textbf{Agenda Digital Honduras 2030:} Plan estratégico a nivel nacional que le da un empuje 
-    al uso de tecnologías de punta, con un enfoque importante en optimizar la infraestructura, incluyendo 
-    la red vial del país. Este esquema fomenta iniciativas de innovación tecnológica enfocadas en el 
-    desarrollo sostenible \cite{noauthor_honduras_nodate}.
-\end{itemize}
+La Ley del Sistema Nacional de Gestión de Riesgos (SINAGER, Decreto 151-2009) aporta la dimensión de resiliencia \cite{ley-sinager-2009}. Crea el marco institucional para prevenir y reducir el riesgo de desastres y para preparar la respuesta y la recuperación, y vincula en esa tarea a las instituciones públicas, incluidos los gobiernos locales, y al sector privado. El análisis de vulnerabilidad de esta tesis, al señalar los puntos cuya falla coordinada resulta más dañina, produce el tipo de información que la gestión del riesgo necesita para priorizar la protección y los planes de contingencia.\\
 
-\section{Consideraciones éticas y de seguridad de la información}
-Todo desarrollo basado en inteligencia artificial debe regirse por principios éticos y de seguridad. 
-En este sentido, se tomaron en cuenta los lineamientos del “Ethics Guidelines for Trustworthy AI” 
-\cite{smuha_eu_2019} de la Comisión Europea (2019), los cuales establecen que la IA debe ser:
+Por su parte, la Ley de Tránsito (Decreto 205-2005) regula el ordenamiento vial, la señalización y el control de la circulación, e incorpora a su ámbito los planes de emergencia sobre la red \cite{ley-transito-2005}. Es el instrumento que opera sobre la vía ya construida, complementario a la planificación del suelo y a la gestión del riesgo.\\
 
-\begin{itemize}
-    \item Legal (cumpliendo las leyes y regulaciones vigentes),
-    \item Ética (respetando los derechos fundamentales y valores humanos), y
-    \item Robusta (técnica y socialmente).
-\end{itemize}
+\section{Marco departamental e institucional}
 
-Asegurar el apego a estas directrices es crucial para que el esquema de simulación y estudio de 
-tráfico que planteamos resulte claro, comprensible y fiable, inclusive cuando los datos empleados 
-sean artificiales o meramente una estimación.
+Entre lo nacional y lo municipal, la Ley de Ordenamiento Territorial define un nivel intermedio: los Consejos Departamentales de Ordenamiento Territorial, encargados de coordinar y armonizar la planificación del departamento de Comayagua con los instrumentos nacionales y locales \cite{ley-ordenamiento-territorial-2003}. A este nivel concurren instituciones nacionales con presencia en el territorio, como la Comisión Permanente de Contingencias (COPECO), órgano operativo del SINAGER en materia de riesgo, y las secretarías responsables de la infraestructura pública. Este nivel es el que traduce los mandatos nacionales en criterios aplicables al territorio del municipio.\\
+
+\section{Marco municipal (Comayagua)}
+
+Sobre esa base, la Municipalidad de Comayagua ha emitido la normativa que rige directamente el territorio del estudio. El Reglamento de la Zona de Uso Mixto con Restricciones (ZUM) ordena los usos del suelo dentro del Anillo Perimetral de la ciudad \cite{zum2012}, y el Reglamento para la Preservación del Centro Histórico protege el casco colonial \cite{comayagua-reglamento-centro-historico}, cuya trama de calles estrechas condiciona la capacidad de la red en el área central de la ciudad. La Normativa para la Aprobación de Proyectos de Urbanización regula cómo se incorpora suelo nuevo a la ciudad y, con él, nuevas vías a la red \cite{NPU}; y el Plan de Arbitrios fija el régimen tributario con que el municipio financia su actuación \cite{plan-arbitrios-2026}. A esa normativa se suma el Plan de Movilidad Urbana Sostenible (PMUS) para el área central de Comayagua \cite{pmus-comayagua-2020}, el instrumento de planificación más cercano al objeto de este estudio: define la visión de movilidad de la misma zona central sobre la que recae el análisis, de modo que el diagnóstico de segmentos críticos puede leerse como un insumo técnico para sus prioridades.\\
+
+Estos instrumentos delimitan el terreno sobre el que los resultados de la tesis pueden aplicarse: la identificación de los segmentos críticos y de los peores escenarios de interdicción se ofrece como insumo técnico para la planificación del suelo, la protección del centro histórico y los planes de contingencia que la normativa municipal, amparada en las leyes nacionales, está facultada para adoptar.

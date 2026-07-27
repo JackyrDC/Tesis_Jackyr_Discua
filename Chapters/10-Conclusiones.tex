@@ -44,7 +44,7 @@ La primera es calibrar la demanda con datos de campo. Conteos vehiculares en un 
 
 La segunda es resolver el equilibrio de usuario completo para los escenarios del frente final. Son pocas soluciones, así que el costo computacional deja de ser prohibitivo, y eso convertiría la cota inferior del daño en una estimación con congestión secundaria incluida.
 
-La tercera es ampliar la verificación de estabilidad a más semillas con tratamiento estadístico formal. La ejecución de referencia se contrastó contra otras tres semillas independientes y el frente demostró ser estable, pero una muestra de cuatro no permite reportar una media y una desviación con rigor estadístico. La máquina virtual del servidor disponible para el proyecto (28 núcleos) vuelve razonable ese lote de ejecuciones adicional.
+La tercera es ampliar la verificación de estabilidad a más semillas con tratamiento estadístico formal. La ejecución de referencia se contrastó contra otras tres semillas independientes y el frente demostró ser estable, pero una muestra de cuatro no permite reportar una media y una desviación con rigor estadístico. La máquina virtual del servidor (28 vCPU) vuelve razonable ese lote de ejecuciones adicional.
 
 La cuarta es adaptar el pool de candidatas durante la búsqueda, en lugar de fijarlo una sola vez a partir del flujo de la red intacta. Duplicar el pool de 100 a 200 aristas no cambió el par crítico ni el hipervolumen final, así que ampliarlo por sí solo no parece ser la vía; lo que queda pendiente es que el pool se actualice según qué aristas cobran importancia después de que otras ya fueron cortadas, como se señala en el Capítulo \ref{cp:algoritmos_geneticos}.
 

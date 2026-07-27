@@ -1,25 +1,29 @@
 \thispagestyle{plain}
 \chapter*{Resumen}
 
-Esta tesis se centra en la evaluación del flujo vehicular en las principales intersecciones de la ciudad de Comayagua que experimentan congestión. Inicialmente, se aplicó la observación directa como técnica para estimar el volumen de tráfico que circula por estas zonas críticas.
+Comayagua creció sin que su malla vial heredada de la época colonial se ampliara al mismo ritmo, y hasta ahora no existía un estudio que describiera la estructura de esa red ni su vulnerabilidad ante fallas. Esta tesis modela la red vial urbana de la ciudad como un grafo geoespacial dirigido y ponderado, construido a partir de OpenStreetMap, con 4,357 intersecciones y 11,829 arcos, cuyo peso es el tiempo de recorrido. La demanda vehicular se estima con una matriz Origen-Destino gravitacional sobre 102 zonas del casco urbano, alimentada con población proyectada al año 2025 y con los puntos de interés de la ciudad.
 
-Posteriormente, se realizó un análisis de la red vial mediante la teoría de grafos, utilizando las librerías de Python OSMx y NetworkX. Buscando identificar las intersecciones (nodos) con una alta puntuación de centralidad, que son esenciales por conectar la mayoría de las rutas más cortas. Una vez definidas las calles críticas, se ejecutó una simulación de tráfico con la herramienta SUMO bajo tres escenarios: el flujo base, un incremento del $30\%$, y una duplicación del flujo vehicular. Además, se comparó el desempeño del tráfico en el nodo crítico al emplear un semáforo contra la instalación de una rotonda.
+Sobre ese modelo se establece una línea base de operación normal, resolviendo el equilibrio de usuario de Wardrop con el algoritmo de Frank-Wolfe y funciones de costo BPR. A partir de los flujos de equilibrio se plantea un problema de interdicción de dos objetivos en conflicto, resuelto con el algoritmo genético NSGA-II: maximizar el incremento del tiempo total de viaje de la ciudad y minimizar el número de segmentos intervenidos, con un presupuesto máximo de cinco cortes sobre un conjunto de cien aristas candidatas.
 
-Los resultados demostraron una mejora significativa en la movilidad, evidenciada por un aumento en la velocidad media, una reducción del tiempo perdido, y un incremento en las paradas por vehículo, sugiriendo una mayor fluidez. Validando la factibilidad de emplear la teoría de grafos y herramientas de simulación para proponer estrategias efectivas de descongestión vehicular y fundamentar la toma de decisiones.
+La ejecución de referencia produjo un frente de Pareto de 200 soluciones no dominadas, con convergencia verificada mediante hipervolumen y estabilidad comprobada ante semillas independientes. Dos segmentos contiguos del centro de la ciudad, la 1a Calle SO y la 1a Avenida SO, aparecen en 197 de esas 200 soluciones. Su falla simultánea produce ochenta y tres veces el daño de bloquear únicamente la 1a Calle SO, porque ambas vías funcionan como ruta alterna una de la otra y al caer juntas ese sector pierde sus dos salidas principales a la vez.
 
-\keywordses{Tráfico vehicular, Teoría de grafos, Simulación, Congestionamiento}
+Los escenarios dirigidos superan por dos a tres órdenes de magnitud a 250 muestras de fallo aleatorio y quedan por encima de dos estrategias voraces en todos los tamaños de corte evaluados. La red vial de Comayagua tolera bien la falla fortuita; lo que no absorbe es la falla coordinada sobre un número reducido de segmentos, concentrados en el centro histórico y a dos cuadras del Hospital Regional Santa Teresa. Los valores de daño deben leerse como una cota inferior, ya que la demanda es sintética y el modelo no captura la congestión secundaria en las rutas de desvío.
+
+\keywordses{Resiliencia vial, Teoría de grafos, Interdicción de redes, Optimización multiobjetivo, NSGA-II}
 
 \MediaOptionLogicBlank
 
 \pdfbookmark[1]{Abstract}{abstract}
 \chapter*{Abstract}
 
-This thesis focuses on evaluating vehicular flow at the main intersections of the city of Comayagua that experience congestion. Initially, direct observation was applied as a technique to estimate the traffic volume circulating through these critical areas.
+Comayagua has grown without a comparable expansion of the street grid it inherited from the colonial period, and until now no study described the structure of that network or its vulnerability to failure. This thesis models the city's urban road network as a weighted, directed geospatial graph built from OpenStreetMap, comprising 4,357 intersections and 11,829 arcs weighted by travel time. Vehicular demand is estimated through a gravity-based Origin-Destination matrix over 102 zones of the urban core, informed by population projected to the year 2025 and by the city's points of interest.
 
-Subsequently, a road network analysis was conducted using graph theory, employing the Python libraries OSMnx and NetworkX. The objective was to identify intersections (nodes) with a high centrality score, which are essential because they connect most of the shortest routes. Once the critical streets were defined, a traffic simulation was executed using the SUMO tool under three scenarios: the baseline flow, a 30% increase, and a doubling of vehicular flow. In addition, the traffic performance at the critical node was compared when using a traffic light versus the installation of a roundabout.
+A baseline of normal operation is established on that model by solving the Wardrop user equilibrium with the Frank-Wolfe algorithm and BPR cost functions. Using the resulting equilibrium flows, network interdiction is posed as a problem with two conflicting objectives and solved with the NSGA-II genetic algorithm: maximizing the increase in the city's total travel time while minimizing the number of segments removed, under a budget of at most five cuts drawn from a pool of one hundred candidate edges.
 
-The results demonstrated a significant improvement in mobility, evidenced by an increase in average speed, a reduction in lost time, and an increase in stops per vehicle, suggesting greater fluidity. This validates the feasibility of using graph theory and simulation tools to propose effective vehicular decongestion strategies and support decision-making.
+The reference execution yielded a Pareto front of 200 non-dominated solutions, with convergence verified through hypervolume and stability confirmed across independent seeds. Two adjacent segments in the city center, 1a Calle SO and 1a Avenida SO, appear in 197 of those 200 solutions. Their simultaneous failure produces eighty-three times the damage of blocking 1a Calle SO alone, because each street serves as the alternate route of the other, so that when both fail the sector loses its two main outlets at once.
 
-\keywordsen{Vehicular Traffic, Graph Theory, Simulation, Congestion}
+The targeted scenarios exceed 250 random-failure samples by two to three orders of magnitude and match or surpass two greedy strategies at every cut size evaluated. The road network of Comayagua absorbs incidental failure well; what it does not absorb is coordinated failure over a small number of segments, concentrated in the historic center and two blocks from Hospital Regional Santa Teresa. The reported damage figures should be read as a lower bound, since demand is synthetic and the model does not capture secondary congestion along detour routes.
+
+\keywordsen{Road resilience, Graph theory, Network interdiction, Multiobjective optimization, NSGA-II}
 
 \MediaOptionLogicBlank
